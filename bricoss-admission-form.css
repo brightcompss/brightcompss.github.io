@@ -170,3 +170,6 @@
 @media(max-width:520px){.adm-track-report-header{padding:16px}.adm-track-report-body{padding:15px}.adm-track-report-details{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px}.adm-track-report-details .adm-track-report-ref{padding-bottom:12px}.adm-track-report-heading{gap:10px}.adm-track-report-icon{flex-basis:44px;width:44px;height:44px;font-size:23px}.adm-track-progress li{font-size:11px}.adm-track-step-state{font-size:10px}.adm-track-report-footer span{display:block;font-size:0}}
 
 .adm-track-report[data-tone="amber"] .adm-track-report-icon,.adm-track-report[data-tone="amber"] .adm-track-progress li[data-stage="0"].is-current .adm-track-step-icon{background:#e8f5eb;color:#267447;border-color:#91c69e}
+
+
+.adm-choir-banner{border:1px solid #b8d8c9;border-left:4px solid #0e5946;background:#edf6f1;color:#124b3d;border-radius:6px;padding:14px 16px;margin:14px 0;overflow-wrap:anywhere}.adm-choir-banner p{margin:7px 0 10px;font-size:14px}.adm-choir-banner .adm-button{margin:4px}.adm-choir-banner[hidden]{display:none!important}

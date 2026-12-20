@@ -246,7 +246,8 @@ async function checkService({retry=false}={}){
 function fallbackButton(fromReview){return $(fromReview?"adm-review-fallback":"adm-form-fallback");}
 function hideSubmissionFallback(){for(const id of ["adm-form-fallback","adm-review-fallback"])$(id).hidden=true;}
 async function prepareApplication(fresh){
- const data={...fresh.fields,action:"submit",requestId,documents:[]};
+ const data={...fresh.fields,action:"submit",requestId:referral?.requestId||requestId,documents:[]};
+ if(referral)data.referralTicket=referral.ticket;
  for(const a of fresh.attachments)data.documents.push({id:a.id,data:await encodeFile(a.file)});
  return data;
 }
@@ -272,6 +273,15 @@ function displayReceipt(result,fields){
  $("adm-receipt").hidden=false;
  $("adm-receipt").scrollIntoView({behavior:"smooth",block:"start"});
  $("adm-receipt").focus({preventScroll:true});
+ if(referralRequired){$("adm-choir-banner").hidden=true;try{sessionStorage.removeItem("bricoss-choir-prefill");}catch(_){}
+  if(/^[a-f0-9]{64}$/.test(result.returnToken||"")){
+   const url="https://springsoh.github.io/join-choir.html#sohReturn="+result.returnToken;
+   const panel=$("adm-choir-return");panel.hidden=false;$("adm-choir-continue").href=url;
+   let remaining=10;const tick=()=>{$("adm-choir-countdown").textContent="Returning to your choir application in "+remaining+" seconds. Save your reference first.";};tick();
+   const timer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(timer);location.assign(url);}else tick();},1000);
+   $("adm-choir-stay").onclick=()=>{clearInterval(timer);$("adm-choir-countdown").textContent="Automatic return paused. Continue whenever you are ready.";};
+  }else{$("adm-choir-return").hidden=false;$("adm-choir-countdown").textContent="Return to the choir application and use your school reference and phone number to resume.";}
+ }
 }
 $("adm-receipt-copy").addEventListener("click",async()=>{
  if(!receipt)return;
@@ -287,6 +297,7 @@ $("adm-receipt-track").addEventListener("click",()=>{
 });
 async function submitApplication(fromReview){
  if(sending||receipt)return;
+ if(referralRequired&&!referral){showStatus("adm-form-status","Please complete the secure choir transfer before submitting.");return;}
  const status=fromReview?"adm-review-status":"adm-form-status";
  showStatus(status,"");hideSubmissionFallback();
  const fresh=collect();if(!fresh)return;
@@ -308,7 +319,7 @@ async function submitApplication(fromReview){
   if(sent)showStatus(status,"We could not verify whether your application reached the school. Your form is intact. Try again without changing the information, or contact the school office. Do not create a second application if you already received a reference.");
   else if(e.code==="ADMISSIONS_TIMEOUT"){
    showStatus(status,"Your application has not been sent. The admissions service did not respond in time. Your information and documents are still here. Retry, or choose the secure new-tab submission below if your browser is blocking the connection.");
-   fallbackButton(fromReview).hidden=false;
+   fallbackButton(fromReview).hidden=referralRequired;
   }else showStatus(status,"The application has not been sent. "+(e.message||"Unable to prepare the application.")+" Your completed form is still here; please try again.");
  }finally{sending=false;unlock();active.textContent=label;if(receipt){for(const [id,,limit] of docTypes)syncDocument(id,limit);}}
 }
@@ -317,6 +328,7 @@ async function submitApplication(fromReview){
 // can show the server-generated receipt. It uses the same request ID and recipient.
 async function submitInNewTab(fromReview){
  if(sending||receipt||!automatic)return;
+ if(referralRequired){showStatus(fromReview?"adm-review-status":"adm-form-status","For choir referrals, use the normal submission so we can return you to the choir application. Please try again.");return;}
  const status=fromReview?"adm-review-status":"adm-form-status";
  const fresh=collect();if(!fresh)return;
  if(!confirm("Submit this application and the selected documents to BRICOSS in a secure new tab? Keep this form open until you receive a reference."))return;
@@ -426,4 +438,31 @@ async function trackApplication(){
 trackButton.addEventListener("click",trackApplication);
 tracking.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();trackApplication();}});
 tracking.addEventListener("input",()=>{tracking.elements.reference.setCustomValidity("");tracking.elements.phone.setCustomValidity("");trackStatus("",null);});
+const referralRequired=new URLSearchParams(location.search).get("from")==="soh";
+let referral=null;
+async function receiveChoirReferral(){
+ if(!referralRequired)return;
+ const banner=$("adm-choir-banner");banner.hidden=false;
+ const buttons=[$("adm-submit-button"),$("adm-review-button")];buttons.forEach(b=>b.disabled=true);
+ const token=new URLSearchParams(location.hash.slice(1)).get("soh");
+ try{
+  let r=null;
+  if(token&&/^[a-f0-9]{64}$/.test(token)){
+   const health=await checkService({retry:true});
+   if(health.integrationVersion!=="3")throw new Error("The referral service is not yet active.");
+   r=await postToService({action:"handoffRedeem",token},35000);
+  }else{
+   try{r=JSON.parse(sessionStorage.getItem("bricoss-choir-prefill")||"null");}catch(_){}
+  }
+  if(!r||!r.ok||!r.prefill||!r.ticket||!r.requestId)throw new Error(r?.message||"The transfer could not be verified.");
+  if(!token&&(!r.savedAt||Date.now()-r.savedAt>7200000))throw new Error("The saved transfer has expired.");
+  referral=r;try{sessionStorage.setItem("bricoss-choir-prefill",JSON.stringify({...r,savedAt:Date.now()}));}catch(_){}
+  if(token)history.replaceState(null,"",location.pathname+location.search);
+  for(const [key] of keys){if(Object.prototype.hasOwnProperty.call(r.prefill,key)&&form.elements[key])form.elements[key].value=r.prefill[key];}
+  verifyPhones();updateAcademic();banner.querySelector("p").textContent="Your basic details have been transferred from Spring of Hope Choir BRICOSS. Please check them, choose the class you are applying for, upload the required documents, and sign the declaration.";
+  buttons.forEach(b=>b.disabled=false);
+ }catch(error){banner.querySelector("p").textContent=error.message+" Return to the choir application or reload this page to retry. No admission has been submitted.";}
+}
+receiveChoirReferral();
 })();
+
