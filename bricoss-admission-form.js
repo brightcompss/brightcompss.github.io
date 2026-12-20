@@ -193,8 +193,8 @@ if(!automatic){$("adm-submit-help").textContent="The online service is temporari
 // button invokes browser validation without using that guard or sending data.
 form.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&!["checkbox","file","date"].includes(e.target.type)){e.preventDefault();review();}});
 $("adm-edit-button").addEventListener("click",()=>{$("adm-review").hidden=true;reviewData=null;form.scrollIntoView({behavior:"smooth",block:"start"});});
-$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();validationActive=false;clearValidation();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");$("adm-review").hidden=true;reviewData=null;requestId=null;});
-function invalidateReview(){if(sending)return;requestId=null;if(!$("adm-review").hidden){$("adm-review").hidden=true;reviewData=null;}}
+$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();validationActive=false;clearValidation();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");hideSubmissionFallback();$("adm-review").hidden=true;reviewData=null;requestId=null;});
+function invalidateReview(){if(sending)return;hideSubmissionFallback();requestId=null;if(!$("adm-review").hidden){$("adm-review").hidden=true;reviewData=null;}}
 form.addEventListener("input",invalidateReview);form.addEventListener("change",invalidateReview);
 function refreshValidation(){if(!sending&&validationActive)renderValidation(getIssues(),false);}
 form.addEventListener("input",refreshValidation);form.addEventListener("change",refreshValidation);
@@ -209,7 +209,7 @@ const REF_PATTERN=/^BRICOSS-\d{8}-[A-F0-9]{8,32}$/;
 function serviceOrigin(origin){
  return typeof origin==="string"&&/^https:\/\/(?:script\.google\.com|script\.googleusercontent\.com|[a-z0-9-]+-script\.googleusercontent\.com|[a-z0-9-]+\.script\.googleusercontent\.com)$/i.test(origin);
 }
-function postToService(data,timeoutMs=90000){
+function postToService(data,timeoutMs=180000){
  return new Promise((resolve,reject)=>{
   if(!automatic){reject(new Error("The school’s online admissions service is not configured."));return;}
   const nonce=newRequestId(),action=data.action||"submit";
@@ -226,15 +226,29 @@ function postToService(data,timeoutMs=90000){
    finish(null,result);
   }
   window.addEventListener("message",receive);
-  timer=setTimeout(()=>finish(new Error("The school’s admissions service did not respond.")),timeoutMs);
+  timer=setTimeout(()=>{const error=new Error("The school’s admissions service did not respond in time.");error.code="ADMISSIONS_TIMEOUT";finish(error);},timeoutMs);
   document.body.append(frame,transport);
   try{HTMLFormElement.prototype.submit.call(transport);}catch(error){finish(error);}
  });
 }
-async function checkService(){
- const result=await postToService({action:"health"},18000);
+async function checkService({retry=false}={}){
+ // A slow redirect or blocked third-party frame can delay the reply. Health checks
+ // contain no applicant information, so retrying once is safe.
+ let result;
+ try{result=await postToService({action:"health"},retry?35000:25000);}
+ catch(error){
+  if(!retry||error.code!=="ADMISSIONS_TIMEOUT")throw error;
+  result=await postToService({action:"health"},35000);
+ }
  if(!result.ok)throw new Error(result.message||"The school’s admissions service is not ready.");
  return result;
+}
+function fallbackButton(fromReview){return $(fromReview?"adm-review-fallback":"adm-form-fallback");}
+function hideSubmissionFallback(){for(const id of ["adm-form-fallback","adm-review-fallback"])$(id).hidden=true;}
+async function prepareApplication(fresh){
+ const data={...fresh.fields,action:"submit",requestId,documents:[]};
+ for(const a of fresh.attachments)data.documents.push({id:a.id,data:await encodeFile(a.file)});
+ return data;
 }
 function lockForm(buttons){
  const saved=new Map();
@@ -250,7 +264,7 @@ function displayReceipt(result,fields){
  // Minimize retention of personal details in the browser once the receipt exists.
  form.reset();validationActive=false;clearValidation();
  for(const [id,,limit] of docTypes)syncDocument(id,limit);
- reviewData=null;requestId=null;
+ reviewData=null;requestId=null;hideSubmissionFallback();
  form.hidden=true;$("adm-review").hidden=true;$("adm-office-use").hidden=true;
  $("application-title").hidden=true;$("adm-application-intro").hidden=true;
  $("application-form").setAttribute("aria-labelledby","adm-receipt-title");
@@ -272,30 +286,59 @@ $("adm-receipt-track").addEventListener("click",()=>{
 async function submitApplication(fromReview){
  if(sending||receipt)return;
  const status=fromReview?"adm-review-status":"adm-form-status";
- showStatus(status,"");
+ showStatus(status,"");hideSubmissionFallback();
  const fresh=collect();if(!fresh)return;
  if(!automatic){showStatus(status,"Online submission is temporarily unavailable. Your completed form is still here. Please contact the school office.");return;}
  if(!fromReview&&!confirm("Submit this application and the selected documents to BRICOSS?"))return;
  requestId=requestId||newRequestId();
- const buttons=[$("adm-submit-button"),$("adm-send-button"),$("adm-review-button"),$("adm-clear-button"),$("adm-edit-button")];
+ const buttons=[$("adm-submit-button"),$("adm-send-button"),$("adm-review-button"),$("adm-clear-button"),$("adm-edit-button"),$("adm-form-fallback"),$("adm-review-fallback")];
  const active=fromReview?$("adm-send-button"):$("adm-submit-button"),label=active.textContent;
- sending=true;const unlock=lockForm(buttons);active.textContent="Connecting to admissions…";
+ sending=true;const unlock=lockForm(buttons);active.textContent="Submitting admission…";
  let sent=false;
  try {
-  await checkService();
-  active.textContent="Preparing documents…";
-  const data={...fresh.fields,action:"submit",requestId,documents:[]};
-  for(const a of fresh.attachments)data.documents.push({id:a.id,data:await encodeFile(a.file)});
-  active.textContent="Submitting application…";
+  await checkService({retry:true});
+  const data=await prepareApplication(fresh);
   sent=true;
   const result=await postToService(data);
   if(!result.ok){showStatus(status,result.message||"Application not confirmed. Please contact the school office.");return;}
   displayReceipt(result,fresh.fields);
  }catch(e){
   if(sent)showStatus(status,"We could not verify whether your application reached the school. Your form is intact. Try again without changing the information, or contact the school office. Do not create a second application if you already received a reference.");
-  else showStatus(status,"The application has not been sent. "+(e.message||"Unable to prepare the application.")+" Your completed form is still here; please try again.");
+  else if(e.code==="ADMISSIONS_TIMEOUT"){
+   showStatus(status,"Your application has not been sent. The admissions service did not respond in time. Your information and documents are still here. Retry, or choose the secure new-tab submission below if your browser is blocking the connection.");
+   fallbackButton(fromReview).hidden=false;
+  }else showStatus(status,"The application has not been sent. "+(e.message||"Unable to prepare the application.")+" Your completed form is still here; please try again.");
  }finally{sending=false;unlock();active.textContent=label;if(receipt){for(const [id,,limit] of docTypes)syncDocument(id,limit);}}
 }
+// Explicit secondary path: normal submissions remain on this page. If the response
+// cannot be returned in an embedded frame, a top-level Google-owned service page
+// can show the server-generated receipt. It uses the same request ID and recipient.
+async function submitInNewTab(fromReview){
+ if(sending||receipt||!automatic)return;
+ const status=fromReview?"adm-review-status":"adm-form-status";
+ const fresh=collect();if(!fresh)return;
+ if(!confirm("Submit this application and the selected documents to BRICOSS in a secure new tab? Keep this form open until you receive a reference."))return;
+ requestId=requestId||newRequestId();
+ const target="bricoss-admission-"+newRequestId();
+ const popup=window.open("about:blank",target);
+ if(!popup){showStatus(status,"Your browser blocked the new tab. Allow pop-ups for this site or try the normal submission again. Nothing was sent.");return;}
+ try{popup.document.title="Submitting admission…";popup.document.body.textContent="Preparing your BRICOSS admission. Please keep this tab open.";}catch(_){}
+ const active=fallbackButton(fromReview),label=active.textContent;
+ const buttons=[$("adm-submit-button"),$("adm-send-button"),$("adm-review-button"),$("adm-clear-button"),$("adm-edit-button"),$("adm-form-fallback"),$("adm-review-fallback")];
+ sending=true;const unlock=lockForm(buttons);active.textContent="Submitting admission…";
+ let submitted=false,transport=null;
+ try{
+  const data=await prepareApplication(fresh);
+  if(popup.closed)throw new Error("The secure submission tab was closed.");
+  transport=document.createElement("form");transport.method="POST";transport.action=endpoint;transport.target=target;transport.enctype="application/x-www-form-urlencoded";transport.hidden=true;
+  const field=document.createElement("input");field.type="hidden";field.name="payload";field.value=JSON.stringify(data);transport.append(field);document.body.append(transport);
+  HTMLFormElement.prototype.submit.call(transport);submitted=true;
+  showStatus(status,"Check the new admissions tab for the official result and application reference. Keep this form open until confirmed. Do not create another application if you receive a reference.");
+ }catch(e){if(!submitted){try{popup.close();}catch(_){}showStatus(status,"Your application has not been sent. "+(e.message||"Please try again.")+" Your completed form is still here.");}else showStatus(status,"Check the new admissions tab for the result before trying again.");}
+ finally{transport?.remove();sending=false;unlock();active.textContent=label;}
+}
+$("adm-form-fallback").addEventListener("click",()=>submitInNewTab(false));
+$("adm-review-fallback").addEventListener("click",()=>submitInNewTab(true));
 $("adm-submit-button").addEventListener("click",()=>submitApplication(false));
 $("adm-send-button").addEventListener("click",()=>submitApplication(true));
 const tracking=$("adm-tracking-form"),trackButton=$("adm-track-button");
