@@ -1,0 +1,29 @@
+/* Scoped extension: prefect campaign materials and election entry */
+.pref-page .pref-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.pref-page .pref-btn-vote{background:#cf233f;color:#fff;border:2px solid #cf233f;box-shadow:0 8px 24px #0002}
+.pref-page .pref-btn-vote:hover,.pref-page .pref-btn-vote:focus-visible{background:#ab1230;border-color:#ab1230;color:white}
+.pref-page #pref-candidates{scroll-margin-top:100px}
+.pref-page .pref-candidates-intro{max-width:790px;color:#425b79;line-height:1.65}
+.pref-page .pref-candidate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.pref-page .pref-candidate-card{border:1px solid #d7e2ee;border-radius:13px;overflow:hidden;background:#f8fbff;min-width:0}
+.pref-page .pref-candidate-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eaf1f7}
+.pref-page .pref-candidate-body{padding:12px;display:grid;gap:5px}
+.pref-page .pref-candidate-body strong{color:#09284d;font-size:15px;line-height:1.3}
+.pref-page .pref-candidate-body small{font-size:12px;color:#53667e;line-height:1.4}
+.pref-page .pref-candidate-tag{display:inline-block;color:#8b4f00;background:#fff1ca;font-size:11px;font-weight:800;letter-spacing:.03em;padding:5px 8px;border-radius:5px;width:max-content;max-width:100%}
+.pref-page .pref-election-note{margin-top:18px;padding:13px 16px;background:#fff8e8;color:#67460a;border-left:4px solid #efb329;border-radius:8px;line-height:1.55}
+.pref-page .pref-quick-vote{background:#a51f3a!important;color:#fff!important}
+.pref-vote-page{background:#f3f7fc;color:#132e50;min-height:65vh;padding:55px 0 78px}
+.pref-vote-page .pref-vote-wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+.pref-vote-page .pref-vote-hero{background:linear-gradient(125deg,#08284d,#124675);color:#fff;border-radius:20px;padding:clamp(24px,5vw,56px)}
+.pref-vote-page .pref-vote-hero h1{font-size:clamp(32px,5vw,55px);margin:15px 0 12px;color:#fff}
+.pref-vote-page .pref-vote-hero p{font-size:17px;color:#dce9f8;line-height:1.6;max-width:720px}
+.pref-vote-page .pref-vote-status{display:inline-block;padding:9px 13px;border-radius:999px;background:#ffdf85;color:#533600;font-weight:800;font-size:13px}
+.pref-vote-page .pref-vote-panel{margin-top:24px;padding:26px;background:#fff;border:1px solid #d7e4f1;border-radius:16px}
+.pref-vote-page .pref-vote-panel h2{color:#0b2d53;margin:0 0 12px}
+.pref-vote-page .pref-vote-panel p{line-height:1.65}
+.pref-vote-page .pref-vote-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.pref-vote-page .pref-vote-actions a{background:#0d3b68;color:#fff;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:700}
+.pref-vote-page .pref-vote-actions a:nth-child(2){background:#e8f0f8;color:#0b335f}
+@media(max-width:950px){.pref-page .pref-candidate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.pref-page .pref-candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pref-page .pref-candidate-body{padding:9px}.pref-page .pref-candidate-body strong{font-size:13px}.pref-vote-page{padding:30px 0}}

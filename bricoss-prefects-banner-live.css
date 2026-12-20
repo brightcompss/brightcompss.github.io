@@ -1,0 +1,20 @@
+/* BRICOSS Prefects banner: preserve original composition, keep buttons live. */
+body .px-hero{position:relative;isolation:isolate;height:auto!important;min-height:0!important;aspect-ratio:1672/393;background:#082b58 url('assets/bricoss-prefects-approved-banner.png') center / 100% 100% no-repeat!important;border-top:0!important;overflow:hidden}
+body .px-hero::before,body .px-hero::after{display:none!important}
+body .px-hero-inner{position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;min-height:0!important;display:block!important}
+body .px-hero-media-wrap,body .px-hero-media,body .px-hero-illustration{display:none!important}
+body .px-hero-copy{position:absolute!important;inset:auto!important;left:8.7%!important;top:57%!important;width:29%!important;max-width:none!important;padding:0!important;z-index:2}
+body .px-hero-copy h1,body .px-hero-copy .px-tagline,body .px-hero-copy .px-summary,body .px-hero-copy .px-demo-note{display:none!important}
+body .px-hero-actions{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;max-width:none!important;margin:0!important}
+body .px-hero-actions .px-btn{padding:10px 17px!important;font-size:clamp(10px,1.05vw,15px)!important;line-height:1.16!important;white-space:nowrap;min-height:0!important}
+body .px-hero-actions .px-btn-white{background:rgba(4,32,74,.78)!important;color:#fff!important;border:2px solid #fff!important}
+body .px-hero-actions a{position:relative;z-index:3;pointer-events:auto}
+@media(max-width:760px){body .px-hero{aspect-ratio:auto!important;min-height:0!important;background-size:100% auto!important;background-position:top center!important;padding-top:23.5%!important;overflow:visible!important}body .px-hero-inner{position:relative!important;inset:auto!important;background:#082755!important;padding:12px 16px 17px!important}body .px-hero-copy{position:static!important;width:100%!important}body .px-hero-actions{flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important}body .px-hero-actions .px-btn{font-size:12px!important;padding:11px 13px!important}}
+
+/* BRICOSS_NEW_PREFECTS_BANNER_2026 */
+@media(min-width:761px){
+ body .px-hero{aspect-ratio:2048/684!important;background-size:100% 100%!important}
+ body .px-hero-copy{left:7%!important;top:69%!important;width:33%!important}
+ body .px-hero-actions .px-btn-gold{background:#ffc43d!important;color:#07234a!important;border:0!important;box-shadow:0 4px 12px #061f4240!important}
+}
+@media(max-width:760px){body .px-hero{padding-top:33.4%!important;background-size:100% auto!important}body .px-hero-copy{left:auto!important;top:auto!important;width:100%!important}}

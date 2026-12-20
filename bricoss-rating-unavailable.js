@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const e=document.querySelector('#filmRatings, #bricossMovieRating');if(e)e.textContent='Online ratings are temporarily unavailable.'});

@@ -1,0 +1,33 @@
+/* BRICOSS supplied original election banner; links map to the two buttons pictured in the PNG. */
+.bx-election .bx-image-hero {width:100%;margin:0;background:#092c5a;overflow:hidden;}
+.bx-election .bx-image-hero-visual {position:relative;width:100%;line-height:0;}
+.bx-election .bx-image-hero-visual img {display:block;width:100%;height:auto;max-width:none;margin:0;}
+.bx-election .bx-image-hotspot {position:absolute;display:block;z-index:2;border-radius:28px;background:transparent;cursor:pointer;text-decoration:none;}
+.bx-election .bx-image-hotspot:focus-visible {outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #123a76;}
+.bx-election .bx-image-hotspot-vote {left:4.15%;top:54.3%;width:27.5%;height:13.7%;}
+.bx-election .bx-image-hotspot-posters {left:32.6%;top:54.3%;width:19%;height:13.7%;}
+.bx-election .bx-image-hero-mobile-actions {display:none;}
+/* Keep the exact image intact on phones; place real-sized tap targets below it. */
+@media (max-width:700px) {
+  .bx-election .bx-image-hotspot {display:none;}
+  .bx-election .bx-image-hero-mobile-actions {display:flex;gap:10px;padding:12px 15px;background:#092c5a;flex-wrap:wrap;}
+  .bx-election .bx-image-hero-mobile-actions a {flex:1 1 170px;display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 12px;border-radius:25px;font-size:12px;font-weight:800;text-align:center;text-decoration:none;}
+  .bx-election .bx-image-hero-mobile-actions a:first-child {background:#ffcb44;color:#0d2b50;}
+  .bx-election .bx-image-hero-mobile-actions a:last-child {border:1px solid white;color:white;}
+}
+
+/* Compact size, preserving the ENTIRE original image and precisely aligned click areas. */
+@media (min-width: 701px) {
+  .bx-election .bx-image-hero {
+    background: #082951;
+  }
+  .bx-election .bx-image-hero-visual {
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+}
+/* On smaller screens, the original image fits the width without cropping. */
+@media (max-width: 700px) {
+  .bx-election .bx-image-hero-visual { width: 100%; max-width: none; }
+}

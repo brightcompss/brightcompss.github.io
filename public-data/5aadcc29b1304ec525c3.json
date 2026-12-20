@@ -1,0 +1,78 @@
+{
+  "title": "Our School Choirs",
+  "subtitle": "Discover the voices, music and performances of Bright Comprehensive Secondary School.",
+  "sectionTitle": "Our Choirs at BRICOSS",
+  "sectionDescription": "The school promotes music as a tool for worship, talent development and student formation.",
+  "intro": "Pearl Of Africa Uganda by Spring Of Hope Choir BRICOSS",
+  "banner": "/uploads/e276a72c-0af1-43e3-a132-4ff9a3ac638e.png",
+  "videoTitle": "Spring of Hope Choir BRICOSS",
+  "videoUrl": "https://www.youtube.com/watch?v=6q_RKQmFnBI&list=RD6q_RKQmFnBI&start_radio=1",
+  "video2Title": "Sacred Gospel Choir BRICOSS",
+  "video2Url": "https://youtu.be/Phgg3JDcCBY?si=0BIazaUkTxh53Xaj",
+  "cards": [
+    {
+      "id": "spring-of-hope",
+      "title": "Spring of Hope Choir BRICOSS",
+      "description": "Our student choir shares gospel music through school performances, recordings and community activities.",
+      "image": "/uploads/52978847-bb9b-4feb-b7c7-b84f0fb5ed06.jpg",
+      "buttonText": "Explore the Choir",
+      "link": "https://springofhopechoir.site",
+      "visible": true
+    },
+    {
+      "id": "school-performances",
+      "title": "Sacred Gospel Choir",
+      "description": "Choir activities and school performances will be featured here when approved for publication.",
+      "image": "/uploads/db607407-01f5-4fc0-a0af-a32c484e90f6.jpg",
+      "buttonText": "View Choir Details",
+      "link": "sacred-gospel-home.html",
+      "visible": true
+    },
+    {
+      "id": "featured-soh-1",
+      "title": "Pearl Of Africa Uganda",
+      "description": "",
+      "image": "/uploads/13aec490-08cf-4b21-a30b-6f6faaed0ad6.webp",
+      "buttonText": "View release",
+      "link": "https://springofhopechoir.site/soh-web-song.html?song=Pearl%20Of%20Africa%20Uganda",
+      "visible": true
+    },
+    {
+      "id": "featured-soh-2",
+      "title": "Era Kale",
+      "description": "",
+      "image": "/uploads/d8f03aca-0fe1-480e-ad09-746c4dea5bc1.jpg",
+      "buttonText": "View release",
+      "link": "https://springofhopechoir.site/soh-web-song.html?song=Era%20Kale",
+      "visible": true
+    },
+    {
+      "id": "featured-sgc-1",
+      "title": "Oze Obikola",
+      "description": "Album\nNajja Lwaki\nCategory\nGospel\nReleased\n2026-06-19\nComposer\nMrs. Suzan Mukaabya\nProducer\nNot specified\nStatus\nOfficial Release",
+      "image": "/uploads/36752de7-4e88-4a26-902c-7c30f6806b68.png",
+      "buttonText": "View release",
+      "link": "",
+      "visible": true
+    },
+    {
+      "id": "featured-sgc-2",
+      "title": "Wambatira",
+      "description": "",
+      "image": "/uploads/f6f4af1c-03ab-4556-93a3-2de1f1c1bc4c.png",
+      "buttonText": "View release",
+      "link": "",
+      "visible": true
+    }
+  ],
+  "events": [
+    {
+      "date": "15TH November 2026",
+      "title": "BRICOSS Science & Innovation, Talent and Culture Festival"
+    }
+  ],
+  "gallery": [
+    "/uploads/80d6ae6f-d1fa-4e29-bf9d-07acabba50d0.png",
+    "/uploads/5803177b-f466-4160-89ed-836801303150.png"
+  ]
+}

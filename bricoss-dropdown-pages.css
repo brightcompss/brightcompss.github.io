@@ -1,0 +1,18 @@
+/* Student Affairs and Events content layout only: never style navigation/header. */
+main#main:has(.school-subpage){background:#f4f7fb;min-height:70vh}
+main#main .sp-banner{background:linear-gradient(115deg,#0b2c50,#174d7b)!important;color:#fff!important;padding:64px 20px 58px!important;min-height:230px!important;text-align:center!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+main#main .sp-banner h1{font-size:clamp(30px,4vw,46px)!important;line-height:1.18!important;color:#fff!important;margin:16px 0 12px!important}
+main#main .sp-banner p{color:#e0effd!important;margin:0!important;font-size:15px!important}
+main#main .sp-banner .sp-eyebrow{color:#ffcb68!important;font-size:11px!important;letter-spacing:.17em!important;font-weight:800!important}
+main#main .school-subpage{box-sizing:border-box!important;width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:48px 24px 80px!important;min-height:400px!important}
+main#main .school-subpage > .container{box-sizing:border-box!important;max-width:none!important;width:100%!important;padding:0!important;margin:0 auto!important}
+main#main .school-subpage .sp-lead{max-width:850px!important;font-size:16px!important;line-height:1.85!important;color:#48607b!important;margin:0 0 28px!important}
+main#main .school-subpage .sp-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important}
+main#main .school-subpage .sp-card{box-sizing:border-box!important;min-width:0!important;background:#fff!important;border:1px solid #dce6f2!important;border-radius:16px!important;padding:26px!important;box-shadow:0 8px 26px rgba(9,42,75,.06)!important;height:100%!important}
+main#main .school-subpage .sp-card h2,main#main .school-subpage .sp-card h3{font-size:20px!important;line-height:1.3!important;color:#0b315b!important;margin:0 0 12px!important}
+main#main .school-subpage .sp-card p,main#main .school-subpage .sp-card li{font-size:14px!important;line-height:1.8!important;color:#506881!important}
+main#main .school-subpage .sp-card a{max-width:100%}
+main#main .school-subpage .sp-note{border-left:4px solid #e6a528!important;border-radius:10px!important;background:#fff7e6!important;padding:17px 20px!important;margin:24px 0 0!important;color:#77531d!important}
+main#main .school-subpage .sp-events-list article{border-bottom:1px solid #e4ebf3;padding:12px 0}
+@media(max-width:840px){main#main .school-subpage .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:580px){main#main .sp-banner{padding:46px 18px!important;min-height:190px!important}main#main .school-subpage{padding:32px 16px 60px!important}main#main .school-subpage .sp-grid{grid-template-columns:1fr!important}main#main .school-subpage .sp-card{padding:22px!important}}

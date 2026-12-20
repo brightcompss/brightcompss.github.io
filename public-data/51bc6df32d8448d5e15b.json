@@ -1,0 +1,156 @@
+{
+  "prefects": [
+    {
+      "id": "office-1",
+      "office": "Head Prefect",
+      "name": "Kyomugisha Patience",
+      "description": "Provides overall leadership to the prefectural body, coordinates prefect duties, promotes discipline and teamwork, and serves as a link between students and school administration.",
+      "image": "/uploads/bbad79c1-8b16-443d-82e4-f4d5f9d315fa.png",
+      "published": true
+    },
+    {
+      "id": "office-2",
+      "office": "Head Girl",
+      "name": "Kiconco Allen",
+      "description": "Leads and represents female students, promotes discipline, good conduct and personal hygiene, supports girls' welfare, and communicates their concerns to school administration.",
+      "image": "/uploads/e6b8019d-498b-468f-b7fd-c5e5f6bc0df6.png",
+      "published": true
+    },
+    {
+      "id": "office-3",
+      "office": "Head Boy",
+      "name": "Kamugisha Isaac",
+      "description": "Leads and represents male students, promotes discipline, responsible behavior and teamwork, supports boys' welfare, and communicates their concerns to school administration.",
+      "image": "/uploads/c9c68f71-840b-4dc1-ad60-b03cbf63b1d5.png",
+      "published": true
+    },
+    {
+      "id": "office-4",
+      "office": "Head Monitor",
+      "name": "Matovu Kalifan",
+      "description": "Coordinates class monitors, promotes punctuality and orderly conduct, supervises classroom responsibilities, and supports the smooth running of daily school routines.",
+      "image": "/uploads/b4b3da80-1ace-4e67-946d-53ca3ccbf773.png",
+      "published": true
+    },
+    {
+      "id": "office-5",
+      "office": "Furniture Prefect",
+      "name": "Wasswa Gedeon",
+      "description": "Promotes proper care and responsible use of school furniture, reports damaged or missing items, encourages classroom organisation, and supports the protection of school property.",
+      "image": "/uploads/480465fb-4c03-4765-801d-3b8baafd0336.png",
+      "published": true
+    },
+    {
+      "id": "office-6",
+      "office": "Sanitary Prefect (Girls)",
+      "name": "Naturinda Enid",
+      "description": "Promotes cleanliness and proper hygiene across the school, coordinates student sanitation duties, encourages responsible waste disposal, and reports sanitation concerns to school administration.",
+      "image": "/uploads/8fe436e4-fa11-4fc7-87e1-57c96ad2041d.png",
+      "published": true
+    },
+    {
+      "id": "office-7",
+      "office": "Entertainment Prefect",
+      "name": "Ssekitoleko Fred",
+      "description": "Coordinates student entertainment and recreational activities, encourages participation in music, dance and drama, promotes students' talents, and supports the organization of school entertainment programmes.",
+      "image": "/uploads/17375203-4906-41a5-8a96-9cb782b3cf46.png",
+      "published": true
+    },
+    {
+      "id": "office-8",
+      "office": "Entertainment Prefect",
+      "name": "Nantongo Shamim",
+      "description": "Coordinates student entertainment and recreational activities, encourages participation in music, dance and drama, promotes students' talents, and supports the organization of school entertainment programmes.",
+      "image": "/uploads/3aba1a48-d5c4-4751-b720-51a6f665f2b3.png",
+      "published": true
+    },
+    {
+      "id": "p-mw6fm6wn-irx3l",
+      "office": "Liturgy Prefect",
+      "name": "Nakidde Joyce",
+      "description": "Coordinates student participation in prayers and spiritual activities, promotes respect during worship, supports the organisation of religious programmes, and encourages good moral conduct among students.",
+      "image": "/uploads/89f39547-7e49-4454-9af7-6aa64dfec529.png",
+      "published": true
+    },
+    {
+      "id": "p-mw6fmwkw-vq3aw",
+      "office": "Liturgy Prefect",
+      "name": "Tumusiime John",
+      "description": "Coordinates student participation in prayers and spiritual activities, promotes respect during worship, supports the organisation of religious programmes, and encourages good moral conduct among students.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fnwyj-ecl0j",
+      "office": "Games and Sports Prefect (Girls)",
+      "name": "Kanyesige Shanitah",
+      "description": "Coordinates boys' participation in sports and games, promotes teamwork, discipline and sportsmanship, assists in organising competitions and encourages students to develop their sporting talents.",
+      "image": "/uploads/f20835c2-8180-41d4-acb6-e071e1217ef7.png",
+      "published": true
+    },
+    {
+      "id": "p-mw6fqqhi-v3y94",
+      "office": "Games and Sports Prefect (Boys)",
+      "name": "Galiwango Moses",
+      "description": "Coordinates girls' participation in sports and games, encourages active involvement in sporting activities, promotes teamwork and sportsmanship, and supports the organisation of school competitions.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fr15e-ljfs1",
+      "office": "Dormitory Governor (Girls)",
+      "name": "Nalule Phionah",
+      "description": "Oversees order, cleanliness and discipline in the girls' dormitories, coordinates dormitory duties, promotes the welfare and safety of female boarders and reports concerns to the responsible staff.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fsdmu-i097m",
+      "office": "Dormitory Governor (Boys)",
+      "name": "Ssekayiba Jackson",
+      "description": "Oversees order, cleanliness and discipline in the boys' dormitories, coordinates dormitory duties, promotes respect for boarding regulations and reports students' welfare concerns to the responsible staff.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fsueq-3imhg",
+      "office": "Mess Prefect",
+      "name": "Turikumukiza Darious",
+      "description": "Promotes order and discipline during meal times, supports orderly food service, encourages cleanliness in the dining area and communicates students' concerns about meals to the responsible staff.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fth9n-ti34o",
+      "office": "Staff Welfare Prefect",
+      "name": "Nantongo Angel",
+      "description": "Promotes respectful communication and cooperation between students and staff, assists with approved staff-related school activities, encourages appreciation of staff contributions and communicates relevant concerns through appropriate channels.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mw6fzxk4-ldcsa",
+      "office": "Internal Affairs Prefect",
+      "name": "Kasagga Umaru",
+      "description": "Promotes discipline, order and responsible behaviour among students, supports the enforcement of school rules and regulations, helps resolve minor student concerns, encourages peaceful relationships and cooperation, and reports matters requiring attention to the school administration.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "p-mwgl3zzm-zwlio",
+      "office": "Library Prefect",
+      "name": "Lunkuse Ketra Kivumbi",
+      "description": "The Library Prefect is responsible for promoting a reading culture and maintaining order in the school library. They encourage students to use library resources, ensure books are handled properly, maintain cleanliness and silence, and assist the librarian in organizing books and monitoring library activities.",
+      "image": "/uploads/f72486be-5f0e-4c7e-8840-39e4d5dcf326.png",
+      "published": true
+    },
+    {
+      "id": "p-mwgl6u85-hj528",
+      "office": "Information Prefect",
+      "name": "Milly Omega",
+      "description": "The Information Prefect is responsible for ensuring effective communication within the school. They help communicate official announcements, notices, school programmes and important updates to students. They also assist in keeping noticeboards updated and ensure that students receive accurate information from the school administration.",
+      "image": "/uploads/b0697179-5538-4836-98dd-a5a69d467859.png",
+      "published": true
+    }
+  ]
+}

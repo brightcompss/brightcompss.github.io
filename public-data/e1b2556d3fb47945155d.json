@@ -1,0 +1,58 @@
+{
+  "festivalAt": "2026-11-15T06:00:00.000Z",
+  "openAt": "2026-11-15T12:00:00.000Z",
+  "closeAt": "2026-11-15T14:00:00.000Z",
+  "title": "Festival Voting",
+  "description": "BRICOSS Science, Innovation, Talent and Cultural Festival",
+  "intro": "Celebrate the ideas, talents and cultural performances of BRICOSS students.",
+  "banner": "",
+  "qr": "",
+  "categories": [
+    {
+      "id": "category-ohyls7gf",
+      "name": "People's choice",
+      "description": "People's choice",
+      "image": "/uploads/b844360e-aa51-467c-ad80-0ac85b6cd40f.png",
+      "published": true
+    }
+  ],
+  "nominees": [
+    {
+      "id": "nominee-v6cdx71z",
+      "name": "Mars",
+      "categoryId": "category-ohyls7gf",
+      "group": "",
+      "description": "IN IT TO WIN IT",
+      "image": "/uploads/a23b9de3-86aa-4057-9310-d824f6cc075e.png",
+      "published": true
+    },
+    {
+      "id": "nominee-9b0gmiez",
+      "name": "Jupiter",
+      "categoryId": "category-ohyls7gf",
+      "group": "",
+      "description": "RESPECT ALL FEAR NONE",
+      "image": "/uploads/7d0e3aa5-b1ff-40b1-b78e-9c2970c8a1bc.png",
+      "published": true
+    },
+    {
+      "id": "nominee-stz5g1su",
+      "name": "Venus",
+      "categoryId": "category-ohyls7gf",
+      "group": "",
+      "description": "FEARLESS AND TRUE",
+      "image": "/uploads/49639bec-89e0-4430-8d6b-fb50790345fc.png",
+      "published": true
+    },
+    {
+      "id": "nominee-6mol54me",
+      "name": "Neptune",
+      "categoryId": "category-ohyls7gf",
+      "group": "",
+      "description": "BEYOND EVERY LIMIT",
+      "image": "/uploads/a1988645-f71b-418c-8bf0-981c6ad0f439.png",
+      "published": true
+    }
+  ],
+  "phase": "closed"
+}

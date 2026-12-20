@@ -1,0 +1,57 @@
+/* BRICOSS Events & Activities: approved wide layout, image-safe */
+.evx-page{background:#fff;color:#0a244d}
+.evx-page .evx-wide{width:min(1390px,calc(100% - 56px));margin-inline:auto}
+.evx-page .evx-hero{min-height:250px;height:auto;padding-block:24px;background-position:center center}
+.evx-page .evx-hero-inner{padding:12px 24px;max-width:1040px}
+.evx-page .evx-body{padding-top:26px;padding-bottom:52px}
+.evx-page .evx-section-title{margin-bottom:18px}
+.evx-page .evx-section-title h2{font-weight:850}
+/* Equal, deliberately wide poster columns; no narrow cropped strips. */
+.evx-page .evx-poster-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:18px;min-height:0;align-items:stretch}
+.evx-page .evx-poster-grid>:nth-child(n+4){display:none!important}
+.evx-page .evx-poster{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;min-height:0;height:auto;overflow:hidden;border:1px solid #d6e1ed;background:#fff;color:#082851;border-radius:15px;box-shadow:0 5px 16px #0a274220;text-align:left;transition:transform .15s ease,box-shadow .15s ease}
+.evx-page .evx-poster:first-child{border:2px solid #e7ab19}
+.evx-page .evx-poster:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0a274230}
+.evx-page .evx-poster img{display:block;flex:0 0 auto;max-width:100%;width:100%;height:320px;min-height:0;object-fit:contain;object-position:center;background:#eff3f8;border-radius:0}
+.evx-page .evx-poster:first-child img{object-fit:contain;background:#f4f6f9}
+.evx-page .evx-poster-label{position:static;background:#fff;padding:14px 16px 17px;color:#082752;font-size:15px;line-height:1.35;display:flex;flex-direction:column;gap:6px;min-height:81px;font-weight:850;box-shadow:none}
+.evx-page .evx-poster-label small{color:#976400;font-size:12px;line-height:1.3;font-weight:750}
+.evx-page .evx-feature-label{z-index:2;top:12px;right:12px;background:#ffcb4b;color:#08254c;box-shadow:0 2px 8px #0002}
+.evx-page .evx-empty-poster{display:none!important}
+.evx-page .evx-poster-placeholder{flex:1;min-height:310px;color:white}
+.evx-page .evx-filters{padding:0;margin:23px 0 23px;gap:9px}
+.evx-page .evx-columns{grid-template-columns:minmax(0,1.95fr) minmax(310px,.9fr);gap:25px;margin-top:0}
+.evx-page .evx-upcoming{min-width:0}
+.evx-page .evx-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.evx-page .evx-event-card{padding:11px;min-height:270px;border-radius:12px;box-shadow:0 3px 10px #0a274218}
+.evx-page .evx-event-card .evx-card-image{width:100%;height:120px;object-fit:contain;background:#f2f5fa;border-radius:9px;margin-bottom:11px}
+.evx-page .evx-event-card .evx-card-top{gap:9px}
+.evx-page .evx-event-card .evx-card-details h3{font-size:14px}
+.evx-page .evx-important{padding-top:0}
+.evx-page .evx-important h2{font-size:22px;margin:0 0 20px}
+.evx-page .evx-date-row{grid-template-columns:105px 1fr;align-items:center;padding:12px 11px}
+.evx-page .evx-dialog img{object-fit:contain;max-height:70vh;height:auto}
+@media(max-width:1050px){
+ .evx-page .evx-poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .evx-page .evx-poster img{height:280px}
+ .evx-page .evx-columns{grid-template-columns:1fr}
+ .evx-page .evx-important{padding-top:12px}
+}
+@media(max-width:700px){
+ .evx-page .evx-wide{width:calc(100% - 28px)}
+ .evx-page .evx-hero{min-height:215px}
+ .evx-page .evx-poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .evx-page .evx-poster-grid>:first-child{grid-column:1/-1}
+ .evx-page .evx-poster:first-child img{height:300px}
+ .evx-page .evx-poster img{height:235px}
+ .evx-page .evx-poster-label{font-size:13px;padding:10px 11px 12px;min-height:75px}
+ .evx-page .evx-card-grid{grid-template-columns:1fr}
+ .evx-page .evx-event-card{min-height:0}
+ .evx-page .evx-event-card .evx-card-image{height:180px}
+ .evx-page .evx-filters{margin-top:17px;margin-bottom:18px}
+}
+@media(max-width:420px){
+ .evx-page .evx-poster-grid{grid-template-columns:1fr}
+ .evx-page .evx-poster-grid>:first-child{grid-column:auto}
+ .evx-page .evx-poster img,.evx-page .evx-poster:first-child img{height:310px}
+}

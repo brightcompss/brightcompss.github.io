@@ -1,0 +1,10 @@
+/* Compact viewer rating within Production details — movie pages only. */
+.film-page .film-details-list > dt.movie-rating-term{grid-column:1 / -1!important;margin:7px 0 0!important;padding:9px 0 0!important;border-top:1px solid #334155;font-size:13px!important}
+.film-page .film-details-list > dd.movie-rating-value{grid-column:1 / -1!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+.film-page .movie-rating-value .movie-ratings{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.film-page .movie-rating-value .movie-ratings h2{font-size:13px!important;line-height:1.25!important;margin:1px 0 5px!important}
+.film-page .movie-rating-value .movie-rating-summary{font-size:12px!important;line-height:1.35!important;margin:0 0 6px!important}
+.film-page .movie-rating-value .movie-rating-picker{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:2px!important;margin:5px 0!important;width:100%!important;max-width:100%!important}
+.film-page .movie-rating-value .movie-rating-picker[hidden]{display:none!important}
+.film-page .movie-rating-value .movie-rating-picker .movie-star{display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;min-height:30px!important;padding:3px 0!important;font-size:19px!important;line-height:1!important;border-radius:4px!important}
+.film-page .movie-rating-value .movie-rating-notice{font-size:11px!important;line-height:1.4!important;margin:5px 0 0!important}

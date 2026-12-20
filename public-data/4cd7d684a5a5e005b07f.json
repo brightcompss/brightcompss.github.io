@@ -1,0 +1,51 @@
+{
+  "title": "Science Club",
+  "tagline": "Explore • Experiment • Innovate • Solve • Create",
+  "intro": "The Science Club encourages curiosity, scientific investigation, experiments and student innovation.",
+  "joinLink": "/contact.html",
+  "activities": [
+    "Hands-on scientific experiments",
+    "Innovation and technology projects",
+    "Research and inquiry sessions",
+    "Science exhibitions and demonstrations",
+    "Inter-school science and innovation events",
+    "Guidance and mentorship from teachers"
+  ],
+  "projects": [
+    {
+      "title": "Smart Irrigation System",
+      "description": "Water saving system",
+      "image": "/uploads/a9b527fa-ed91-4365-b5ea-6a53d3162520.png"
+    },
+    {
+      "title": "Power solar model",
+      "description": "A simple renewable energy source",
+      "image": "/uploads/a375b7c3-e750-403b-bb1d-19727255b5b0.png"
+    },
+    {
+      "title": "Water Purification Filter",
+      "description": "Low-cost clean water solution",
+      "image": "/uploads/ea925c44-c5ff-4d76-8d3b-da488eb8c00e.png"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/uploads/033604b1-7cc6-484d-90b4-68638d84cc0a.png",
+      "caption": ""
+    },
+    {
+      "image": "/uploads/5204e225-efd0-443c-8e04-c3b65c9f0eb5.png",
+      "caption": ""
+    },
+    {
+      "image": "/uploads/0daa8f8a-4de3-4553-aeb0-c0951bdf8bb2.png",
+      "caption": ""
+    },
+    {
+      "image": "/uploads/fea8a6d2-46f4-49fe-bdac-1e0cabc0a0d1.png",
+      "caption": ""
+    }
+  ],
+  "videos": [],
+  "updatedAt": "2026-11-18T16:43:54.690Z"
+}

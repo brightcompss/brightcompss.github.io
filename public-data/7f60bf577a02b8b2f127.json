@@ -1,0 +1,52 @@
+{
+  "staff": [
+    {
+      "id": "director",
+      "role": "Director / Proprietor",
+      "name": "Dr. Nsamba Peter",
+      "bio": "Director and proprietor of Bright Comprehensive Secondary School.",
+      "image": "/uploads/29b54634-0145-485d-a3e5-5fef9948665f.jpg",
+      "published": true
+    },
+    {
+      "id": "head",
+      "role": "Head Teacher",
+      "name": "Mr. Kikora Seth",
+      "bio": "Head Teacher of Bright Comprehensive Secondary School.",
+      "image": "/uploads/e7542a14-4bd5-4381-a82c-f66b0161636e.png",
+      "published": true
+    },
+    {
+      "id": "deputy",
+      "role": "Deputy Head Teacher – Academics",
+      "name": "Mr. Nsamba Seth",
+      "bio": "Supports academic leadership and coordination.",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "bursar",
+      "role": "Bursar",
+      "name": "Mrs. Hanney Nsamba",
+      "bio": "School bursar.",
+      "image": "/uploads/140cf428-ba78-4431-ba5f-919bc17ef31d.jpg",
+      "published": true
+    },
+    {
+      "id": "dos",
+      "role": "Director of Studies",
+      "name": "Mr. Enos Zinaabala",
+      "bio": "",
+      "image": "",
+      "published": true
+    },
+    {
+      "id": "academic-manager",
+      "role": "Academic Manager",
+      "name": "Mrs. Kisaakye Moreen",
+      "bio": "",
+      "image": "",
+      "published": true
+    }
+  ]
+}

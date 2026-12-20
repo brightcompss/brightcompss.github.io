@@ -1,0 +1,27 @@
+/* BRICOSS approved Prefects mockup - visual refinements only. */
+body .px-page{background:#f7faff}
+body .px-hero{min-height:420px;background:linear-gradient(100deg,#052250 0%,#0a4688 47%,#1379be 100%);border-top:2px solid #f4c243}
+body .px-hero-inner{width:min(1420px,calc(100% - 50px));max-width:none;min-height:420px;grid-template-columns:minmax(360px,.83fr) minmax(0,1.17fr);gap:0}
+body .px-hero-copy{padding:40px 0 58px}
+body .px-hero-copy h1{font-size:clamp(52px,5vw,76px)}
+body .px-summary{max-width:490px}
+body .px-hero-illustration{background-image:url('assets/bricoss-prefects-vote-hero.webp');background-position:center center;background-repeat:no-repeat;background-size:cover;height:420px;align-self:stretch;filter:none;border-radius:0;mask-image:linear-gradient(to right,transparent 0%,black 12%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 12%)}
+body .px-hero::after{z-index:3;bottom:-90px;pointer-events:none}
+body .px-hero-actions{max-width:470px}
+body .px-btn{font-size:14px;transition:transform .18s}
+body .px-values{background:#edf5ff}
+body .px-shell{width:min(1400px,calc(100% - 50px))}
+body .px-content{padding-top:35px}
+body .px-leader-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body .px-leader-card{background:#fff;color:#082b57;border:1px solid #dce4f1;border-bottom:5px solid #f0b624;display:grid;grid-template-columns:35% minmax(0,1fr);min-height:205px;border-radius:20px;box-shadow:0 10px 22px #0f28501b;overflow:hidden}
+body .px-leader-photo,body .px-leader-art{height:100%;min-height:200px;position:relative;background:#dce8f6;overflow:hidden}
+body .px-leader-photo img{height:100%;width:100%;display:block;object-fit:cover;object-position:center top}
+body .px-leader-info{padding:18px 16px;min-height:0;display:flex;flex-direction:column;justify-content:center}
+body .px-leader-info h3{color:#092f67;font-size:19px;margin:0 0 8px;line-height:1.25}
+body .px-leader-info strong{color:#a56d00;font-weight:800;font-size:13px;margin:0 0 3px}
+body .px-leader-info p{color:#29445d;font-size:13px;line-height:1.46;margin:8px 0 0}
+body .px-chess{font-size:48px}
+body .px-council-link{color:#064592}
+@media(min-width:1450px){body .px-hero-inner{width:min(1500px,calc(100% - 70px))}}
+@media(max-width:1000px){body .px-hero-inner{grid-template-columns:1fr 1fr}body .px-leader-card{grid-template-columns:1fr}body .px-leader-photo,body .px-leader-art{height:185px;min-height:185px}body .px-leader-info{min-height:130px}}
+@media(max-width:700px){body .px-hero{min-height:0}body .px-hero-inner{grid-template-columns:1fr;min-height:0;width:calc(100% - 30px)}body .px-hero-copy{padding:36px 0 28px}body .px-hero-illustration{display:block;height:220px;mask-image:none;-webkit-mask-image:none;background-size:cover;background-position:50% 48%}body .px-hero::after{bottom:-95px}body .px-shell{width:calc(100% - 28px)}body .px-leader-grid{grid-template-columns:1fr}body .px-leader-card{grid-template-columns:38% 62%;min-height:190px}body .px-leader-photo,body .px-leader-art{height:100%;min-height:190px}body .px-leader-info{padding:12px;min-height:0}}

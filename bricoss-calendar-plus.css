@@ -1,0 +1,25 @@
+.cal-day-panel{margin-top:14px;padding:14px;border:1px solid #b7d1ee;border-radius:12px;background:#f4f8ff}.cal-day-panel h3{margin:0 0 10px;font-size:16px;color:#0b3567}.cal-day-event{display:block;width:100%;padding:11px;border:1px solid #cedeee;background:#fff;border-radius:9px;color:#0b3567;font-weight:700;text-align:left;margin:6px 0;cursor:pointer}.cal-event{display:flex!important;gap:12px;align-items:center;text-align:left}.cal-event>div{min-width:0;flex:1}.cal-event-poster{width:64px;height:78px;border-radius:7px;object-fit:cover;flex-shrink:0}.cal-dialog-poster{width:min(100%,240px);max-height:300px;object-fit:contain;border-radius:9px;margin:10px 0}.cal-term-planner{padding:18px 20px;border-radius:16px;background:white;border:1px solid #d2dfed;margin-bottom:18px}.cal-term-planner h2{font-size:20px;color:#082f5c;margin:0 0 12px}.cal-term-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}.cal-term-item{border:1px solid #d2e2f2;border-radius:9px;padding:12px;background:#f4f8fe;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:#0c3767}.cal-term-item small{font-weight:500;color:#506984}.cal-side-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cal-side-top select{max-width:100%;min-width:145px;padding:9px 12px;border:1px solid #d1e0f1;border-radius:9px;background:#fff;color:#163e6b;font:inherit}.cal-download a{display:inline-block!important}.cal-download a[hidden]{display:none!important}
+@media(max-width:720px){.cal-side-top{flex-direction:column;align-items:stretch}.cal-side-top select{width:100%;font-size:16px}.cal-term-list{grid-template-columns:1fr 1fr}.cal-day-panel{padding:10px}}@media(max-width:400px){.cal-term-list{grid-template-columns:1fr}}
+
+/* BRICOSS_CALENDAR_GALLERY_V1 */
+.cal-dialog{width:min(94vw,740px);max-width:740px;max-height:90vh;overflow-y:auto;box-sizing:border-box;padding:22px;border:0;border-radius:18px;box-shadow:0 20px 70px #061e3c66}
+.cal-dialog::backdrop{background:rgba(4,18,41,.72)}
+.cal-event-photo-viewer[hidden],.cal-event-no-photo[hidden]{display:none!important}
+.cal-event-photo-viewer{margin:16px 0 20px}
+.cal-event-photo-frame{display:flex;align-items:center;justify-content:center;gap:8px;background:#082348;border-radius:14px;padding:12px;min-height:220px;max-height:65vh}
+.cal-event-photo-frame>.cal-dialog-poster{display:block;object-fit:contain;width:auto;max-width:calc(100% - 85px);height:auto;max-height:60vh;margin:0;border-radius:8px}
+.cal-event-photo-frame>.cal-dialog-poster[hidden]{display:none}
+.cal-event-photo-arrow{border:1px solid #ffffff88;background:#fff;color:#082348;border-radius:50%;min-width:35px;width:35px;height:35px;font-size:27px;cursor:pointer;flex-shrink:0}
+.cal-event-photo-arrow[hidden]{visibility:hidden}
+.cal-image-counter{text-align:center;font-size:12px;color:#46658a;margin:8px 0}
+.cal-image-thumbnails{display:flex;justify-content:center;gap:9px;overflow-x:auto;padding:4px 2px 8px}
+.cal-photo-thumb{border:2px solid transparent;background:#f3f7fc;border-radius:8px;padding:3px;cursor:pointer;flex:0 0 auto}
+.cal-photo-thumb.selected{border-color:#f6b91c}
+.cal-photo-thumb img{display:block;width:58px;height:65px;object-fit:contain}
+.cal-event-no-photo{padding:22px;text-align:center;background:#f1f6fd;border:1px dashed #bdcee4;color:#4d6683;border-radius:12px;margin:14px 0}
+@media(max-width:600px){.cal-dialog{padding:15px}.cal-event-photo-frame{padding:6px;gap:4px;min-height:160px}.cal-event-photo-frame>.cal-dialog-poster{max-width:calc(100% - 72px)}.cal-event-photo-arrow{width:29px;min-width:29px;height:29px;font-size:22px}}
+
+/* BRICOSS_CALENDAR_SINGLE_PHOTO_V1: hide legacy stacked poster, not the gallery */
+#cal-dialog > img.cal-dialog-poster, #cal-dialog > img#cal-dialog-poster, #cal-dialog .cal-dialog-bar ~ img.cal-dialog-poster {display:none!important}
+#cal-dialog .cal-event-photo-viewer .cal-dialog-poster {display:block!important}
+#cal-dialog .cal-event-photo-viewer .cal-dialog-poster[hidden] {display:none!important}

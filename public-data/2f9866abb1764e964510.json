@@ -1,0 +1,45 @@
+{
+  "overline": "BRIGHT COMPREHENSIVE SECONDARY SCHOOL",
+  "title": "Contact Us",
+  "subtitle": "Get in touch with BRICOSS. We are here to answer your enquiries, guide you on admissions, fees, academics and other school services.",
+  "phone": "0741458887",
+  "email": "brightcompss@gmail.com",
+  "location": "Maddu, Gomba District, Uganda",
+  "postal": "P.O. Box 122, Maddu",
+  "formHeading": "Send Us a Message",
+  "formDescription": "Have a question, suggestion or inquiry? Fill in the form below and we shall get back to you soon.",
+  "buttonLabel": "Send Message",
+  "heroImage": "",
+  "campusImage": "",
+  "mapImage": "",
+  "logoImage": "",
+  "subjects": [
+    "General Inquiry",
+    "Admissions",
+    "Fees & Payments",
+    "Academics",
+    "School Events"
+  ],
+  "links": [
+    {
+      "title": "Admissions Enquiries",
+      "description": "Ask about joining BRICOSS",
+      "url": "admissions.html"
+    },
+    {
+      "title": "Fees & Payments",
+      "description": "Get guidance on school fees",
+      "url": "facilities.html"
+    },
+    {
+      "title": "Academics",
+      "description": "Inquire about our programmes",
+      "url": "academics.html"
+    },
+    {
+      "title": "School Events",
+      "description": "Information about upcoming activities",
+      "url": "events.html"
+    }
+  ]
+}

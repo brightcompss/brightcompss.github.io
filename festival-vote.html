@@ -1,0 +1,257 @@
+<!doctype html><html lang="en"><head><script src="bricoss-static-public.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08264a"><meta name="description" content="Festival Voting at Bright Comprehensive Secondary School"><link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="school-v3.css"><script src="site.js" defer></script><title>School Voting | BRICOSS</title><link rel="stylesheet" href="bricoss-final-header.css?v=1"><link rel="stylesheet" href="bricoss-dropdown-pages.css?v=1"><!-- BRICOSS_FESTIVAL_DISPLAY_REPAIR_V1 --><style>
+.fv-page{background:#f3f7fd;color:#082b54}.fv-hero{background:#071f4b url('bricoss-festival-banner.png') center center/cover no-repeat;position:relative;min-height:330px;display:flex;align-items:end;justify-content:center;padding:176px 20px 25px}.fv-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:940px;width:100%;position:relative;z-index:1}.fv-clock{background:rgba(5,26,65,.96);border:2px solid #f8ca48;border-radius:16px;padding:12px 17px;color:white;text-align:center;box-shadow:0 8px 24px #06163288}.fv-clock:first-child{border-color:#6ec5ff}.fv-clock h2{margin:0 0 7px;font-size:1.12rem;color:white}.fv-digits{display:flex;gap:8px;justify-content:center}.fv-unit{background:#123966;border:1px solid #6085ac;border-radius:9px;min-width:64px;padding:7px 4px}.fv-unit strong{display:block;color:#ffce48;font-size:clamp(18px,2vw,29px);font-variant-numeric:tabular-nums}.fv-unit small{display:block;color:#e1edff;font-size:11px}.fv-state{margin:7px 0 0;font-size:.85rem;color:#e0edff}.fv-status-open{color:#72f0aa!important}.fv-status-closed{color:#f3b1b1!important}.fv-content{max-width:1120px;margin:0 auto;padding:32px 20px 65px}.fv-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.fv-info{background:white;border:1px solid #d6e1ed;padding:20px;border-radius:14px;box-shadow:0 4px 13px #1b4c7a14}.fv-info h3{color:#082b54;margin:0 0 12px}.fv-link{display:inline-block;background:#ffd04f;color:#082b54!important;font-weight:750;text-decoration:none;padding:9px 16px;border-radius:9px;margin-top:8px}.fv-footnote{font-size:13px;color:#536d90}.fv-live-badge{display:inline-block;padding:6px 12px;background:#e8f2ff;border-radius:40px;font-size:.83rem;font-weight:700}.fv-hero .fv-clocks{margin-top:auto}@media(max-width:750px){.fv-hero{min-height:350px;background-size:auto 100%;padding-top:190px;padding-bottom:14px}.fv-clocks{grid-template-columns:1fr;max-width:450px;gap:9px}.fv-clock{padding:9px}.fv-info-grid{grid-template-columns:1fr}.fv-unit{min-width:0;flex:1}.fv-clock h2{font-size:1rem}}@media(min-width:751px){.fv-hero{background-size:100% auto}}
+
+/* Conceal the obsolete status printed into the artwork; only the live elements below show a status. */
+.fv-hero:before{content:"";position:absolute;left:40%;width:20%;top:49%;height:23%;background:linear-gradient(90deg,transparent,#082452 22%,#082452 78%,transparent);pointer-events:none}
+
+/* Ensure banner and countdowns are visible even when original theme rules are missing. */
+.fv-page {display:block;min-height:75vh;font-family:Arial, sans-serif;} .fv-hero{box-sizing:border-box;min-height:380px;} .fv-clocks{box-sizing:border-box;} .fv-clock,.fv-info{box-sizing:border-box;} .fv-content h2{font-size:1.65rem;margin:0 0 12px;} .fv-content>p{margin:0 0 18px;} .fv-digits{align-items:stretch;} .fv-link[hidden]{display:none!important;}
+@media(max-width:900px){.fv-hero{background-size:cover!important;background-position:center!important;padding-top:185px;}}
+
+
+</style>
+<style>
+/* BRICOSS_FESTIVAL_FULL_MOCKUP_V1 — festival page below the existing live countdown banner */
+.fv-page{background:#f5f8fc!important;color:#0a2851!important}
+.fx-intro{padding:17px 20px 11px;background:#fff;text-align:center;border-bottom:1px solid #e7eef7}.fx-intro p{max-width:1000px;margin:0 auto;font-size:clamp(14px,1.25vw,18px);color:#153456;line-height:1.5}
+.fx-shell{max-width:1440px;margin:auto;padding:24px 28px 50px;font-family:inherit}
+.fx-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fx-highlights article,.fx-highlight-link{min-width:0;display:flex;align-items:flex-start;gap:12px;border:1px solid #dbe5f0;border-left:4px solid #f5b824;border-radius:15px;background:#fff;padding:17px 13px;box-shadow:0 5px 17px #122f5611;text-decoration:none;color:#082a52!important}
+.fx-highlights h3{font-size:14px;margin:0 0 5px;color:#091c39}.fx-highlights strong{display:block;font-size:15px;color:#092e61}.fx-highlights p{font-size:12px;line-height:1.45;margin:7px 0 0;color:#526784}.fx-ico{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#fff1cf;color:#b87d00;font-weight:900;font-size:23px}.fx-highlight-link>b{align-self:center;margin-left:auto;color:#ce9210;font-size:26px}
+.fx-section-heading{text-align:center;margin:26px 0 17px}.fx-section-heading h2{font-size:clamp(24px,2.3vw,32px);color:#0c2f5c;margin:0 0 5px}.fx-section-heading p{margin:0;color:#576b87;font-size:14px}
+.fx-category-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}.fx-cat{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;min-height:145px;padding:12px;border:1px solid #d2deed;border-bottom:5px solid #ffbd32;border-radius:14px;color:#fff;cursor:pointer;font:800 16px/1.25 inherit;overflow:hidden;text-shadow:0 2px 6px #0008;box-shadow:0 6px 15px #17315122;transition:transform .2s,box-shadow .2s}.fx-cat:hover,.fx-cat:focus-visible{transform:translateY(-4px);box-shadow:0 9px 22px #1a3e6e44;outline:2px solid #ffca55;outline-offset:2px}.fx-cat span{display:block}.fx-cat-art{margin:auto;font-size:51px;line-height:1.1;color:#ffdf86}.fx-cat-choir{background:linear-gradient(140deg,#135d95,#071e55)}.fx-cat-drama{background:linear-gradient(135deg,#ae2843,#260c2c)}.fx-cat-dance{background:linear-gradient(140deg,#642fbd,#101647)}.fx-cat-science{background:linear-gradient(135deg,#1488bb,#05385a)}.fx-cat-culture{background:linear-gradient(140deg,#b66a1b,#44220b)}.fx-cat-poetry{background:linear-gradient(140deg,#a84b85,#231144)}.fx-proposed{font-size:12px;text-align:center;color:#60748d;margin:11px 0 24px}
+.fx-bottom-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:14px;align-items:stretch}.fx-panel{min-width:0;background:#fff;border:1px solid #dce5ef;border-radius:17px;box-shadow:0 3px 17px #0d31500e;padding:20px}.fx-panel h2{font-size:22px;color:#0d315b;margin:0 0 5px}.fx-panel p{font-size:13px;color:#526684;margin:5px 0 12px;line-height:1.55}.fx-panel-head{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.fx-panel-head a,.fx-news-link{border:1px solid #eed28b;border-radius:20px;text-decoration:none;padding:8px 10px;font-size:12px;font-weight:700;white-space:nowrap;color:#0a3261!important}.fx-nominee-grid{display:grid;min-height:230px}.fx-nominee-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed #d7e3f2;border-radius:13px;background:linear-gradient(145deg,#f5faff,#edf4ff);padding:17px}.fx-nominee-empty span{font-size:39px;color:#c88d16}.fx-nominee-empty h3{font-size:17px;color:#103c72;margin:3px 0}.fx-nominee-empty p{max-width:320px}
+.fx-how ol{padding:0;list-style:none;margin:13px 0 0;display:grid;gap:9px}.fx-how li{display:flex;align-items:center;gap:10px;border:1px solid #e0e8f2;border-radius:11px;background:#f8fbff;padding:11px}.fx-how li>b{display:grid;place-items:center;background:#ffc83f;color:#062955;border-radius:50%;width:31px;height:31px;flex:none;box-shadow:0 2px 5px #0002}.fx-how li strong{display:block;font-size:13px;color:#11294b}.fx-how li small{display:block;font-size:11px;color:#536a86;line-height:1.35;margin-top:3px}
+.fx-tabs{display:flex;gap:5px;margin:13px 0}.fx-tabs button{font-size:11px;flex:1;border:0;border-radius:9px;padding:9px 3px;background:#edf2f9;color:#23446e;cursor:pointer}.fx-tabs button[aria-selected=true]{background:#ffcc47;color:#072d57;font-weight:800}.fx-tab-panel{font-size:13px;line-height:1.65;min-height:105px;color:#344f70}.fx-tab-panel a{color:#045da5}.fx-side-status{border:1px solid #f6da85;background:#fffaf0;padding:13px;display:flex;gap:12px;align-items:center;border-radius:12px;margin-top:12px}.fx-side-status>span{font-size:30px;color:#ba8500}.fx-side-status strong{font-size:14px;color:#122e54}.fx-side-status p{margin:3px 0 0;font-size:12px}.fx-news-link{display:inline-block;margin-top:13px}
+@media(max-width:1130px){.fx-highlights{grid-template-columns:repeat(2,1fr)}.fx-category-row{grid-template-columns:repeat(3,1fr)}.fx-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-featured{grid-column:span 2}}
+@media(max-width:650px){.fx-shell{padding:15px 12px 30px}.fx-highlights{grid-template-columns:1fr}.fx-category-row{grid-template-columns:repeat(2,1fr);gap:8px}.fx-cat{min-height:130px}.fx-bottom-grid{grid-template-columns:1fr}.fx-featured{grid-column:auto}.fx-panel-head{flex-direction:column}.fx-panel{padding:16px}.fx-intro p{font-size:13px}}
+
+</style>
+<!-- BRICOSS_FESTIVAL_SOURCE_LAYOUT_V1 -->
+<link rel="stylesheet" href="festival-fix-public.css?v=1">
+<script defer src="festival-fix-public.js?v=1"></script>
+<style id="BRICOSS_FESTIVAL_V9_PRESENTATION_V1">
+/* V9 homepage polish while retaining the existing official BRICOSS image and countdowns. */
+#festival-explore{background:#f3f7fd!important}
+#festival-explore .fx-category-row .fx-cat{border-radius:16px!important;box-shadow:0 8px 22px #1a375e17!important;transition:transform .2s}
+#festival-explore .fx-category-row .fx-cat:hover{transform:translateY(-3px)}
+#festival-explore #fx-nominee-grid .br-nom{border-radius:16px!important;box-shadow:0 8px 20px #14304a14!important}
+#festival-explore #br-festival-vote{background:linear-gradient(112deg,#0b2445,#234568 78%,#856b35)!important;border:1px solid #ddb454!important;border-radius:18px!important}
+#festival-explore #br-festival-vote .br-call{background:#e9b854!important;color:#10233f!important;border-radius:11px!important}
+
+</style>
+<link rel="stylesheet" href="/bricoss-mobile-all-pages.css?v=1">
+
+<style id="br-v12-style">
+/* BRICOSS voting identity V12: one banner with embedded live clocks */
+#main.fv-page #br-v12-hero{position:relative!important;isolation:isolate;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-sizing:border-box;width:100%;min-height:300px!important;height:auto!important;padding:26px 18px 24px!important;background:linear-gradient(115deg,#071c3c,#123d70)!important;overflow:hidden;border:0!important;border-bottom:4px solid #f5bc36!important;text-align:center}
+#main.fv-page #br-v12-hero:before,#main.fv-page #br-v12-hero:after{content:none!important;display:none!important}
+#br-v12-hero #br-v11-banner{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:center;z-index:-2;margin:0!important;opacity:1}
+#br-v12-hero #br-v11-banner[hidden]{display:none!important}
+#br-v12-hero .br-v12-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,21,48,.86),rgba(6,28,61,.78) 50%,rgba(5,21,48,.86));pointer-events:none}
+#br-v12-hero #br-v11-brand{position:relative;z-index:1;width:min(100%,1100px);margin:0!important;padding:0!important;box-sizing:border-box;color:#fff!important}
+#br-v12-hero .br-v11-school{font:800 11px/1.4 Arial,sans-serif!important;letter-spacing:2px;color:#ffd04f!important;text-transform:uppercase;margin:0 0 8px!important}
+#br-v12-hero #br-v11-title{font-size:clamp(26px,4.3vw,52px)!important;line-height:1.12!important;font-weight:850!important;color:#fff!important;margin:0!important;overflow-wrap:anywhere;text-shadow:0 2px 6px #0008}
+#br-v12-hero #br-v11-subtitle{font-size:clamp(12px,1.4vw,17px)!important;line-height:1.4;color:#e9f2ff!important;margin:8px 0 0!important;overflow-wrap:anywhere}
+#br-v12-hero #br-v11-subtitle:empty{display:none}
+#br-v12-hero .fv-clocks{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;max-width:580px!important;width:100%!important;margin:0 auto!important;padding:0!important;transform:none!important;align-items:stretch!important;box-sizing:border-box!important;z-index:1}
+#br-v12-hero .fv-clock{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-width:0!important;min-height:92px;box-sizing:border-box!important;width:auto!important;padding:9px 8px!important;background:rgba(5,24,53,.92)!important;border:1px solid #eebf47!important;border-radius:10px!important;box-shadow:none!important;gap:3px;color:#fff!important}
+#br-v12-hero .fv-clock:first-child{border-color:#72bfff!important}
+#br-v12-hero .fv-clock h2{font-size:13px!important;line-height:1.2!important;margin:0 0 3px!important;color:white!important}
+#br-v12-hero .fv-digits{max-width:100%!important;gap:4px!important;justify-content:center!important;align-items:stretch!important}
+#br-v12-hero .fv-unit{min-width:0!important;width:40px!important;flex:0 1 40px!important;box-sizing:border-box!important;padding:4px 2px!important;border-radius:5px!important}
+#br-v12-hero .fv-unit strong{font:800 18px/1.1 Arial,sans-serif!important;color:#ffd04f!important;font-variant-numeric:tabular-nums!important}
+#br-v12-hero .fv-unit small{font-size:9px!important;line-height:1.35!important;color:#e6efff!important}
+#br-v12-hero .fv-state{font-size:10px!important;line-height:1.35!important;margin:2px 0 0!important;color:#e6efff}
+#br-v12-hero .fv-status-closed{color:#ffb7b7!important}#br-v12-hero .fv-status-open{color:#84f3b5!important}
+#br-v12-hero .fv-link{font-size:11px!important;padding:4px 9px!important;margin:1px 0 0!important}#br-v12-hero .fv-link[hidden]{display:none!important}
+@media(max-width:520px){#main.fv-page #br-v12-hero{gap:15px;min-height:0!important;padding:22px 12px 17px!important}#br-v12-hero .fv-clocks{grid-template-columns:1fr!important;max-width:300px!important;gap:7px!important}#br-v12-hero .fv-clock{min-height:0;padding:8px!important}#br-v12-hero .br-v11-school{letter-spacing:1px;font-size:10px!important}}
+
+</style>
+<style id="br-v13-css">/* V13 public category details */
+#festival-explore #fx-nominees{display:none!important}
+#festival-explore .fx-bottom-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.br-v13-category #main.fv-page > :not(#br-v13-detail){display:none!important}
+#br-v13-detail{box-sizing:border-box;max-width:1310px;margin:0 auto;padding:26px 24px 52px;color:#0b2b52;line-height:1.55;text-align:left}
+#br-v13-detail *{box-sizing:border-box;min-width:0}
+#br-v13-detail .v13-crumb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:700;color:#59718c}
+#br-v13-detail a{color:#0c437c;text-decoration:none}
+#br-v13-detail .v13-hero{display:grid;grid-template-columns:minmax(190px,285px) minmax(0,1fr);gap:32px;padding:24px;border:1px solid #d6b155;border-radius:20px;background:linear-gradient(125deg,#081e40,#124578);color:white;align-items:center;box-shadow:0 8px 24px #09275124}
+#br-v13-detail .v13-cover{width:100%;height:270px;background:#071b35;border:1px solid #ffffff38;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#ffc74d;font-size:80px}
+#br-v13-detail .v13-cover img{width:100%;height:100%;object-fit:contain;display:block}
+#br-v13-detail .v13-kicker{color:#ffd05d;font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 8px}
+#br-v13-detail h1{color:#fff;font-size:clamp(26px,3.2vw,43px);line-height:1.15;margin:0 0 12px;overflow-wrap:anywhere}
+#br-v13-detail .v13-description{font-size:15px;line-height:1.6;color:#e7eef8;white-space:pre-wrap;margin:0 0 18px;overflow-wrap:anywhere}
+#br-v13-detail .v13-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+#br-v13-detail .v13-meta span{border:1px solid #ffffff42;border-radius:30px;padding:6px 12px;background:#ffffff12;font-size:12px;font-weight:700;color:#fff}
+#br-v13-detail .v13-action{display:inline-flex;justify-content:center;align-items:center;background:#ffc43e;color:#08264f!important;font-weight:800;font-size:14px;min-height:44px;padding:10px 17px;border:1px solid #e8af26;border-radius:9px;text-decoration:none;text-align:center}
+#br-v13-detail .v13-action:hover{background:#ffda73}#br-v13-detail a:focus-visible,#br-v13-detail button:focus-visible{outline:3px solid #3685cb;outline-offset:3px}
+#br-v13-detail .v13-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:30px 0 16px}#br-v13-detail h2{font-size:25px;color:#0b2b52;margin:0;line-height:1.2}#br-v13-detail .v13-heading p{margin:4px 0 0;color:#58708d;font-size:14px}
+#br-v13-detail .v13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:18px;align-items:stretch}
+#br-v13-detail .v13-card{display:flex;flex-direction:column;border:1px solid #d9e4f0;border-radius:15px;overflow:hidden;background:white;box-shadow:0 5px 15px #0b2b5210;max-width:310px;width:100%;margin:0 auto}
+#br-v13-detail .v13-photo{aspect-ratio:3/4;width:100%;background:#edf2f8;display:flex;justify-content:center;align-items:center;color:#7990a9;flex-direction:column;gap:7px;font-size:13px;overflow:hidden}
+#br-v13-detail .v13-photo img{width:100%;height:100%;object-fit:contain;display:block}#br-v13-detail .v13-photo .v13-icon{font-size:36px}
+#br-v13-detail .v13-card-info{padding:14px;display:flex;flex-direction:column;flex:1;gap:7px}#br-v13-detail .v13-card h3{font-size:18px;line-height:1.25;margin:0;color:#102f56;overflow-wrap:anywhere}#br-v13-detail .v13-group{font-size:13px;color:#5b728a;margin:0}#br-v13-detail .v13-profile{font-size:13px;color:#405d7b;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}#br-v13-detail .v13-card .v13-action{margin-top:auto;width:100%}
+#br-v13-detail .v13-message{padding:25px;background:#fff;border:1px solid #d6e2ef;border-radius:13px;text-align:center;color:#58708d}#br-v13-detail .v13-return{display:inline-block;margin-top:24px;font-weight:800}
+@media(max-width:650px){#festival-explore .fx-bottom-grid{grid-template-columns:1fr!important}#br-v13-detail{padding:16px 12px 32px}#br-v13-detail .v13-hero{grid-template-columns:1fr;gap:16px;padding:16px}#br-v13-detail .v13-cover{height:210px}#br-v13-detail .v13-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#br-v13-detail .v13-card-info{padding:10px}#br-v13-detail .v13-card h3{font-size:15px}#br-v13-detail .v13-action{font-size:12px;padding:8px}#br-v13-detail h2{font-size:21px}}
+@media(max-width:340px){#br-v13-detail .v13-grid{grid-template-columns:1fr}}
+</style><script>if(new URLSearchParams(location.search).has("category"))document.documentElement.classList.add("br-v13-category");</script></head><body class="website redesigned"><a class="skip-link" href="#main">Skip to content</a><header class="site-header bricoss-fixed-header"><div class="container bricoss-fixed-row"><a class="bricoss-fixed-brand" href="index.html"><img src="assets/bricoss-badge.png" alt="BRICOSS badge"><span><strong>BRICOSS</strong><small>Bright Comprehensive Secondary School</small></span></a><button class="bricoss-fixed-mobile" type="button" aria-expanded="false" aria-controls="bricoss-fixed-nav" aria-label="Toggle navigation">☰</button><nav id="bricoss-fixed-nav" class="bricoss-fixed-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-students">Student Affairs <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-students" class="bricoss-fixed-options"><a href="prefects.html">Prefects</a><a href="school-calendar.html">School Calendar</a><a href="co-curricular.html">Co-curricular Activities</a><a href="clubs.html">School Clubs</a><a href="choirs.html">Choirs</a><a href="houses.html">Houses</a></div></div><a href="admissions.html">Admissions</a><a href="facilities.html">Fees Structure &amp; Requirements</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-events">Events <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-events" class="bricoss-fixed-options"><a href="events.html">Events &amp; Activities</a><a href="adverts.html">Updates &amp; Brochure</a><a href="gallery.html">Gallery</a><a href="tours.html">Tours &amp; Travels</a><a href="festival-vote.html">Festival Voting</a></div></div><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-contact">Contact <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-contact" class="bricoss-fixed-options"><a href="contact.html">Contact Us</a><a href="admin.html">Admin Login</a></div></div><a class="bricoss-fixed-apply" href="admissions.html">Apply Now</a></nav></div></header><main id="main" class="fv-page"><!-- BRICOSS_FESTIVAL_LIVE_V1 --><section class="fv-hero" id="br-v12-hero" aria-label="Voting banner"><img id="br-v11-banner" alt="" hidden onerror="this.hidden=true"><div class="br-v12-shade" aria-hidden="true"></div><div id="br-v11-brand"><p class="br-v11-school">Bright Comprehensive Secondary School</p><h1 id="br-v11-title">School Voting</h1><p id="br-v11-subtitle"></p></div><div class="fv-clocks"><div class="fv-clock"><h2>📅 Event Countdown</h2><div class="fv-digits"><div class="fv-unit"><strong id="fv-fest-days">--</strong><small>Days</small></div><div class="fv-unit"><strong id="fv-fest-hours">--</strong><small>Hours</small></div><div class="fv-unit"><strong id="fv-fest-minutes">--</strong><small>Minutes</small></div><div class="fv-unit"><strong id="fv-fest-seconds">--</strong><small>Seconds</small></div></div><p class="fv-state" id="fv-fest-state">Loading event schedule…</p></div><div class="fv-clock"><h2>🗳️ Voting Countdown</h2><div class="fv-digits"><div class="fv-unit"><strong id="fv-vote-days">--</strong><small>Days</small></div><div class="fv-unit"><strong id="fv-vote-hours">--</strong><small>Hours</small></div><div class="fv-unit"><strong id="fv-vote-minutes">--</strong><small>Minutes</small></div><div class="fv-unit"><strong id="fv-vote-seconds">--</strong><small>Seconds</small></div></div><p class="fv-state" id="fv-vote-state">Loading voting schedule…</p><a id="fv-voting-link" class="fv-link" hidden>Vote Now →</a></div></div></section><!-- BRICOSS_FESTIVAL_FULL_MOCKUP_V1 -->
+<section class="fx-intro" aria-label="Voting introduction"><p></p></section>
+<section class="fx-shell" id="festival-explore">
+ <div class="fx-highlights">
+  <article><span class="fx-ico">▦</span><div><h3>Event Date</h3><strong id="fx-fest-date">Loading…</strong><p>Official school event</p></div></article>
+  <article><span class="fx-ico">▤</span><div><h3>Voting Categories</h3><strong>Categories &amp; Nominees</strong><p>Final categories will be confirmed by the organisers</p></div></article>
+  <article><span class="fx-ico">◷</span><div><h3>Voting Status</h3><strong id="fx-vote-badge">Schedule pending</strong><p>Opening and closing times are set by the school</p></div></article>
+  <a class="fx-highlight-link" href="#fx-how"><span class="fx-ico">ⓘ</span><div><h3>How Voting Works</h3><strong>View the voting guide</strong><p>Learn how to select nominees and submit a ballot</p></div><b>›</b></a>
+ </div>
+ <div class="fx-section-heading"><h2>Voting Categories</h2><p>Official nominations appear once approved.</p></div>
+ <div class="fx-category-row" role="list" aria-label="Proposed festival categories">
+  <button type="button" class="fx-cat fx-cat-choir" data-category="Choir"><span class="fx-cat-art">♫</span><span>Choir</span></button>
+  <button type="button" class="fx-cat fx-cat-drama" data-category="Drama"><span class="fx-cat-art">◈</span><span>Drama</span></button>
+  <button type="button" class="fx-cat fx-cat-dance" data-category="Dance"><span class="fx-cat-art">✧</span><span>Dance</span></button>
+  <button type="button" class="fx-cat fx-cat-science" data-category="Science Innovation"><span class="fx-cat-art">⚛</span><span>Science<br>Innovation</span></button>
+  <button type="button" class="fx-cat fx-cat-culture" data-category="Cultural Performance"><span class="fx-cat-art">❖</span><span>Cultural<br>Performance</span></button>
+  <button type="button" class="fx-cat fx-cat-poetry" data-category="Poetry / Spoken Word"><span class="fx-cat-art">♬</span><span>Poetry /<br>Spoken Word</span></button>
+ </div>
+ <p class="fx-proposed">These are illustrative categories from the approved design, not a published list of official contests.</p>
+ <div class="fx-bottom-grid">
+  <section class="fx-panel fx-featured" id="fx-nominees"><div class="fx-panel-head"><div><h2>🏆 Featured Nominees</h2><p>Profiles, photographs and approved nominations.</p></div><a href="news.html">School updates →</a></div>
+    <div class="fx-nominee-grid" id="fx-nominee-grid"><div class="fx-nominee-empty"><span>★</span><h3>Official nominations coming soon</h3><p>The organisers have not yet published nominee profiles here. Once approved, candidate photos, entry names and details can be added.</p></div></div>
+  </section>
+  <section class="fx-panel fx-how" id="fx-how"><h2>☑ How to Vote</h2><p>Follow these steps when official voting opens.</p><ol>
+   <li><b>1</b><span><strong>View nominees</strong><small>Browse approved contestants and profiles</small></span></li>
+   <li><b>2</b><span><strong>Select category</strong><small>Choose the contest you want to vote in</small></span></li>
+   <li><b>3</b><span><strong>Vote securely</strong><small>Follow the school's official voting instructions</small></span></li>
+   <li><b>4</b><span><strong>Confirmation</strong><small>Receive confirmation if a ballot was accepted</small></span></li>
+  </ol></section>
+  <section class="fx-panel fx-info-panel"><h2>📣 Voting Information</h2><div class="fx-tabs" role="tablist" aria-label="Festival information"><button type="button" role="tab" aria-selected="true" data-fx-tab="announcements">Announcements</button><button type="button" role="tab" aria-selected="false" data-fx-tab="rules">Rules</button><button type="button" role="tab" aria-selected="false" data-fx-tab="eligibility">Eligibility</button></div>
+    <div id="fx-tab-panel" role="tabpanel" class="fx-tab-panel">See the Event Date above for the current schedule. <a href="news.html">Read official announcements</a> for verified updates.</div>
+    <div class="fx-side-status"><span>▦</span><div><strong>Event Countdown</strong><p>Live time remaining is displayed in the banner above.</p></div></div>
+    <a class="fx-news-link" href="events.html">Explore School Events →</a>
+  </section>
+ </div>
+</section></main><footer class="site-footer bricoss-footer" aria-label="School footer">
+  <div class="container footer-main">
+    <div class="footer-column footer-about">
+      <div class="footer-school-name">BRIGHT COMPREHENSIVE<br>SECONDARY SCHOOL</div>
+      <p>Maddu, Gomba District, Uganda</p>
+      <p class="footer-motto">WE TRUST IN GOD</p>
+      <p>O-Level and A-Level education.</p>
+    </div>
+    <div class="footer-column">
+      <h2>Contact Us</h2>
+      <p>📍 Maddu, Gomba District, Uganda</p>
+      <div class="footer-contact-details" id="footerContactDetails"><p>For telephone and email enquiries, please contact the school office.</p></div>
+      <a class="footer-link-emphasis" href="contact.html">Contact the school →</a>
+    </div>
+    <div class="footer-column">
+      <h2>Quick Links</h2>
+      <nav aria-label="Footer quick links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a></nav>
+    </div>
+    <div class="footer-column">
+      <h2>Visit &amp; Connect</h2>
+      <p>Visit our campus in Maddu, Gomba District.</p>
+      <p>For office hours and admission enquiries, contact the school.</p>
+      <a class="footer-link-emphasis" href="admissions.html">Admissions information →</a>
+      <a class="footer-link-emphasis" href="facilities.html">Fees Structure &amp; Requirements</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© <span id="footerYear">2026</span> Bright Comprehensive Secondary School. All rights reserved.</span><span>Maddu–Gomba · Uganda</span></div></div>
+</footer><script src="bricoss-final-header.js?v=1" defer></script><script>
+/* BRICOSS_FESTIVAL_REPAIR_SCRIPT_V1; BRICOSS_FESTIVAL_PHASE_SYNC_NOV2026 */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let settings={festivalAt:'',openAt:'',closeAt:'',votingUrl:''};
+const remain=iso=>{const delta=Date.parse(iso)-Date.now();if(!Number.isFinite(delta))return null;const t=Math.max(0,Math.floor(delta/1000));return {days:Math.floor(t/86400),hours:Math.floor(t%86400/3600),minutes:Math.floor(t%3600/60),seconds:t%60,expired:delta<=0};};
+function show(prefix,rec){for(const u of ['days','hours','minutes','seconds']){const el=$(prefix+'-'+u);if(el)el.textContent=rec?(u==='days'?String(rec[u]):pad(rec[u])):'--';}}
+/* BRICOSS_VOTING_COUNTDOWN_ONLY_WHEN_OPEN_V1 */
+function tick(){
+  // Festival countdown is independent of voting and always uses the festival date.
+  const festival=remain(settings.festivalAt);
+  show('fv-fest',festival);
+  const festState=$('fv-fest-state');
+  if(festState) festState.textContent=festival?(festival.expired?'Event date has arrived':'Countdown to '+new Date(settings.festivalAt).toLocaleDateString('en-GB',{timeZone:'Africa/Kampala',day:'numeric',month:'long',year:'numeric'})):'Event time to be confirmed';
+
+  const voteState=$('fv-vote-state'),link=$('fv-voting-link');
+  if(!voteState||!link)return;
+  const now=Date.now(),opens=Date.parse(settings.openAt),closes=Date.parse(settings.closeAt);
+  const validWindow=Number.isFinite(opens)&&Number.isFinite(closes)&&closes>opens;
+  // A date range alone must NOT open voting when the administrator has closed it.
+  const explicitlyClosed=settings.phase==='closed';
+  const explicitlyUpcoming=settings.phase==='upcoming';
+  const explicitlyOpen=settings.phase==='open';
+  let state='unscheduled';
+  if(validWindow){
+    if(now<opens) state='upcoming';
+    else if(now>=closes) state='closed';
+    else if(explicitlyClosed) state='closed';
+    else if(explicitlyUpcoming) state='upcoming';
+    else if(explicitlyOpen) state='open';
+    // If the API does not supply a phase, use its official times.
+    else if(!settings.phase) state='open';
+    else state='closed';
+  }
+  const active=state==='open';
+  const digits=voteState.closest('.fv-clock')?.querySelector('.fv-digits');
+  if(digits) digits.style.display=active?'':'none';
+  link.hidden=true;
+  voteState.className='fv-state';
+  if(active){
+    show('fv-vote',remain(settings.closeAt));
+    voteState.textContent='Voting OPEN · Time left before voting closes';
+    voteState.classList.add('fv-status-open');
+    if(settings.votingUrl){link.href=settings.votingUrl;link.hidden=false;}
+  } else {
+    show('fv-vote',null);
+    voteState.textContent=state==='upcoming'?'Voting Not Yet Open':state==='closed'?'Voting Closed':'Voting schedule not yet confirmed';
+    if(state==='closed') voteState.classList.add('fv-status-closed');
+  }
+  const summary=$('fv-summary-vote');if(summary)summary.textContent=voteState.textContent;
+}
+async function load(){try{const r=await fetch('/api/festival-settings',{cache:'no-store'});if(!r.ok)throw Error('status '+r.status);const data=await r.json();if(data&&typeof data==='object')settings={...settings,...data};}catch(e){const s=$('fv-vote-state');if(s&&settings.openAt==='')s.textContent='Voting opening time to be announced';}tick();}
+tick();load();setInterval(tick,1000);setInterval(load,60000);
+})();
+</script>
+<script>
+/* BRICOSS_FESTIVAL_FULL_MOCKUP_V1 */
+(()=>{'use strict';const $=id=>document.getElementById(id);const panel=$('fx-tab-panel');const content={announcements:'See the Event Date above for the current schedule. <a href="news.html">Read official announcements</a> for verified updates.',rules:'Voting rules and the authorised ballot procedure will be published by the school before voting opens.',eligibility:'The school will announce who is eligible to vote and any required verification before voting begins.'};document.querySelectorAll('[data-fx-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-fx-tab]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));panel.innerHTML=content[b.dataset.fxTab]||'';}));document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{const h=document.querySelector('.fx-nominee-empty h3'),p=document.querySelector('.fx-nominee-empty p');if(h)h.textContent=b.dataset.category+' — nominations pending';if(p)p.textContent='Official entries for this category have not yet been published. These category names are proposed examples until confirmed by the organisers.';$('fx-nominees')?.scrollIntoView({behavior:'smooth',block:'center'});}));const badge=$('fx-vote-badge');const date=$('fx-fest-date');async function sync(){try{const r=await fetch('/api/festival-settings',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(date&&x.festivalAt){date.textContent=new Intl.DateTimeFormat('en-UG',{timeZone:'Africa/Kampala',day:'numeric',month:'long',year:'numeric'}).format(new Date(x.festivalAt));}if(badge){const now=Date.now(),start=Date.parse(x.openAt),end=Date.parse(x.closeAt);badge.textContent=x.phase==='open'?'Voting Is Open':x.phase==='closed'?'Voting Closed':x.phase==='upcoming'?'Voting Opens Soon':Number.isFinite(start)&&Number.isFinite(end)&&end>start?(now<start?'Voting Opens Soon':now<end?'Voting Is Open':'Voting Closed'):'Schedule pending';}}catch(e){}}sync();setInterval(sync,60000);})();
+</script><!-- BRICOSS_MANAGE_ALL_PAGES_V1 --><script src="/bricoss-manage-page.js" defer></script><script src="/bricoss-media-public.js" defer></script><script src="/bricoss-festival-live-content.js" defer></script><script defer src="/bricoss-festival-category-centre.js?v=1"></script><script defer src="/bricoss-festival-nominee-portrait.js?v=1"></script><script src="/bricoss-sponsors-public.js" defer></script><!-- BRICOSS_SPONSORS_CENTRE_V1 -->
+<!-- BRICOSS_VOTING_IDENTITY_V12 --><script>
+/* BRICOSS_VOTING_BRAND_V12: presentation only; existing ballot and countdown logic remains authoritative. */
+(()=>{'use strict';if(window.__brVotingBrand12)return;window.__brVotingBrand12=true;
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const page=location.pathname.split('/').pop(), landing=page==='festival-vote.html', ballot=page==='festival-ballot.html', admin=page==='festival-ballot-admin.html';
+const set=(el,t)=>{if(el&&el.textContent!==t)el.textContent=t;};
+let config=null;
+function navLinks(){return all('a[href]').filter(a=>{try{const u=new URL(a.getAttribute('href'),location.href);return u.origin===location.origin&&u.pathname.endsWith('/festival-vote.html')&&(a.hasAttribute('data-br-v11-nav')||/^(festival voting|school voting|voting)$/i.test(a.textContent.trim()))}catch{return false}})}
+function paintNav(){if(!config)return;navLinks().forEach(a=>{a.setAttribute('data-br-v11-nav','');set(a,config.title)});}
+function paintBallot(){if(!config||!ballot)return;const {title,description}=config;set($('#intro .eyebrow'),description||'BRICOSS official voting');set($('#subheading'),'One code, one ballot');set($('.code-heading h1'),title);set($('.code-heading .overline'),description||'BRICOSS official voting');set($('.code-heading .award'),'One code, one ballot');set($('.ballot-banner .banner-kicker'),title);set($('.review-eyebrow'),'BRICOSS · '+title);set($('.thanks-heading .festival-label'),title);set($('.thanks-heading .award-strip'),description||'Official voting');for(const el of all('.code-bottom > div:first-child span,.thanks-bottom > div:first-child span')){const b=el.querySelector('b,strong');if(b)set(b,title);if(el.firstChild?.nodeType===3)el.firstChild.nodeValue='Event';} }
+function paintLanding(){if(!config||!landing)return;const {title,description,intro,banner}=config;set($('#br-v11-title'),title);set($('#br-v11-subtitle'),description);set($('.fx-intro p'),intro);const image=$('#br-v11-banner'),hero=$('#br-v12-hero');if(hero)hero.setAttribute('aria-label',title+' banner');if(image){const safe=typeof banner==='string'&&/^\/uploads\/[a-z0-9-]+\.(png|jpe?g|webp)$/i.test(banner);const chosen=safe?banner:'/assets/bricoss-administration-block.jpg';if(image.getAttribute('src')!==chosen){image.hidden=false;image.src=chosen;}image.alt='';}set($('#br-festival-vote small'),'BRICOSS OFFICIAL VOTING BALLOT');set($('#br-festival-vote > div:first-child p'),'Support your preferred nominee in '+title+'.');}
+function paintAdmin(){if(!config||!admin)return;set($('.fa-hero h2'),config.title+' Dashboard');set($('.fa-hero p'),'Live figures from the BRICOSS voting records. Results are visible only to signed-in administrators.');set($('.fa-top h1'),'Voting & Elections – Administration');const b=$('#fd-breadcrumb strong');if(b)set(b,'⌂ '+config.title+' / Dashboard');}
+function paint(){if(!config)return;paintNav();if(landing||ballot)document.title=config.title+(ballot?' – Official Ballot':'')+' | BRICOSS';paintLanding();paintBallot();paintAdmin();}
+async function load(){try{const r=await fetch('/api/festival-content',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const x=await r.json();if(!x||typeof x.title!=='string')return;config={title:x.title.trim()||'School Voting',description:typeof x.description==='string'?x.description:'',intro:typeof x.intro==='string'?x.intro:'',banner:x.banner};paint();}catch(e){console.warn('Voting page branding unavailable',e);}}
+function start(){if(!landing&&!ballot&&!admin&&!navLinks().length)return;load();if(landing||ballot||admin)setInterval(load,5000);if(ballot){let queued=false;const refresh=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;paintBallot();});};for(const node of [$('#app'),$('#modalroot')])if(node)new MutationObserver(refresh).observe(node,{childList:true,subtree:true});}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+<!-- BRICOSS_CATEGORY_DETAILS_V13 --><script>(()=>{'use strict';
+const params=new URLSearchParams(location.search);if(!params.has('category'))return;
+const id=params.get('category');const main=document.getElementById('main');if(!main)return;
+const detail=document.createElement('section');detail.id='br-v13-detail';detail.setAttribute('aria-label','Voting category details');main.append(detail);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+const link=(cls,text,url)=>{const a=el('a',cls,text);a.href=url;return a;};
+const home='/festival-vote.html';
+const ballot=(nominee)=>'/festival-ballot.html?category='+encodeURIComponent(id)+(nominee?'&nominee='+encodeURIComponent(nominee):'');
+const validImage=v=>typeof v==='string'&&(/^(?:\/uploads\/[a-z0-9-]+|(?:\/|\.\/)?assets\/[a-z0-9_./-]+)\.(?:png|jpe?g|webp|gif)$/i.test(v))&&!v.includes('..');
+function media(box,url,alt,nominee){const fallback=()=>{box.replaceChildren(el('span','v13-icon',nominee?'♙':'🏆'));if(nominee)box.append(el('span','','No photograph available'));};if(!validImage(url)){fallback();return;}const i=el('img');i.alt=alt;i.addEventListener('error',fallback,{once:true});i.src=url;box.append(i);}
+function nav(name){const bar=el('nav','v13-crumb');bar.setAttribute('aria-label','Voting breadcrumb');bar.append(link('','← All Voting Categories',home));if(name)bar.append(el('span','','/'),el('span','',name));return bar;}
+function message(text,retry){detail.replaceChildren(nav());const panel=el('div','v13-message');panel.setAttribute('role','status');panel.append(el('p','',text));if(retry){const a=link('v13-action','Try Again',location.pathname+location.search);panel.append(a);}detail.append(panel);}
+function paint(data){const cats=Array.isArray(data.categories)?data.categories.filter(c=>c&&c.published!==false):[];const c=cats.find(c=>String(c.id)===id);if(!c){message('This voting category is not currently published or could not be found.');return;}const name=String(c.name||'Voting Category');const people=(Array.isArray(data.nominees)?data.nominees:[]).filter(n=>n&&n.published!==false&&String(n.categoryId)===id&&n.id);
+const hero=el('div','v13-hero'),cover=el('div','v13-cover'),intro=el('div','');media(cover,c.image,name+' cover photo',false);intro.append(el('p','v13-kicker',String(data.title||'BRICOSS Voting')+' · CATEGORY DETAILS'),el('h1','',name),el('p','v13-description',c.description||'No category description has been published yet.'));const meta=el('div','v13-meta');meta.append(el('span','',people.length+' nominee'+(people.length===1?'':'s')));const phase={open:'Voting is open',closed:'Voting closed',upcoming:'Voting opens soon',pending:'Voting not scheduled'}[data.phase]||'Voting status unavailable';meta.append(el('span','',phase));intro.append(meta);if(people.length)intro.append(link('v13-action','Open Voting Booth →',ballot()));hero.append(cover,intro);
+const heading=el('div','v13-heading'),headText=el('div');headText.append(el('h2','','Nominees in this category'),el('p','','Browse the approved nominees and choose who you would like to support.'));heading.append(headText,el('span','v13-group',people.length+' published nominee'+(people.length===1?'':'s')));
+const grid=el('div','v13-grid');for(const n of people){const card=el('article','v13-card'),photo=el('div','v13-photo'),info=el('div','v13-card-info');media(photo,n.image,'Photograph of '+String(n.name||'nominee'),true);info.append(el('h3','',String(n.name||'Nominee')));if(n.group)info.append(el('p','v13-group',n.group));if(n.description)info.append(el('p','v13-profile',n.description));const vote=link('v13-action','Click to Vote →',ballot(String(n.id)));vote.setAttribute('aria-label','Click to vote for '+String(n.name||'nominee'));info.append(vote);card.append(photo,info);grid.append(card);}
+const empty=el('p','v13-message','No nominees have been published in this category yet.');detail.replaceChildren(nav(name),hero,heading,people.length?grid:empty,link('v13-return','← Back to all categories',home));}
+message('Loading category details…');fetch('/api/festival-content',{cache:'no-store',credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Could not load');return r.json();}).then(paint).catch(()=>message('Category information could not be loaded. Check your connection and try again.',true));
+})();
+</script></body></html>

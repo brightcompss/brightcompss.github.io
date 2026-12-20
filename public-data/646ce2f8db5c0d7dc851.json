@@ -1,0 +1,30 @@
+{
+  "youtubeUrl": "https://www.youtube.com/watch?v=qKXb4BxIF8Y",
+  "clubName": "BRICOSS Brass Band",
+  "pageTitle": "BRICOSS Brass Band",
+  "intro": "Students develop musical ability, teamwork, confidence and performance skills through choir and other performing arts.",
+  "tagline": "Music · Talent · Teamwork · Performance",
+  "about": "The Music Club at BRICOSS brings together students with a passion for music, creativity and discipline through choir, brass band and instrumental training.",
+  "category": "Creative Arts",
+  "meetingDays": "",
+  "patron": "",
+  "location": "",
+  "activities": [
+    "Choir Practice",
+    "Brass Band",
+    "Instrument Training",
+    "Stage Performance",
+    "Music Theory"
+  ],
+  "banner": "",
+  "photos": [],
+  "settings": {
+    "banner": true,
+    "description": true,
+    "gallery": true,
+    "featured": true,
+    "leadership": true
+  },
+  "published": true,
+  "publishedAt": "2026-11-12T20:50:21.654Z"
+}

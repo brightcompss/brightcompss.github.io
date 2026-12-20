@@ -1,0 +1,8 @@
+(()=>{'use strict';const set=(q,t)=>{const n=document.querySelector(q);if(n&&typeof t==='string'&&t.trim())n.textContent=t};Promise.all([fetch('/api/about-details',{cache:'no-store'}).then(r=>r.ok?r.json():{}),fetch('/api/home-details',{cache:'no-store'}).then(r=>r.ok?r.json():{})]).then(([a,h])=>{
+set('.page-banner h1',a.pageTitle);set('#school-overview h2',a.pageTitle);set('#school-overview .about-intro p',a.intro);set('#history > p',a.history);set('#leadership > p',a.leadership);set('#administration > p',a.administration);set('#bricoss-school-profile-2026 h2',a.profileTitle);set('#bricoss-school-profile-2026 .bricoss-profile-lead',a.profileIntro);
+const all=[...document.querySelectorAll('#bricoss-official-identity article')];for(const card of all){const title=(card.querySelector('h3')?.textContent||'').toLowerCase();for(const k of ['vision','mission','aim','values','motto'])if(title.includes(k)&&h[k]){const p=card.querySelector('p');if(p)p.textContent=h[k]}}
+if(a.showHistory===false){const el=document.querySelector('#history');if(el)el.hidden=true}if(a.showLeadership===false){const el=document.querySelector('#leadership');if(el)el.hidden=true}if(a.showProfile===false){const el=document.querySelector('#bricoss-school-profile-2026');if(el)el.hidden=true}
+if(a.banner){const hero=document.querySelector('.page-banner');if(hero)hero.style.backgroundImage=`linear-gradient(90deg,rgba(4,29,61,.85),rgba(4,29,61,.6)),url("${a.banner}")`}
+if(a.campus){const photo=document.querySelector('#school-overview img');if(photo)photo.src=a.campus}
+if(a.profileLink||h.profilePdf){const link=document.querySelector('#bricoss-school-profile-2026 a.profile-inline-btn');if(link)link.href=a.profileLink||h.profilePdf}
+}).catch(()=>{})})();

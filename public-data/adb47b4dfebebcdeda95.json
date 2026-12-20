@@ -1,0 +1,22 @@
+{
+  "title": "Fees Structure & Requirements",
+  "intro": "Clear guidance on fees, reporting requirements and joining BRICOSS",
+  "banner": "",
+  "fees": [],
+  "requirements": [],
+  "requirementsNote": "For S.4 and S.6, admission is allowed only in First Term before full UNEB registration.",
+  "notice": [
+    "Confirm current fees with the school office."
+  ],
+  "document": {
+    "title": "Other Requirements",
+    "path": "",
+    "name": ""
+  },
+  "settings": {
+    "showFees": true,
+    "showRequirements": true,
+    "showDownload": true
+  },
+  "publishedAt": null
+}

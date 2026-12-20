@@ -1,0 +1,46 @@
+{
+  "banner": "assets/bricoss-tours-banner.png",
+  "tour": {
+    "title": "Explore Uganda",
+    "status": "Proposed programme — confirm with school",
+    "description": "An educational study tour that connects classroom learning with places of natural, cultural and scientific interest across Uganda.",
+    "classes": "S.1 – S.6",
+    "duration": "2 days, 1 night",
+    "fee": "UGX 180,000",
+    "agency": "Great Valley Agency",
+    "registration": "Through class teachers",
+    "cover": "/uploads/8ffe5ff4-e7bf-4cd7-9783-7d1d9ad9751b.jpg",
+    "documentUrl": "",
+    "videoUrl": "https://youtu.be/H3ijsTFmeyw?si=niu0gjqCDUngek97",
+    "destinations": [
+      "Sipi Falls",
+      "Tororo Rock",
+      "Busitema Forest",
+      "Mount Elgon",
+      "Jinja Bridge",
+      "Source of the Nile",
+      "Mabira Forest",
+      "Vita Foam",
+      "Masese Landing Site"
+    ]
+  },
+  "destinations": [
+    {
+      "title": "Sipi Falls",
+      "image": "/uploads/4c424560-bce8-4604-bbae-0a6c103ad75a.jpg"
+    },
+    {
+      "title": "Tororo Rock",
+      "image": "/uploads/2e02f257-959d-4a0d-abbf-969418701e00.webp"
+    },
+    {
+      "title": "Mabira Forest",
+      "image": "/uploads/92337f09-12cd-4e8a-91a9-0057dae0341d.jpg"
+    },
+    {
+      "title": "Jinja Bridge",
+      "image": "/uploads/baab6f58-bbd6-48dd-9eac-bcfcd076db5b.jpg"
+    }
+  ],
+  "gallery": []
+}

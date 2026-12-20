@@ -1,0 +1,4 @@
+/* Prefects edit controls stay invisible unless the server confirms an active BRICOSS admin session. */
+html:not(.bricoss-prefects-admin) .px-page .px-edit-link{display:none!important}
+html:not(.bricoss-prefects-admin) .px-page #pxEditor{display:none!important}
+html.bricoss-prefects-admin .px-page .px-edit-link{display:inline-flex!important}

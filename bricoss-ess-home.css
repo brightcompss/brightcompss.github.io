@@ -1,0 +1,32 @@
+/* BRICOSS homepage redesign — scoped so other pages keep their styles */
+.ess-home{background:#fff;color:#0a2445}
+.ess-hero{min-height:540px;position:relative;display:flex;align-items:center;justify-content:center;background:#233850 url('assets/bricoss-home-campus.png') center 52%/cover no-repeat;isolation:isolate;text-align:center;color:#fff}
+.ess-hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,21,43,.86),rgba(6,31,60,.62) 52%,rgba(6,31,60,.65));z-index:-1}
+.ess-hero-content{padding-top:80px;padding-bottom:112px;position:relative}
+.ess-eyebrow{font-size:12px;letter-spacing:.24em;font-weight:850;color:#ffca65}
+.ess-hero h1{font-size:clamp(36px,5vw,67px);line-height:1.12;letter-spacing:-.035em;max-width:1050px;margin:18px auto 6px;font-weight:850;text-shadow:0 3px 18px #0004}
+.ess-place{font-size:clamp(18px,2.5vw,30px);font-weight:750;letter-spacing:.18em;margin:8px 0 10px;color:#ffe0a0}
+.ess-hero-tagline{font-size:17px;margin:0 auto 26px;color:#f2f5fa}
+.ess-hero-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ess-btn{border-radius:7px;padding:13px 23px;font-size:13px;font-weight:800;transition:transform .18s,background .18s}
+.ess-btn:hover{transform:translateY(-2px)}.ess-btn-gold{background:#ffbf42;color:#0a2545}.ess-btn-outline{border:1px solid #ffffffb5;background:#ffffff14;color:#fff}
+.ess-pillars{position:relative;z-index:2;margin-top:-57px;display:grid;grid-template-columns:repeat(3,1fr);max-width:1050px;box-shadow:0 18px 34px #103f6b25;padding:0!important;border-radius:12px;overflow:hidden;background:#0f7fb0}
+.ess-pillar{padding:26px 28px 29px;text-align:center;background:#087eae;color:#fff;min-height:174px;border-right:1px solid #ffffff35;transition:background .2s}
+.ess-pillar:nth-child(2){background:#0073a6}.ess-pillar:nth-child(3){background:#086a99;border:0}.ess-pillar:hover{background:#075480}.ess-pillar-icon{font-size:27px;color:#ffcf60;line-height:1.2}.ess-pillar h2{font-size:18px;color:white;margin:9px 0 8px}.ess-pillar p{font-size:12px;line-height:1.65;margin:0;color:#eaf7ff}
+.ess-about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding-top:96px;padding-bottom:100px}
+.ess-section-kicker{color:#b47b18;font-size:11px;letter-spacing:.16em;font-weight:850}
+.ess-about h2,.ess-explore h2{font-size:clamp(29px,3.8vw,45px);line-height:1.18;letter-spacing:-.035em;margin:13px 0 20px;color:#0a294d}
+.ess-about-copy p{font-size:15px;line-height:1.85;color:#53667d;margin:0 0 17px}
+.ess-text-link{display:inline-flex;margin-top:10px;background:#0c315c;color:white;border-radius:7px;padding:13px 20px;font-size:13px;font-weight:750;gap:12px;align-items:center}
+.ess-about-image{position:relative;min-width:0}.ess-about-image img{display:block;object-fit:cover;object-position:center;width:100%;height:330px;border-radius:14px;box-shadow:0 14px 30px #173b6228}.ess-about-image span{position:absolute;left:16px;bottom:16px;color:#fff;background:#072744e8;padding:9px 13px;font-size:11px;border-radius:5px;font-weight:750;letter-spacing:.06em}
+.ess-explore{background:#101d31;color:#fff;padding:82px 0 100px;text-align:center}.ess-explore .ess-section-kicker{color:#ffcb6e}.ess-explore h2{color:#fff}.ess-explore-inner>p{max-width:670px;margin:0 auto 35px;color:#cad5e1;font-size:15px;line-height:1.8}
+.ess-explore-links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ess-explore-links a{border:1px solid #ffffff26;background:#ffffff0b;border-radius:12px;padding:28px 12px;display:flex;align-items:center;flex-direction:column;gap:8px;transition:background .2s,transform .2s}.ess-explore-links a:hover{background:#ffffff20;transform:translateY(-3px)}.ess-explore-links a span{font-size:29px}.ess-explore-links a strong{font-size:17px;color:#fff}.ess-explore-links a small{color:#c8d5e3;font-size:12px}
+@media(max-width:800px){.ess-hero{min-height:500px}.ess-hero-content{padding-top:70px;padding-bottom:100px}.ess-about{gap:24px;padding-top:72px;padding-bottom:75px}.ess-explore-links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ess-hero{min-height:495px}.ess-hero-content{padding-top:52px;padding-bottom:106px}.ess-hero h1{font-size:36px}.ess-hero-tagline{font-size:14px}.ess-pillars{grid-template-columns:1fr;margin-top:-42px;width:calc(100% - 36px);border-radius:12px}.ess-pillar{min-height:0;padding:18px 24px;border-right:0;border-bottom:1px solid #ffffff30}.ess-pillar p{max-width:330px;margin:auto}.ess-about{grid-template-columns:1fr;padding-top:60px;padding-bottom:65px}.ess-about-image img{height:250px}.ess-explore{padding:66px 0}.ess-explore-links{gap:10px}.ess-explore-links a{padding:20px 9px}.ess-explore-links a strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ess-home *{transition:none!important}}
+
+/* BRICOSS About Our School video embed */
+.ess-about-video-wrap{width:100%;min-width:0}
+.ess-video-label{display:inline-flex;margin:0 0 13px;background:#0a3465;color:#fff;padding:9px 17px;border-radius:8px;font-size:15px;font-weight:800;letter-spacing:.02em}
+.ess-about-video{width:100%;min-width:0;aspect-ratio:16/9;background:#061b35;border:7px solid #071e39;border-radius:16px;overflow:hidden;box-shadow:0 18px 34px rgba(10,45,84,.2)}
+.ess-about-video iframe{display:block;width:100%;height:100%;border:0}

@@ -1,0 +1,64 @@
+{
+  "events": [
+    {
+      "id": "cal-mw6wpcif",
+      "title": "BRICOSS Science, Innovation, Talent and Cultural Festival",
+      "date": "2026-11-15",
+      "endDate": "2026-11-15",
+      "category": "Term Dates",
+      "venue": "Bright Comprehensive Secondary School",
+      "description": "A school event highlighting science, innovation, creative talent and culture. Confirm the programme with the school.",
+      "documentUrl": "",
+      "posterUrl": "/uploads/d5bd0f9b-e28c-4b45-8719-8c2eea46ea16.png",
+      "termName": "Term III 2026",
+      "termType": "",
+      "published": true
+    },
+    {
+      "id": "cal-mw94p6r4",
+      "title": "End Of Term Three Examinations",
+      "date": "2026-11-18",
+      "endDate": "2026-11-27",
+      "category": "Examinations",
+      "venue": "Bright Comprehensive Secondary School",
+      "description": "Download timetable in the link below",
+      "documentUrl": "",
+      "posterUrl": "/uploads/c0b59561-22a6-47b9-a567-f136bc31f76d.jpg",
+      "termName": "Term III 2026",
+      "termType": "",
+      "published": true,
+      "galleryImages": [
+        "/uploads/c0b59561-22a6-47b9-a567-f136bc31f76d.jpg"
+      ]
+    },
+    {
+      "id": "cal-mw94raau",
+      "title": "Term closes",
+      "date": "2026-11-27",
+      "endDate": "2026-11-27",
+      "category": "Term Dates",
+      "venue": "",
+      "description": "",
+      "documentUrl": "",
+      "posterUrl": "",
+      "termName": "Term III 2026",
+      "termType": "Closing",
+      "published": true
+    },
+    {
+      "id": "cal-mwbphfjh",
+      "title": "BRICOSS Kiro More Farewell Party",
+      "date": "2026-11-26",
+      "endDate": "",
+      "category": "Activities",
+      "venue": "",
+      "description": "",
+      "documentUrl": "",
+      "posterUrl": "/uploads/4870f006-81fe-4a44-8590-488878f8d4e0.jpg",
+      "termName": "Term III 2026",
+      "termType": "Closing",
+      "published": true
+    }
+  ],
+  "documentUrl": ""
+}

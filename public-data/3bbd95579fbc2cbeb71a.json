@@ -1,0 +1,117 @@
+{
+  "title": "Co-curricular Activities",
+  "tagline": "Learning Beyond the Classroom",
+  "intro": "BRICOSS supports student development beyond academics through music, drama, culture, sports and practical experiences.",
+  "banner": "/uploads/b13319df-fa69-4423-8fd6-619f27b07897.png",
+  "cards": [
+    {
+      "id": "music",
+      "title": "Music & Choir",
+      "description": "Spring of Hope Choir BRICOSS and other school music activities that nurture talent and worship.",
+      "link": "choirs.html",
+      "image": "/uploads/d587115c-d855-4468-8109-808f2354a41a.jpg",
+      "visible": true
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "description": "Student participation in sports and physical education, teamwork and discipline.",
+      "link": "sports.html",
+      "image": "/uploads/c1169842-1a18-4762-bf43-527f23a3460e.jpg",
+      "visible": true
+    },
+    {
+      "id": "drama",
+      "title": "Drama & Film",
+      "description": "Creative performance, storytelling and film production.",
+      "link": "club-drama.html",
+      "image": "/uploads/342ec089-ed33-48e7-9ed0-4881ba882d7c.jpg",
+      "visible": true
+    },
+    {
+      "id": "science",
+      "title": "Science & Innovation",
+      "description": "Science projects, problem solving and creative ideas.",
+      "link": "club-science.html",
+      "image": "/uploads/686f446e-1da6-4fa8-8ff4-d33a1df6bb2a.jpg",
+      "visible": true
+    },
+    {
+      "id": "culture",
+      "title": "BRICOSS Brass Band",
+      "description": "Cultural expression, dance, poetry and students’ talents.",
+      "link": "club-brass.html",
+      "image": "/uploads/676272ea-0bc9-49cc-bff9-6d3bd784803f.png",
+      "visible": true
+    },
+    {
+      "id": "visits",
+      "title": "Educational Visits",
+      "description": "School tours, field studies and supervised learning outside the classroom.",
+      "link": "tours.html",
+      "image": "/uploads/29bb5418-e192-4dcd-834f-18009a1516f7.jpg",
+      "visible": true
+    }
+  ],
+  "stats": [
+    {
+      "value": "23%",
+      "label": "Active Clubs"
+    },
+    {
+      "value": "45%",
+      "label": "Learners Involved"
+    },
+    {
+      "value": "51%",
+      "label": "Annual Events"
+    },
+    {
+      "value": "66%",
+      "label": "Achievements"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/uploads/5b79442b-d7ed-41b2-a167-32eafc237298.jpg",
+      "caption": "Swimming Lessons",
+      "category": "sports"
+    },
+    {
+      "image": "/uploads/db566b8f-7def-4f5d-8275-0100773fb366.jpg",
+      "caption": "Pathfinders",
+      "category": "sports"
+    },
+    {
+      "image": "/uploads/b0abe460-5ad6-4966-abba-df3481202772.jpg",
+      "caption": "Athletics",
+      "category": "sports"
+    },
+    {
+      "image": "",
+      "caption": "E-Sports Gaming",
+      "category": "drama"
+    },
+    {
+      "image": "/uploads/4cbd6e7a-5422-4531-bccf-f52df37b89fc.jpg",
+      "caption": "A Fully Stoked Library",
+      "category": "visits"
+    },
+    {
+      "image": "/uploads/b3ea3787-65cd-4c5f-9b79-2726369a03ad.jpg",
+      "caption": "Computer Laboratory",
+      "category": "visits"
+    },
+    {
+      "image": "/uploads/993c69e4-cc16-4b46-bdf8-97b02d1cb329.jpg",
+      "caption": "Dormitories",
+      "category": "science"
+    },
+    {
+      "image": "/uploads/9eeb3f56-0ffb-4235-84ea-f79497af6159.jpg",
+      "caption": "Science Laboratoey",
+      "category": "music"
+    }
+  ],
+  "updatedAt": "2026-11-16T10:17:27.230Z"
+}

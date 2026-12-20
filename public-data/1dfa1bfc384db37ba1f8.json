@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "selector": "#bricoss-home-vote-qr > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1) > img:nth-of-type(1)",
+      "kind": "image",
+      "url": "/uploads/8910835b-c47a-42b5-be79-d00ca127f7f9.png"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+/* BRICOSS site refresh: inspired by clear school site structures; original BRICOSS styling */
+.redesigned{--deep:#08213e;--gold:#f5b93f;--light:#f5f8fc;background:#f6f8fc;color:#173251}
+.redesigned .site-header{background:#fff;border-bottom:1px solid #e5ecf3;box-shadow:0 6px 24px #102f4610}
+.redesigned .brand strong{color:#0b315e}.redesigned .brand small{color:#42617f}
+.redesigned .nav-links a{color:#183b5f!important}.redesigned .nav-links a:hover,.redesigned .nav-links a[aria-current=page]{color:#0064a2!important;border-color:var(--gold)}
+.redesigned .nav-links .nav-contact{background:#f5b93f;color:#0b2b4d!important;border:0;font-weight:850}
+.redesigned .menu-button{background:#0e365f;color:white}
+.redesigned .page-banner{position:relative;background:linear-gradient(90deg,#081f3deb,#10375cc9),url('assets/bricoss-home-campus.png') center 52%/cover no-repeat;min-height:245px;display:flex;align-items:center;text-align:center}
+.redesigned .page-banner .container{width:100%;position:relative}
+.redesigned .page-banner h1{font-size:clamp(38px,4vw,56px);font-weight:850;letter-spacing:-.035em}
+.redesigned .page-banner p{font-size:14px;color:#deebfa}
+.redesigned .page-banner .eyebrow{color:#ffd174}
+.redesigned .page-content{max-width:1200px;padding-top:25px;padding-bottom:70px}
+.redesigned .page-content .section{padding:48px 0}
+.redesigned .section-heading{margin-bottom:30px}
+.redesigned .section h2{letter-spacing:-.03em}
+.redesigned .about-panel{background:#0b345f;border-radius:18px;box-shadow:0 12px 28px #123b581c}
+.redesigned .values-grid article,.redesigned .programme,.redesigned .feature-grid article,.redesigned .home-cards a{border-radius:16px;box-shadow:0 8px 24px #123b5810;transition:transform .18s,box-shadow .18s}
+.redesigned .values-grid article:hover,.redesigned .programme:hover,.redesigned .feature-grid article:hover,.redesigned .home-cards a:hover{transform:translateY(-3px);box-shadow:0 16px 32px #123b581b}
+.redesigned .programme{border-top:4px solid #2875ab}
+.redesigned .steps article{border-radius:14px}
+.redesigned .admissions-note{border-radius:18px}
+.redesigned .content-feed{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.redesigned .dynamic-item{border-radius:18px;box-shadow:0 10px 22px #1429430d}
+.redesigned .gallery-placeholders{gap:18px}
+.redesigned .gallery-placeholders>div{border-radius:16px;overflow:hidden}
+.redesigned .gallery-actual img{height:245px}
+.redesigned .contact-panel{background:linear-gradient(115deg,#0a2a50,#14558c);border-radius:22px}
+.redesigned .site-footer{background:#081f3b}
+.site-extra{padding:20px 0 35px}.site-extra h2{margin:0 0 20px;font-size:28px;color:#092a4c}
+.site-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.site-extra-card{border:1px solid #e0e8f0;background:white;padding:25px;border-radius:15px;box-shadow:0 10px 25px #16375510}
+.site-extra-card b{display:block;color:#0c355d;font-size:18px;margin-bottom:8px}
+.site-extra-card p{margin:0;color:#5b6e80;font-size:14px;line-height:1.7}
+.site-photo-band{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:30px;margin-top:10px;border-radius:20px;background:#e8f1f9}
+.site-photo-band img{width:100%;height:250px;object-fit:cover;border-radius:14px}
+.site-photo-band h2{margin:0 0 12px;font-size:29px;line-height:1.2;color:#0a315a}
+.site-photo-band p{color:#456179;line-height:1.8}
+.site-photo-band a{display:inline-block;margin-top:8px;background:#0a355e;color:white;border-radius:8px;padding:11px 16px;font-weight:750}
+.redesigned .home-hero{background:linear-gradient(110deg,#edf4fb,#f9fbfe);min-height:0;padding:34px 0 26px}
+.redesigned .hero-inner{min-height:0;gap:36px}
+.redesigned .home-hero-copy h1{font-size:clamp(33px,3.6vw,52px);line-height:1.13;letter-spacing:-.04em}
+.redesigned .home-hero-copy h1 em{color:#1265aa}
+.redesigned .home-hero-art{height:370px;border:5px solid white;border-radius:17px;box-shadow:0 16px 35px #123e5c27;overflow:hidden}
+.redesigned .home-campus-photo{width:100%;height:100%;object-fit:cover}
+.redesigned .home-features{margin:0 auto 15px;padding:18px;gap:12px;background:#082544;border-radius:12px}
+.redesigned .home-features a{background:#123a64;border:1px solid #204c79;border-radius:11px;padding:15px 12px;transition:transform .18s,background .18s}
+.redesigned .home-features a:hover{background:#1b4c7c;transform:translateY(-3px)}
+.redesigned .home-features a strong{font-size:13px}.redesigned .home-features a small{font-size:11px}
+.redesigned .footer-row{align-items:center}
+@media(max-width:1120px){.redesigned .nav-links{background:white;border:1px solid #e2eaf1}.redesigned .nav-links a{color:#143b60!important}}
+@media(max-width:760px){.redesigned .page-banner{min-height:190px;padding:30px 0}.redesigned .page-content .section{padding:35px 0}.site-extra-grid,.site-photo-band{grid-template-columns:1fr}.site-photo-band{padding:18px}.site-photo-band img{height:210px}.redesigned .home-hero-art{height:260px}.redesigned .home-hero-copy h1{font-size:37px}.redesigned .home-features{grid-template-columns:repeat(2,minmax(0,1fr))}.redesigned .home-features a:last-child{grid-column:auto}}
+@media(max-width:450px){.redesigned .home-features{grid-template-columns:1fr}.redesigned .home-hero-copy h1{font-size:33px}.redesigned .home-hero-art{height:220px}.redesigned .page-banner h1{font-size:36px}}

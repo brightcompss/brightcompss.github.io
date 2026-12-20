@@ -1,0 +1,9 @@
+/* BRICOSS_MEDIA_EDITOR_V2: media overlays for all managed public pages */
+(()=>{'use strict';
+const page=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+let overrides=[];const valid=url=>/^\/(uploads|assets)\/[a-z0-9/_-]+\.(?:png|jpe?g|webp)$/i.test(url);
+function apply(){for(const item of overrides){if(!valid(item.url))continue;let nodes;try{nodes=document.querySelectorAll(item.selector)}catch{continue}for(const el of nodes){if(item.kind==='image'&&el.tagName==='IMG'){if(el.getAttribute('src')!==item.url){el.src=item.url;el.srcset='';}}else if(item.kind==='poster'&&el.tagName==='VIDEO'){el.poster=item.url}else if(item.kind==='background'){el.style.setProperty('background-image',`url("${item.url}")`,'important');}else if(item.kind==='before'||item.kind==='after'){let id='bricoss-media-'+item.kind+'-'+item.selector; if(!document.querySelector('style[data-media-override="'+CSS.escape(id)+'"]')){const st=document.createElement('style');st.dataset.mediaOverride=id;st.textContent=item.selector+'::'+item.kind+'{background-image:url("'+item.url+'") !important;}';document.head.append(st)}}}}
+}
+async function start(){try{const r=await fetch('/api/page-manage/media?page='+encodeURIComponent(page),{cache:'no-store'});if(!r.ok)return;const j=await r.json();overrides=Array.isArray(j.items)?j.items:[];apply();let timer;const obs=new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length)){clearTimeout(timer);timer=setTimeout(apply,180)}});obs.observe(document.body,{childList:true,subtree:true});setTimeout(apply,750);setTimeout(apply,2300)}catch(e){console.warn('BRICOSS media overlays unavailable',e)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

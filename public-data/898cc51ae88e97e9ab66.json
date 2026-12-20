@@ -1,0 +1,25 @@
+{
+  "heroTitle": "BRIGHT COMPREHENSIVE SECONDARY SCHOOL",
+  "heroText": "Welcome to Bright Comprehensive Secondary School in Maddu, Gomba District. Discover our O-Level and A-Level programmes, school life and admissions information.",
+  "phone": "0779793746/0745148887",
+  "email": "brightcompss@gmail.com",
+  "notices": [
+    {
+      "id": "festival",
+      "title": "BRICOSS Science, Innovation, Talent and Cultural Festival",
+      "date": "2026-11-15",
+      "body": "A school event highlighting science, innovation, creative talent and culture. Confirm the programme with the school.",
+      "image": ""
+    }
+  ],
+  "events": [
+    {
+      "id": "479c92d2-caf7-46fc-9aba-76355b1571df",
+      "title": "BRICOSS Science, Innovation, Talent and Cultural Festival",
+      "date": "2026-11-15",
+      "body": "",
+      "image": ""
+    }
+  ],
+  "gallery": []
+}

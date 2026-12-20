@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><script src="bricoss-static-public.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08264a"><meta name="description" content="Bright Comprehensive Secondary School, Maddu–Gomba, Uganda"><link rel="icon" href="assets/favicon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="school-v3.css"><script src="site.js" defer></script><script src="content.js" defer></script><title>Fees Structure &amp; Requirements | BRICOSS</title><link rel="stylesheet" href="bricoss-site-refresh.css"><link rel="stylesheet" href="bricoss-final-header.css?v=1"><style id="bricoss-fees-inline-style">
+/* BRICOSS fees page, intentionally scoped to this page only */
+body.fees-redesigned {background:#f7f8fb}
+.fees-redesigned .page-banner{padding-top:52px;padding-bottom:53px;min-height:220px}
+.fees-redesigned .page-banner h1{font-size:clamp(2rem,4vw,3.15rem)}
+.fees-redesigned .page-banner .fees-banner-desc{font-size:1.02rem;color:#f5f8ff;max-width:830px;margin:10px auto}
+.fees-page-shell{max-width:1340px;margin:0 auto;padding:48px 24px 60px;color:#09254a;font-family:inherit}
+.fees-intro{display:grid;grid-template-columns: 0.83fr 1.17fr;align-items:center;gap:45px;margin-bottom:30px}
+.fees-eyebrow{font-size:0.8rem;font-weight:800;letter-spacing:.14em;color:#b87904;margin:0 0 10px}
+.fees-intro h2{font-size:clamp(2.1rem,3vw,2.75rem);line-height:1.11;margin:0 0 14px;color:#082b55}
+.fees-intro-copy{border-left:4px solid #d49a2d;padding-left:18px;max-width:490px;color:#1b3554;line-height:1.55;margin:0}
+.fees-notice{padding:24px 30px;background:#fff7e8;border:1px solid #d9a64a;border-radius:15px;box-shadow:0 8px 24px rgba(4,28,58,.035)}
+.fees-notice h3{display:flex;align-items:center;gap:12px;font-size:1.4rem;color:#09264d;margin:0 0 14px}
+.fees-notice-symbol{background:#a56b18;color:white;display:inline-grid;place-items:center;border-radius:50%;width:34px;height:34px;font-family:Georgia,serif}
+.fees-notice ul,.fees-info-panel ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fees-notice li,.fees-info-panel li{position:relative;padding-left:23px;font-size:.94rem;line-height:1.45}
+.fees-notice li::before{content:'●';position:absolute;left:0;color:#c48a19}
+.fees-feature-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:34px}
+.fees-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:265px;background:#fff;border:1px solid #e0e5ef;padding:25px 23px 20px;border-radius:17px;box-shadow:0 8px 22px rgba(7,32,71,.065)}
+.fees-card::after{content:'';position:absolute;width:120px;height:26px;right:-29px;bottom:-9px;background:#e8b045;transform:rotate(-18deg);pointer-events:none}
+.fees-card-icon{width:51px;height:51px;border-radius:13px;background:#fff0d4;color:#ab751c;display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:16px}
+.fees-card h3{font-size:1.15rem;line-height:1.25;color:#092953;margin:0 0 12px}
+.fees-card p{font-size:.91rem;line-height:1.5;color:#334764;margin:0 0 22px}
+.fees-card-button{display:inline-block;background:#082a52;color:#fff!important;border-radius:8px;padding:11px 15px;font-size:.88rem;font-weight:750;text-decoration:none!important;margin-top:auto;align-self:flex-start;position:relative;z-index:1}
+.fees-card-button:hover{background:#154e88}
+.fees-prepare>h2{font-size:1.9rem;margin:0 0 18px;color:#092a53}
+.fees-prepare>h2::before{content:'';display:inline-block;background:#d7a13c;width:43px;height:3px;vertical-align:middle;margin-right:15px}
+.fees-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.fees-info-panel{background:#fff;border:1px solid #e4e6eb;border-radius:14px;padding:19px 21px;box-shadow:0 6px 17px rgba(5,27,53,.04)}
+.fees-info-panel h3{display:flex;align-items:center;gap:10px;font-size:1.15rem;color:#092951;margin:0 0 16px}
+.fees-info-panel h3 span{display:grid;place-items:center;background:#fff1d7;color:#a96b16;border-radius:9px;width:36px;height:36px;font-size:23px}
+.fees-info-panel li::before{content:'✓';position:absolute;left:0;top:0;display:grid;place-items:center;background:#be8c28;color:white;border-radius:50%;width:16px;height:16px;font-weight:bold;font-size:11px}
+.fees-info-panel a{color:#114674;overflow-wrap:anywhere}
+.fees-guidance{display:grid;grid-template-columns:1fr 1fr;gap:27px;background:#fff8ec;border:1px solid #f0deb9;border-radius:14px;padding:25px 30px;margin:27px 0}
+.fees-guidance h2,.fees-guidance h3{margin:0 0 10px;color:#092b54}
+.fees-guidance h2{font-size:1.4rem}.fees-guidance h3{font-size:1.15rem}
+.fees-guidance p{color:#41516c;line-height:1.5;margin:0}.fees-guidance a{display:inline-block;margin-top:8px;font-weight:700;color:#093c73}
+.fees-cta{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(115deg,#082a50,#104779);color:#fff;border-radius:16px;padding:27px 32px}
+.fees-cta h2{color:#fff;font-size:1.5rem;margin:0 0 6px}.fees-cta p{margin:0;color:#e0ecf7}
+.fees-cta-actions{display:flex;gap:14px;flex-wrap:wrap}.fees-cta-actions a{padding:13px 20px;border-radius:9px;text-decoration:none!important;font-weight:800;white-space:nowrap}
+.fees-cta-apply{background:#ffc044;color:#082a51!important}.fees-cta-contact{border:1px solid #fff;color:#fff!important}
+@media(max-width:1000px){.fees-feature-cards{grid-template-columns:repeat(2,1fr)}.fees-intro{grid-template-columns:1fr}.fees-info-grid{grid-template-columns:1fr 1fr}.fees-cta{flex-direction:column;align-items:flex-start}}
+@media(max-width:650px){.fees-page-shell{padding:28px 16px 45px}.fees-intro{gap:20px}.fees-feature-cards,.fees-info-grid,.fees-guidance{grid-template-columns:1fr}.fees-card{min-height:unset}.fees-cta{padding:23px 20px}.fees-cta-actions{width:100%}.fees-cta-actions a{text-align:center;flex:1 1 100%}}
+
+</style>
+<style>.fees-feature-cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:850px){.fees-feature-cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}</style><link rel="stylesheet" href="/bricoss-mobile-all-pages.css?v=1">
+</head><body class="website redesigned fees-redesigned"><a class="skip-link" href="#main">Skip to content</a><header class="site-header bricoss-fixed-header"><div class="container bricoss-fixed-row"><a class="bricoss-fixed-brand" href="index.html"><img src="assets/bricoss-badge.png" alt="BRICOSS badge"><span><strong>BRICOSS</strong><small>Bright Comprehensive Secondary School</small></span></a><button class="bricoss-fixed-mobile" type="button" aria-expanded="false" aria-controls="bricoss-fixed-nav" aria-label="Toggle navigation">☰</button><nav id="bricoss-fixed-nav" class="bricoss-fixed-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-students">Student Affairs <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-students" class="bricoss-fixed-options"><a href="prefects.html">Prefects</a><a href="school-calendar.html">School Calendar</a><a href="co-curricular.html">Co-curricular Activities</a><a href="clubs.html">School Clubs</a><a href="choirs.html">Choirs</a><a href="houses.html">Houses</a></div></div><a href="admissions.html">Admissions</a><a href="facilities.html">Fees Structure &amp; Requirements</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-events">Events <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-events" class="bricoss-fixed-options"><a href="events.html">Events &amp; Activities</a><a href="adverts.html">Updates &amp; Brochure</a><a href="gallery.html">Gallery</a><a href="tours.html">Tours &amp; Travels</a><a href="festival-vote.html">Festival Voting</a></div></div><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-contact">Contact <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-contact" class="bricoss-fixed-options"><a href="contact.html">Contact Us</a><a href="admin.html">Admin Login</a></div></div><a class="bricoss-fixed-apply" href="admissions.html">Apply Now</a></nav></div></header><main id="main"><div class="page-banner"><div class="container"><p class="eyebrow">BRIGHT COMPREHENSIVE SECONDARY SCHOOL</p><h1>Fees Structure &amp; Requirements</h1><p class="fees-banner-desc">Clear guidance on fees, reporting requirements and joining BRICOSS</p><p>BRICOSS · Maddu, Gomba District, Uganda</p></div></div><div class="fees-page-shell" id="fees-requirements">
+  <section class="fees-intro">
+    <div><p class="fees-eyebrow">BRICOSS SCHOOL INFORMATION</p><h2>Fees Structure &amp;<br> Requirements</h2><p class="fees-intro-copy">Get clear guidance about school fees, admission and reporting requirements, and what learners need to prepare before joining Bright Comprehensive Secondary School.</p></div>
+    <aside class="fees-notice"><h3><span class="fees-notice-symbol">i</span> Important Notice</h3><ul><li>Confirm current school fees and charges with the school office.</li><li>Keep receipts or bank confirmations for your records.</li><li>Check reporting dates and school requirements before arriving.</li><li>For payment details or clarification, contact the school office.</li></ul></aside>
+  </section>
+  <section class="fees-feature-cards" aria-label="Fees and admission guidance">
+    <article class="fees-card"><div class="fees-card-icon" aria-hidden="true">▤</div><h3>School Fees Structure</h3><p>Find out about the current tuition fees, boarding and day-school charges, and any other approved school payments.</p><a class="fees-card-button" href="school-fees-structure.html">View Fee Guidance <span aria-hidden="true">→</span></a></article>
+    <article class="fees-card"><div class="fees-card-icon" aria-hidden="true">☷</div><h3>Admission Requirements</h3><p>Prepare previous school information, recent academic results and parent or guardian contact details.</p><a class="fees-card-button" href="admission-requirements.html">See Requirements <span aria-hidden="true">→</span></a></article>
+    
+    <article class="fees-card"><div class="fees-card-icon" aria-hidden="true">▣</div><h3>How to Pay School Fees</h3><p>Ask the school for approved payment channels, payment references and receipt confirmation procedures.</p><a class="fees-card-button" href="how-to-pay-school-fees.html">Payment Guidance <span aria-hidden="true">→</span></a></article>
+  </section>
+  <section class="fees-prepare" id="prepare"><h2>What Parents Should Prepare</h2><div class="fees-info-grid">
+    <article class="fees-info-panel"><h3><span aria-hidden="true">▤</span> Required Documents</h3><ul><li>Previous school details or transfer information, where applicable.</li><li>Most recent results slip or report card.</li><li>Parent or guardian contact details.</li></ul></article>
+    <article class="fees-info-panel" id="essentials"><h3><span aria-hidden="true">▣</span> Learner Essentials</h3><ul><li>Personal toiletries and other daily-use items as advised by the school.</li><li>School bag, exercise books, pens and other learning materials.</li><li>Any additional items confirmed by the admissions office.</li></ul></article>
+    <article class="fees-info-panel"><h3><span aria-hidden="true">☎</span> Contact &amp; Support</h3><ul><li>School office: fees, requirements and reporting guidance.</li><li>Admissions office: application enquiries.</li><li>Email: <a href="mailto:brightcompsss@gmail.com">brightcompsss@gmail.com</a></li><li>Phone: <a href="tel:+256779793746">0779793746</a> / <a href="tel:+256741458887">0741458887</a> / <a href="tel:+256753118534">0753118534</a></li></ul></article>
+  </div></section>
+  <section class="fees-guidance" id="fees-guidance"><div><h2>Fees &amp; Payment Guidance</h2><p>The latest approved fees are provided by the school office. Confirm the payable amount for your class and whether the learner is boarding or day before making a payment.</p></div><div id="payment-guidance"><h3>Before making a payment</h3><p>Confirm the official school payment method and reference with the bursar, then keep your payment confirmation.</p><a href="contact.html">Contact the school office →</a></div></section>
+  <section class="fees-cta"><div><h2>Need help with admission or fee guidance?</h2><p>Our school office can guide you through the next steps.</p></div><div class="fees-cta-actions"><a href="admissions.html" class="fees-cta-apply">Apply for Admission →</a><a href="contact.html" class="fees-cta-contact">Contact School →</a></div></section>
+</div>
+</main><footer class="site-footer bricoss-footer" aria-label="School footer">
+  <div class="container footer-main">
+    <div class="footer-column footer-about">
+      <div class="footer-school-name">BRIGHT COMPREHENSIVE<br>SECONDARY SCHOOL</div>
+      <p>Maddu, Gomba District, Uganda</p>
+      <p class="footer-motto">WE TRUST IN GOD</p>
+      <p>O-Level and A-Level education.</p>
+    </div>
+    <div class="footer-column">
+      <h2>Contact Us</h2>
+      <p>📍 Maddu, Gomba District, Uganda</p>
+      <div class="footer-contact-details" id="footerContactDetails"><p>For telephone and email enquiries, please contact the school office.</p></div>
+      <a class="footer-link-emphasis" href="contact.html">Contact the school →</a>
+    </div>
+    <div class="footer-column">
+      <h2>Quick Links</h2>
+      <nav aria-label="Footer quick links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a></nav>
+    </div>
+    <div class="footer-column">
+      <h2>Visit &amp; Connect</h2>
+      <p>Visit our campus in Maddu, Gomba District.</p>
+      <p>For office hours and admission enquiries, contact the school.</p>
+      <a class="footer-link-emphasis" href="admissions.html">Admissions information →</a>
+      <a class="footer-link-emphasis" href="facilities.html">Fees Structure &amp; Requirements</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© <span id="footerYear">2026</span> Bright Comprehensive Secondary School. All rights reserved.</span><span>Maddu–Gomba · Uganda</span></div></div>
+</footer><script src="bricoss-final-header.js?v=1" defer></script><!-- BRICOSS_MANAGE_ALL_PAGES_V1 --><script src="/bricoss-manage-page.js" defer></script><script src="/bricoss-media-public.js" defer></script><script src="/fees-public.js" defer></script></body></html>

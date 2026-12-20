@@ -1,0 +1,7 @@
+.film-page .bricoss-film-switch{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.film-page .bricoss-film-switch-button{appearance:none;cursor:pointer;border-radius:9px;border:1px solid #536078;background:#263b53;color:#edf4fe;font-size:14px;font-weight:750;padding:13px 22px;transition:background .15s,transform .15s}
+.film-page .bricoss-film-switch-button:hover:not(:disabled){background:#355676;transform:translateY(-1px)}
+.film-page .bricoss-film-switch-button[aria-pressed="true"]{background:#c43140;border-color:#c43140;color:white}
+.film-page .bricoss-film-switch-button:focus-visible{outline:3px solid #ffc75c;outline-offset:3px}
+.film-page .bricoss-film-switch-button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){.film-page .bricoss-film-switch-button{flex:1;min-width:135px;padding:12px 10px}}

@@ -1,0 +1,30 @@
+{
+  "heading": "Debating Club",
+  "subheading": "Student Affairs · School Clubs",
+  "description": "The Debating Club encourages curiosity, scientific investigation, experiments and student innovation.",
+  "about": "Debates, public speaking, critical thinking, research and teamwork.",
+  "category": "Communication & Debate",
+  "meetingDays": "",
+  "venue": "",
+  "patron": "",
+  "tagline": "Debate · Research · Reason · Speak · Lead",
+  "banner": "",
+  "photos": [],
+  "activities": [
+    "Debate practice",
+    "Debate competitions",
+    "Public speaking"
+  ],
+  "projects": [],
+  "members": [],
+  "settings": {
+    "banner": true,
+    "intro": true,
+    "gallery": true,
+    "activities": true,
+    "projects": true,
+    "members": true,
+    "details": true
+  },
+  "publishedAt": null
+}

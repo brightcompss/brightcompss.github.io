@@ -1,0 +1,24 @@
+/* BRICOSS academic performance: O-Level */
+.bricoss-performance-section{margin:34px 0 54px;padding:0 0 14px}
+.performance-heading{text-align:center;background:linear-gradient(120deg,#102d54,#214779);color:#fff;border-radius:16px;padding:37px 24px;margin-bottom:22px}
+.performance-heading span{color:#ffce6a;font-size:11px;letter-spacing:.16em;font-weight:800}
+.performance-heading h2{font-size:clamp(26px,3vw,36px);color:#fff;line-height:1.2;margin:10px 0}
+.performance-heading p{font-size:14px;color:#e1eaf7;margin:0 auto;max-width:650px}
+.performance-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.performance-stats article{padding:23px 17px;min-height:160px;text-align:center;background:linear-gradient(150deg,#105a9f,#143c70);border-radius:13px;box-shadow:0 10px 20px #0b2e5020;color:#fff}
+.performance-stats article:nth-child(2){background:linear-gradient(150deg,#0c8e98,#126075)}
+.performance-stats article:nth-child(3){background:linear-gradient(150deg,#7851a5,#463577)}
+.performance-stats article:nth-child(4){background:linear-gradient(150deg,#bf7b23,#8b531a)}
+.performance-stats .stat-icon{font-size:27px;color:#ffdf83}.performance-stats h3{color:#fff;font-size:18px;margin:8px 0 7px}.performance-stats p{color:#e9f0fa;font-size:12px;line-height:1.5;margin:0}
+.performance-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:24px}
+.performance-panels article{background:#fff;border:1px solid #e0e8ef;border-radius:14px;padding:23px;box-shadow:0 6px 22px #0b2e500a;border-top:3px solid #e9ad42}
+.performance-panels h3{color:#102d54;margin:0 0 12px;font-size:18px}.performance-panels p{color:#536b84;font-size:14px;line-height:1.65;margin:0}
+.performance-note{color:#60758c;text-align:center;font-size:12px;margin:19px 0 0}
+@media(max-width:850px){.performance-stats{grid-template-columns:repeat(2,1fr)}.performance-panels{grid-template-columns:1fr}}
+@media(max-width:520px){.performance-stats{grid-template-columns:1fr 1fr;gap:9px}.performance-stats article{padding:16px 9px}.performance-stats h3{font-size:15px}.performance-stats p{font-size:11px}.performance-heading{padding:29px 15px}}
+
+/* A-Level statistics numbers */
+.alevel-stat-value{font-size:clamp(28px,3vw,42px);font-weight:900;color:#fff;line-height:1.2;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+
+/* O-Level numerical statistics */
+.olevel-stat-value{font-size:clamp(28px,3vw,42px);font-weight:900;color:#fff;line-height:1.2;margin:8px 0 4px;font-variant-numeric:tabular-nums}

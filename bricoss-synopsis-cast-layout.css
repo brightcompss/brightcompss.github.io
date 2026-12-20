@@ -1,0 +1,8 @@
+/* Layout only: preserve the film player, production facts and school navigation. */
+.film-page .bricoss-story-cast-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:4px}
+.film-page .bricoss-story-cast-row>.film-panel{min-width:0;margin-bottom:20px;height:100%}
+.film-page .bricoss-story-cast-row #film-synopsis{white-space:normal;overflow-wrap:anywhere}
+.film-page .bricoss-story-cast-row .film-cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.film-page .bricoss-story-cast-row .film-cast-person{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.film-page .bricoss-story-cast-row{grid-template-columns:1fr}.film-page .bricoss-story-cast-row>.film-panel{height:auto}}
+@media(max-width:520px){.film-page .bricoss-story-cast-row .film-cast{grid-template-columns:1fr}}

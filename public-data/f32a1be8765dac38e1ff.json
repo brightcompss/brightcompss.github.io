@@ -1,0 +1,49 @@
+{
+  "sponsors": [
+    {
+      "id": "sp-6le8ztahpz",
+      "name": "RoseFoam Matresses",
+      "category": "Main Sponsor",
+      "logo": "/uploads/5a4d1eb3-8197-4aca-abaf-fc864062fd54.jpg",
+      "website": "https://rosefoamug.com/",
+      "showOn": "both",
+      "published": true
+    },
+    {
+      "id": "sp-hawqk0mqy8",
+      "name": "NUVIVA Diagnostics",
+      "category": "Main Sponsor",
+      "logo": "/uploads/fe26df30-3a7a-48ed-9b4e-862e0f847ada.png",
+      "website": "https://nuvivadiagnostics.com/",
+      "showOn": "both",
+      "published": true
+    },
+    {
+      "id": "sp-8azz7uuskm",
+      "name": "Maganjo Grain Millers",
+      "category": "Main Sponsor",
+      "logo": "/uploads/f76dcf63-093b-4aeb-820e-bf3effbd9e01.jpg",
+      "website": "https://www.psfuganda.org/maganjo-grain-millers-u-ltd",
+      "showOn": "both",
+      "published": true
+    },
+    {
+      "id": "sp-wuzebsxnq4",
+      "name": "Youth Platform Africa",
+      "category": "Supporting Sponsor",
+      "logo": "/uploads/3bca067d-c5ee-445d-b53c-d102fd6e738a.png",
+      "website": "https://youthplatformafrica.com/",
+      "showOn": "both",
+      "published": true
+    },
+    {
+      "id": "sp-m9c99pmrss",
+      "name": "Lyca Mobile",
+      "category": "Supporting Sponsor",
+      "logo": "/uploads/8775f01e-24ec-4240-9283-a0e95ca8055f.jpg",
+      "website": "https://www.lycamobile.ug/en/",
+      "showOn": "both",
+      "published": true
+    }
+  ]
+}

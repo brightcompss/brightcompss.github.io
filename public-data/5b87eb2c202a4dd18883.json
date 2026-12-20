@@ -1,0 +1,32 @@
+{
+  "clubName": "Drama & Film",
+  "pageTitle": "BRICOSS Drama & Film Club",
+  "intro": "Original school productions, film projects, acting, storytelling and theatrical performances.",
+  "tagline": "Acting · Storytelling · Film Production · Stage Performance",
+  "about": "The Drama & Film Club at BRICOSS develops creativity, confidence and communication through acting, drama productions, filmmaking and stage performances.",
+  "category": "Performing Arts",
+  "meetingDays": "",
+  "patron": "",
+  "location": "",
+  "activities": [
+    "Acting",
+    "Storytelling",
+    "Film Production",
+    "Stage Performance"
+  ],
+  "banner": "",
+  "photos": [],
+  "settings": {
+    "banner": true,
+    "description": true,
+    "gallery": true,
+    "featured": true,
+    "leadership": true,
+    "productions": true,
+    "video": true
+  },
+  "videoUrl": "",
+  "productions": [],
+  "published": true,
+  "publishedAt": null
+}

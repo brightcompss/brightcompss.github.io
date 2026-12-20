@@ -1,0 +1,12 @@
+(()=>{'use strict';const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const map={'the-greedy-father-akanyama-ka-ttaata':'greedy-father','poline-the-village-girl':'poline','the-destiny-entuuko':'the-destiny','the-tough-luck-okubonaabona-sikufa':'the-tough-luck'};const key=f=>f.id||map[slug(f.title)]||slug(f.title);const films=window.BRICOSS_DRAMA_FILMS||[];const go=f=>{if(f)location.href='film-details.html?film='+encodeURIComponent(key(f))};
+// Capture navigation clicks before the older popup handlers execute.
+const slider=document.getElementById('dc-slider-track');slider?.addEventListener('click',e=>{const card=e.target.closest('.dc-slide-card');if(!card)return;const index=[...slider.children].indexOf(card);if(index<0)return;e.preventDefault();e.stopImmediatePropagation();go(films[index])},true);
+const grid=document.getElementById('dc-film-grid');grid?.addEventListener('click',e=>{const card=e.target.closest('.dc-film-card');if(!card)return;const title=card.querySelector('h3')?.textContent;const film=films.find(f=>f.title===title);if(!film)return;e.preventDefault();e.stopImmediatePropagation();go(film)},true);
+const feature=document.getElementById('dc-feature-details');feature?.addEventListener('click',e=>{const title=document.getElementById('dc-feature-title')?.textContent;const film=films.find(f=>f.title===title);if(!film)return;e.preventDefault();e.stopImmediatePropagation();go(film)},true);
+// Replace visible placeholder poster blocks when the school supplies actual cover photos.
+function covers(){for(const card of document.querySelectorAll('.dc-film-card')){const title=card.querySelector('h3')?.textContent;const film=films.find(f=>f.title===title);if(!film)continue;const block=card.querySelector('.dc-poster');if(block)setCover(block,film)}for(const [i,card] of [...(slider?.children||[])].entries()){const block=card.querySelector('.dc-slide-cover');if(block&&films[i])setCover(block,films[i])}}
+function setCover(block,film){const m=window.BRICOSS_FILM_MEDIA||{};const url=(m[key(film)]||{}).poster||'assets/drama-posters/'+key(film)+'.jpg';const img=new Image();img.onload=()=>{block.style.backgroundImage='linear-gradient(#06121a3d,#06121a8a),url("'+url.replace(/"/g,'%22')+'")';block.style.backgroundSize='cover';block.style.backgroundPosition='center'};img.src=url}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',covers);else covers();
+})();
+
+// BRICOSS_MOVIE_SLUG_LOOKUP_V1

@@ -1,0 +1,193 @@
+{
+  "mediaSettings": {
+    "title": "Festival Gallery & Videos",
+    "photoTitle": "Festival Photo Gallery",
+    "videoTitle": "Festival Videos",
+    "categories": [
+      "Festival",
+      "Science & Innovation",
+      "Music & Dance",
+      "Drama",
+      "Cultural Performances",
+      "Awards & Closing"
+    ],
+    "defaultFilter": "Festival",
+    "newCategory": "Festival"
+  },
+  "page": {
+    "title": "Our School Houses",
+    "subtitle": "Discipline · Teamwork · Talent · Leadership",
+    "intro": "Every school house is part of our student community. Explore our four houses, their values, activities and achievements.",
+    "banner": ""
+  },
+  "winner": {
+    "house": "mars",
+    "year": "2026",
+    "title": "Science, Innovation, Culture and Talent Festival",
+    "description": "",
+    "highlights": [],
+    "image": "/uploads/affbf6f4-6e16-49d6-aba8-fa02dee38ffb.png"
+  },
+  "houses": [
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "color": "#c52d38",
+      "colorLabel": "Red",
+      "image": "/uploads/7b3534c8-b97c-4592-9c2b-4fe20ce892ee.png",
+      "slogan": "RESPECT ALL FEAR NONE",
+      "description": "",
+      "values": [],
+      "achievements": [],
+      "highlights": "",
+      "gallery": []
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "color": "#228d4e",
+      "colorLabel": "Green",
+      "image": "/uploads/53657768-b5b5-4e62-b703-467da337e6da.png",
+      "slogan": "IN IT TO WIN IT",
+      "description": "",
+      "values": [],
+      "achievements": [],
+      "highlights": "",
+      "gallery": []
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "color": "#57764b",
+      "colorLabel": "Army Green",
+      "image": "/uploads/ae63370d-91a1-41be-a03c-03969cfe0b05.png",
+      "slogan": "BEYOND EVERY LIMIT",
+      "description": "",
+      "values": [],
+      "achievements": [],
+      "highlights": "",
+      "gallery": []
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "color": "#2489df",
+      "colorLabel": "Blue",
+      "image": "/uploads/95388255-da8a-4e35-b9f0-e001a6136449.png",
+      "slogan": "FEARLESS AND TRUE",
+      "description": "",
+      "values": [],
+      "achievements": [],
+      "highlights": "",
+      "gallery": []
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/uploads/c34cb497-5a3c-47b7-be9e-a9f6fb1574ac.png",
+      "title": "The creative Dance",
+      "category": "Music & Dance"
+    },
+    {
+      "image": "/uploads/69a90144-643e-4ebc-9e55-8217b26f4a17.png",
+      "title": "The Minister",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/d0d9bf5a-95af-40a2-9911-00d085956749.png",
+      "title": "Pearl of Africa Uganda",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/8847cc12-b53d-40ad-a8ed-57c382a21707.png",
+      "title": "The Minister",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/fe212d7f-9de3-4dd3-a0dd-6d21abd55678.png",
+      "title": "The director and the headteacher",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/65874202-4a59-4891-ba76-977fd6c5804b.png",
+      "title": "The YPA officials",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/f26111ca-6253-4ddd-9b19-3a92dbf33c89.png",
+      "title": "Our M.Cs",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/32505185-6586-4f6c-a92e-a1825fe88a5a.png",
+      "title": "The M.Cs",
+      "category": "Festival"
+    },
+    {
+      "image": "/uploads/f68b1ddb-4c89-420e-9e23-3c58a1bc30ff.png",
+      "title": "Kiganda dance",
+      "category": "Cultural Performances"
+    },
+    {
+      "image": "/uploads/6e9d60ff-a51f-4e99-a511-163097727550.png",
+      "title": "Kiganda dance",
+      "category": "Cultural Performances"
+    },
+    {
+      "image": "/uploads/5d8fd4f3-7c36-454c-ad30-2719cd924877.png",
+      "title": "Gisu dance",
+      "category": "Cultural Performances"
+    },
+    {
+      "image": "/uploads/7c1906c0-e5ca-48aa-9165-235dbb994b21.png",
+      "title": "Gisu dance",
+      "category": "Cultural Performances"
+    },
+    {
+      "image": "/uploads/11a7ff0a-193d-4cd9-bc19-38218faa9879.png",
+      "title": "Mars House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/b335e1f5-f6c0-4838-9a4d-c36ae8d90b01.png",
+      "title": "Neptune House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/e9eae24f-3707-4c97-ae2a-f8716cd3dd88.png",
+      "title": "Venus House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/c3256fa1-d42e-4e7c-ae5b-998a59e717a0.png",
+      "title": "Mars House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/74ad8ed6-808c-4145-9ad0-0d4793ca9f74.png",
+      "title": "Neptune House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/41d58e3f-1639-4237-aace-b5721581adf6.png",
+      "title": "Neptune House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/1595625a-0e83-44d4-8e29-b0f6a2783428.png",
+      "title": "Neptune House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/48d96138-973e-4306-8315-77d348b85d52.png",
+      "title": "Jupiter House",
+      "category": "Drama"
+    },
+    {
+      "image": "/uploads/c13b9797-0eae-4905-8a7c-1a5087e6c538.png",
+      "title": "Neptune House",
+      "category": "Drama"
+    }
+  ],
+  "videos": []
+}

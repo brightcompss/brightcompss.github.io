@@ -1,0 +1,52 @@
+{
+  "posters": [
+    {
+      "id": "matovu-khalifan",
+      "title": "Matovu Khalifan",
+      "image": "assets/prefect-campaigns/matovu-khalifan.jpg",
+      "visible": true
+    },
+    {
+      "id": "kiconco-allen",
+      "title": "Kiconco Allen",
+      "image": "assets/prefect-campaigns/kiconco-allen.jpg",
+      "visible": true
+    },
+    {
+      "id": "kamugisha-isaac",
+      "title": "Kamugisha Isaac",
+      "image": "assets/prefect-campaigns/kamugisha-isaac.jpg",
+      "visible": true
+    },
+    {
+      "id": "nakidde-joyce",
+      "title": "Nakidde Joyce",
+      "image": "assets/prefect-campaigns/nakidde-joyce.jpg",
+      "visible": true
+    },
+    {
+      "id": "ambikiire-benon",
+      "title": "Ambikiire Benon",
+      "image": "assets/prefect-campaigns/ambikiire-benon.jpg",
+      "visible": true
+    },
+    {
+      "id": "agaruraho-eliphaz",
+      "title": "Agaruraho Eliphaz",
+      "image": "assets/prefect-campaigns/agaruraho-eliphaz.jpg",
+      "visible": true
+    },
+    {
+      "id": "ssekitooleko-fred",
+      "title": "Ssekitooleko Fred",
+      "image": "assets/prefect-campaigns/ssekitooleko-fred.jpg",
+      "visible": true
+    },
+    {
+      "id": "kagyina-lauben",
+      "title": "Kagyina Lauben",
+      "image": "assets/prefect-campaigns/kagyina-lauben.jpg",
+      "visible": true
+    }
+  ]
+}

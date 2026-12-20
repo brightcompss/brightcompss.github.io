@@ -1,0 +1,22 @@
+{
+  "title": "BRICOSS gallery",
+  "description": "School life, learning, student activities, events and achievements in pictures.",
+  "categories": {
+    "Campus": {
+      "title": "Campus & classrooms",
+      "description": "Explore our school facilities, classrooms and learning spaces.",
+      "cover": ""
+    },
+    "Activities": {
+      "title": "Student activities",
+      "description": "Discover student life, clubs and leadership.",
+      "cover": ""
+    },
+    "Events": {
+      "title": "Events & achievements",
+      "description": "View school events, competitions and accomplishments.",
+      "cover": ""
+    }
+  },
+  "items": []
+}

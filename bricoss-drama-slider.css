@@ -1,0 +1,16 @@
+.dc-slider-section{padding-top:36px}
+.dc-slider-buttons{display:flex;gap:9px}
+.dc-slider-buttons button{background:#203246;border:1px solid #5c7186;border-radius:50%;width:38px;height:38px;color:#fff;cursor:pointer;font-size:19px}
+.dc-slider-buttons button:hover{background:#ffc451;color:#122234}
+.dc-slider-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px;scrollbar-color:#637b94 #142337}
+.dc-slide-card{flex:0 0 clamp(190px,22vw,250px);scroll-snap-align:start;background:#162538;border:1px solid #34465b;border-radius:15px;overflow:hidden;color:#fff;cursor:pointer;text-align:left;padding:0;font:inherit}
+.dc-slide-card:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.dc-slide-cover{aspect-ratio:2/3;display:grid;place-items:center;background:#0d1725;overflow:hidden;position:relative}
+.dc-slide-cover img{width:100%;height:100%;object-fit:contain;display:block;background:#0d1725}
+.dc-slide-cover span{font-size:22px;font-weight:900;line-height:1.15;text-align:center;padding:14px;color:#e3ecfa}
+.dc-slide-info{padding:14px;display:grid;gap:7px}
+.dc-slide-info strong{font-size:16px}
+.dc-slide-info small{font-size:12px;color:#b4c4d5}
+.dc-slider-section .dc-section-heading h2{color:#fff}
+.dc-slider-section .dc-section-heading{margin-bottom:15px}
+@media(max-width:640px){.dc-slide-card{flex-basis:72%}}

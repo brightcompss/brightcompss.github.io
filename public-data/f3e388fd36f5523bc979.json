@@ -1,0 +1,2033 @@
+{
+  "title": "Gallery",
+  "description": "School life, learning, activities, events and achievements in pictures and videos.",
+  "banner": "",
+  "categories": [
+    "Campus & Facilities",
+    "Academics",
+    "School Life",
+    "Sports",
+    "Festival",
+    "Music & Choirs",
+    "Drama",
+    "Study Tours",
+    "Achievements",
+    "Staff",
+    "Music & Dance",
+    "Cultural Performances",
+    "sports",
+    "visits",
+    "science",
+    "music",
+    "Term Dates",
+    "Examinations",
+    "Activities",
+    "Creative Arts",
+    "Performing Arts",
+    "Student Affairs",
+    "Prefects"
+  ],
+  "items": [
+    {
+      "id": "43f1cb2cfef93d0c85e282fe",
+      "type": "photo",
+      "url": "/uploads/29b54634-0145-485d-a3e5-5fef9948665f.jpg",
+      "image": "/uploads/29b54634-0145-485d-a3e5-5fef9948665f.jpg",
+      "caption": "Dr. Nsamba Peter",
+      "category": "Staff",
+      "source": "staff.json",
+      "published": true,
+      "sources": [
+        "staff.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/29b54634-0145-485d-a3e5-5fef9948665f.jpg"
+      ]
+    },
+    {
+      "id": "ff37c753d8186df47cce055b",
+      "type": "photo",
+      "url": "/uploads/e7542a14-4bd5-4381-a82c-f66b0161636e.png",
+      "image": "/uploads/e7542a14-4bd5-4381-a82c-f66b0161636e.png",
+      "caption": "Mr. Kikora Seth",
+      "category": "Staff",
+      "source": "staff.json",
+      "published": true,
+      "sources": [
+        "staff.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/e7542a14-4bd5-4381-a82c-f66b0161636e.png"
+      ]
+    },
+    {
+      "id": "712ab29b40fcac084f0d5475",
+      "type": "photo",
+      "url": "/uploads/140cf428-ba78-4431-ba5f-919bc17ef31d.jpg",
+      "image": "/uploads/140cf428-ba78-4431-ba5f-919bc17ef31d.jpg",
+      "caption": "Mrs. Hanney Nsamba",
+      "category": "Staff",
+      "source": "staff.json",
+      "published": true,
+      "sources": [
+        "staff.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/140cf428-ba78-4431-ba5f-919bc17ef31d.jpg"
+      ]
+    },
+    {
+      "id": "668f369ebc7257a596d69252",
+      "type": "photo",
+      "url": "/uploads/bbad79c1-8b16-443d-82e4-f4d5f9d315fa.png",
+      "image": "/uploads/bbad79c1-8b16-443d-82e4-f4d5f9d315fa.png",
+      "caption": "Kyomugisha Patience",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/bbad79c1-8b16-443d-82e4-f4d5f9d315fa.png"
+      ]
+    },
+    {
+      "id": "1f686456a37b3b4c7f87f5f2",
+      "type": "photo",
+      "url": "/uploads/e6b8019d-498b-468f-b7fd-c5e5f6bc0df6.png",
+      "image": "/uploads/e6b8019d-498b-468f-b7fd-c5e5f6bc0df6.png",
+      "caption": "Kiconco Allen",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/e6b8019d-498b-468f-b7fd-c5e5f6bc0df6.png"
+      ]
+    },
+    {
+      "id": "347d385f4fca465d3ab79230",
+      "type": "photo",
+      "url": "/uploads/c9c68f71-840b-4dc1-ad60-b03cbf63b1d5.png",
+      "image": "/uploads/c9c68f71-840b-4dc1-ad60-b03cbf63b1d5.png",
+      "caption": "Kamugisha Isaac",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/c9c68f71-840b-4dc1-ad60-b03cbf63b1d5.png"
+      ]
+    },
+    {
+      "id": "49acfa8b1565fa99a0629a27",
+      "type": "photo",
+      "url": "/uploads/b4b3da80-1ace-4e67-946d-53ca3ccbf773.png",
+      "image": "/uploads/b4b3da80-1ace-4e67-946d-53ca3ccbf773.png",
+      "caption": "Matovu Kalifan",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b4b3da80-1ace-4e67-946d-53ca3ccbf773.png"
+      ]
+    },
+    {
+      "id": "ef65bb652147fd0292c30942",
+      "type": "photo",
+      "url": "/uploads/480465fb-4c03-4765-801d-3b8baafd0336.png",
+      "image": "/uploads/480465fb-4c03-4765-801d-3b8baafd0336.png",
+      "caption": "Wasswa Gedeon",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/480465fb-4c03-4765-801d-3b8baafd0336.png"
+      ]
+    },
+    {
+      "id": "e41b52488403a82d9070b760",
+      "type": "photo",
+      "url": "/uploads/8fe436e4-fa11-4fc7-87e1-57c96ad2041d.png",
+      "image": "/uploads/8fe436e4-fa11-4fc7-87e1-57c96ad2041d.png",
+      "caption": "Naturinda Enid",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/8fe436e4-fa11-4fc7-87e1-57c96ad2041d.png"
+      ]
+    },
+    {
+      "id": "dcf6ad4c68fc8f009e4f7cf5",
+      "type": "photo",
+      "url": "/uploads/17375203-4906-41a5-8a96-9cb782b3cf46.png",
+      "image": "/uploads/17375203-4906-41a5-8a96-9cb782b3cf46.png",
+      "caption": "Ssekitoleko Fred",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/17375203-4906-41a5-8a96-9cb782b3cf46.png"
+      ]
+    },
+    {
+      "id": "969cb4ac83d681913488997e",
+      "type": "photo",
+      "url": "/uploads/3aba1a48-d5c4-4751-b720-51a6f665f2b3.png",
+      "image": "/uploads/3aba1a48-d5c4-4751-b720-51a6f665f2b3.png",
+      "caption": "Nantongo Shamim",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/3aba1a48-d5c4-4751-b720-51a6f665f2b3.png"
+      ]
+    },
+    {
+      "id": "3f80c2479eeadee01daf399a",
+      "type": "photo",
+      "url": "/uploads/89f39547-7e49-4454-9af7-6aa64dfec529.png",
+      "image": "/uploads/89f39547-7e49-4454-9af7-6aa64dfec529.png",
+      "caption": "Nakidde Joyce",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/89f39547-7e49-4454-9af7-6aa64dfec529.png"
+      ]
+    },
+    {
+      "id": "1b3fac9f9ad95139cb3d8b91",
+      "type": "photo",
+      "url": "/uploads/f20835c2-8180-41d4-acb6-e071e1217ef7.png",
+      "image": "/uploads/f20835c2-8180-41d4-acb6-e071e1217ef7.png",
+      "caption": "Kanyesige Shanitah",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/f20835c2-8180-41d4-acb6-e071e1217ef7.png"
+      ]
+    },
+    {
+      "id": "ce2ac16465cab68f15fce090",
+      "type": "photo",
+      "url": "/uploads/f72486be-5f0e-4c7e-8840-39e4d5dcf326.png",
+      "image": "/uploads/f72486be-5f0e-4c7e-8840-39e4d5dcf326.png",
+      "caption": "Lunkuse Ketra Kivumbi",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/f72486be-5f0e-4c7e-8840-39e4d5dcf326.png"
+      ]
+    },
+    {
+      "id": "3dd552d2dd8a03428e28f526",
+      "type": "photo",
+      "url": "/uploads/b0697179-5538-4836-98dd-a5a69d467859.png",
+      "image": "/uploads/b0697179-5538-4836-98dd-a5a69d467859.png",
+      "caption": "Milly Omega",
+      "category": "Prefects",
+      "source": "prefectorial-body.json",
+      "published": true,
+      "sources": [
+        "prefectorial-body.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b0697179-5538-4836-98dd-a5a69d467859.png"
+      ]
+    },
+    {
+      "id": "f665d8c74762159a301d89a8",
+      "type": "photo",
+      "url": "/uploads/933fa8f0-55d4-4f08-a63a-702745c17e33.png",
+      "image": "/uploads/933fa8f0-55d4-4f08-a63a-702745c17e33.png",
+      "caption": "prefects banner json",
+      "category": "School Life",
+      "source": "prefects-banner.json",
+      "published": true,
+      "sources": [
+        "prefects-banner.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/933fa8f0-55d4-4f08-a63a-702745c17e33.png"
+      ]
+    },
+    {
+      "id": "82d851011f654f937510f159",
+      "type": "photo",
+      "url": "/uploads/affbf6f4-6e16-49d6-aba8-fa02dee38ffb.png",
+      "image": "/uploads/affbf6f4-6e16-49d6-aba8-fa02dee38ffb.png",
+      "caption": "Science, Innovation, Culture and Talent Festival",
+      "category": "School Life",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/affbf6f4-6e16-49d6-aba8-fa02dee38ffb.png",
+        "/uploads/53657768-b5b5-4e62-b703-467da337e6da.png"
+      ]
+    },
+    {
+      "id": "2946e5ca4614c543af5ab5dc",
+      "type": "photo",
+      "url": "/uploads/7b3534c8-b97c-4592-9c2b-4fe20ce892ee.png",
+      "image": "/uploads/7b3534c8-b97c-4592-9c2b-4fe20ce892ee.png",
+      "caption": "Jupiter",
+      "category": "School Life",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/7b3534c8-b97c-4592-9c2b-4fe20ce892ee.png"
+      ]
+    },
+    {
+      "id": "a58cd27e7e11d1d2daea760c",
+      "type": "photo",
+      "url": "/uploads/ae63370d-91a1-41be-a03c-03969cfe0b05.png",
+      "image": "/uploads/ae63370d-91a1-41be-a03c-03969cfe0b05.png",
+      "caption": "Neptune",
+      "category": "School Life",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/ae63370d-91a1-41be-a03c-03969cfe0b05.png"
+      ]
+    },
+    {
+      "id": "16005a3ab924fe4904cb6123",
+      "type": "photo",
+      "url": "/uploads/95388255-da8a-4e35-b9f0-e001a6136449.png",
+      "image": "/uploads/95388255-da8a-4e35-b9f0-e001a6136449.png",
+      "caption": "Venus",
+      "category": "School Life",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/95388255-da8a-4e35-b9f0-e001a6136449.png"
+      ]
+    },
+    {
+      "id": "30d2b7b0094d17ca73c24bea",
+      "type": "photo",
+      "url": "/uploads/c34cb497-5a3c-47b7-be9e-a9f6fb1574ac.png",
+      "image": "/uploads/c34cb497-5a3c-47b7-be9e-a9f6fb1574ac.png",
+      "caption": "The creative Dance",
+      "category": "Music & Dance",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/c34cb497-5a3c-47b7-be9e-a9f6fb1574ac.png"
+      ]
+    },
+    {
+      "id": "080c25dceee4487e8660293b",
+      "type": "photo",
+      "url": "/uploads/69a90144-643e-4ebc-9e55-8217b26f4a17.png",
+      "image": "/uploads/69a90144-643e-4ebc-9e55-8217b26f4a17.png",
+      "caption": "The Minister",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/69a90144-643e-4ebc-9e55-8217b26f4a17.png"
+      ]
+    },
+    {
+      "id": "e8c3a00728a0a6dae91678b6",
+      "type": "photo",
+      "url": "/uploads/d0d9bf5a-95af-40a2-9911-00d085956749.png",
+      "image": "/uploads/d0d9bf5a-95af-40a2-9911-00d085956749.png",
+      "caption": "Pearl of Africa Uganda",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/d0d9bf5a-95af-40a2-9911-00d085956749.png"
+      ]
+    },
+    {
+      "id": "7f80962849112f23aea9ea7f",
+      "type": "photo",
+      "url": "/uploads/8847cc12-b53d-40ad-a8ed-57c382a21707.png",
+      "image": "/uploads/8847cc12-b53d-40ad-a8ed-57c382a21707.png",
+      "caption": "The Minister",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/8847cc12-b53d-40ad-a8ed-57c382a21707.png"
+      ]
+    },
+    {
+      "id": "ab958ebbe76be34663794dd0",
+      "type": "photo",
+      "url": "/uploads/fe212d7f-9de3-4dd3-a0dd-6d21abd55678.png",
+      "image": "/uploads/fe212d7f-9de3-4dd3-a0dd-6d21abd55678.png",
+      "caption": "The director and the headteacher",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/fe212d7f-9de3-4dd3-a0dd-6d21abd55678.png"
+      ]
+    },
+    {
+      "id": "ace6be84eae4b805fcda703b",
+      "type": "photo",
+      "url": "/uploads/65874202-4a59-4891-ba76-977fd6c5804b.png",
+      "image": "/uploads/65874202-4a59-4891-ba76-977fd6c5804b.png",
+      "caption": "The YPA officials",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/65874202-4a59-4891-ba76-977fd6c5804b.png"
+      ]
+    },
+    {
+      "id": "c18ac413de4001d3d3e954a8",
+      "type": "photo",
+      "url": "/uploads/f26111ca-6253-4ddd-9b19-3a92dbf33c89.png",
+      "image": "/uploads/f26111ca-6253-4ddd-9b19-3a92dbf33c89.png",
+      "caption": "Our M.Cs",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/f26111ca-6253-4ddd-9b19-3a92dbf33c89.png"
+      ]
+    },
+    {
+      "id": "e3e474a3789c47fd5f2c1857",
+      "type": "photo",
+      "url": "/uploads/32505185-6586-4f6c-a92e-a1825fe88a5a.png",
+      "image": "/uploads/32505185-6586-4f6c-a92e-a1825fe88a5a.png",
+      "caption": "The M.Cs",
+      "category": "Festival",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/32505185-6586-4f6c-a92e-a1825fe88a5a.png"
+      ]
+    },
+    {
+      "id": "be497337e2dff169fed99273",
+      "type": "photo",
+      "url": "/uploads/f68b1ddb-4c89-420e-9e23-3c58a1bc30ff.png",
+      "image": "/uploads/f68b1ddb-4c89-420e-9e23-3c58a1bc30ff.png",
+      "caption": "Kiganda dance",
+      "category": "Cultural Performances",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/f68b1ddb-4c89-420e-9e23-3c58a1bc30ff.png"
+      ]
+    },
+    {
+      "id": "8029ec56ac3677cb13212c46",
+      "type": "photo",
+      "url": "/uploads/6e9d60ff-a51f-4e99-a511-163097727550.png",
+      "image": "/uploads/6e9d60ff-a51f-4e99-a511-163097727550.png",
+      "caption": "Kiganda dance",
+      "category": "Cultural Performances",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/6e9d60ff-a51f-4e99-a511-163097727550.png"
+      ]
+    },
+    {
+      "id": "65a3bc310173d72216c0e55c",
+      "type": "photo",
+      "url": "/uploads/5d8fd4f3-7c36-454c-ad30-2719cd924877.png",
+      "image": "/uploads/5d8fd4f3-7c36-454c-ad30-2719cd924877.png",
+      "caption": "Gisu dance",
+      "category": "Cultural Performances",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/5d8fd4f3-7c36-454c-ad30-2719cd924877.png"
+      ]
+    },
+    {
+      "id": "de8cf006aeb6103ec9dc11ec",
+      "type": "photo",
+      "url": "/uploads/7c1906c0-e5ca-48aa-9165-235dbb994b21.png",
+      "image": "/uploads/7c1906c0-e5ca-48aa-9165-235dbb994b21.png",
+      "caption": "Gisu dance",
+      "category": "Cultural Performances",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/7c1906c0-e5ca-48aa-9165-235dbb994b21.png"
+      ]
+    },
+    {
+      "id": "193fe3dba93ba9e57921c358",
+      "type": "photo",
+      "url": "/uploads/11a7ff0a-193d-4cd9-bc19-38218faa9879.png",
+      "image": "/uploads/11a7ff0a-193d-4cd9-bc19-38218faa9879.png",
+      "caption": "Mars House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/11a7ff0a-193d-4cd9-bc19-38218faa9879.png"
+      ]
+    },
+    {
+      "id": "f82d9b96e9e0f408f363f399",
+      "type": "photo",
+      "url": "/uploads/b335e1f5-f6c0-4838-9a4d-c36ae8d90b01.png",
+      "image": "/uploads/b335e1f5-f6c0-4838-9a4d-c36ae8d90b01.png",
+      "caption": "Neptune House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b335e1f5-f6c0-4838-9a4d-c36ae8d90b01.png"
+      ]
+    },
+    {
+      "id": "aab88fe30db984296efbe870",
+      "type": "photo",
+      "url": "/uploads/e9eae24f-3707-4c97-ae2a-f8716cd3dd88.png",
+      "image": "/uploads/e9eae24f-3707-4c97-ae2a-f8716cd3dd88.png",
+      "caption": "Venus House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/e9eae24f-3707-4c97-ae2a-f8716cd3dd88.png"
+      ]
+    },
+    {
+      "id": "f43e4b788168ca46f93796ff",
+      "type": "photo",
+      "url": "/uploads/c3256fa1-d42e-4e7c-ae5b-998a59e717a0.png",
+      "image": "/uploads/c3256fa1-d42e-4e7c-ae5b-998a59e717a0.png",
+      "caption": "Mars House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/c3256fa1-d42e-4e7c-ae5b-998a59e717a0.png"
+      ]
+    },
+    {
+      "id": "68ffd3b43d5b7c60f56eb28b",
+      "type": "photo",
+      "url": "/uploads/74ad8ed6-808c-4145-9ad0-0d4793ca9f74.png",
+      "image": "/uploads/74ad8ed6-808c-4145-9ad0-0d4793ca9f74.png",
+      "caption": "Neptune House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/74ad8ed6-808c-4145-9ad0-0d4793ca9f74.png"
+      ]
+    },
+    {
+      "id": "36b4c1593498910fd4ee1394",
+      "type": "photo",
+      "url": "/uploads/41d58e3f-1639-4237-aace-b5721581adf6.png",
+      "image": "/uploads/41d58e3f-1639-4237-aace-b5721581adf6.png",
+      "caption": "Neptune House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/41d58e3f-1639-4237-aace-b5721581adf6.png"
+      ]
+    },
+    {
+      "id": "c0bee5b209f7ce7b0f3ecc80",
+      "type": "photo",
+      "url": "/uploads/1595625a-0e83-44d4-8e29-b0f6a2783428.png",
+      "image": "/uploads/1595625a-0e83-44d4-8e29-b0f6a2783428.png",
+      "caption": "Neptune House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/1595625a-0e83-44d4-8e29-b0f6a2783428.png"
+      ]
+    },
+    {
+      "id": "c4aed20af55dc4ee1ab435f1",
+      "type": "photo",
+      "url": "/uploads/48d96138-973e-4306-8315-77d348b85d52.png",
+      "image": "/uploads/48d96138-973e-4306-8315-77d348b85d52.png",
+      "caption": "Jupiter House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/48d96138-973e-4306-8315-77d348b85d52.png"
+      ]
+    },
+    {
+      "id": "af54cf6cff42ecf3b3356e94",
+      "type": "photo",
+      "url": "/uploads/c13b9797-0eae-4905-8a7c-1a5087e6c538.png",
+      "image": "/uploads/c13b9797-0eae-4905-8a7c-1a5087e6c538.png",
+      "caption": "Neptune House",
+      "category": "Drama",
+      "source": "school-houses.json",
+      "published": true,
+      "sources": [
+        "school-houses.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/c13b9797-0eae-4905-8a7c-1a5087e6c538.png"
+      ]
+    },
+    {
+      "id": "7b3a4174de8bd30c46a97c17",
+      "type": "photo",
+      "url": "/uploads/0fcb42df-2dfe-41c7-85ed-d3db10095763.png",
+      "image": "/uploads/0fcb42df-2dfe-41c7-85ed-d3db10095763.png",
+      "caption": "School Clubs",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/0fcb42df-2dfe-41c7-85ed-d3db10095763.png"
+      ]
+    },
+    {
+      "id": "13ca97f4d9d3f470d47d6a17",
+      "type": "photo",
+      "url": "/uploads/fc92a519-ce52-473c-90d5-b69adcc9b501.jpg",
+      "image": "/uploads/fc92a519-ce52-473c-90d5-b69adcc9b501.jpg",
+      "caption": "BRICOSS Drama Club",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json",
+        "co-curricular.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/fc92a519-ce52-473c-90d5-b69adcc9b501.jpg",
+        "/uploads/342ec089-ed33-48e7-9ed0-4881ba882d7c.jpg"
+      ]
+    },
+    {
+      "id": "de21e6d1476674ff90f11f93",
+      "type": "photo",
+      "url": "/uploads/903a0700-d762-4fe5-a7b5-5ac0e44db77a.jpg",
+      "image": "/uploads/903a0700-d762-4fe5-a7b5-5ac0e44db77a.jpg",
+      "caption": "Science Club",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json",
+        "co-curricular.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/903a0700-d762-4fe5-a7b5-5ac0e44db77a.jpg",
+        "/uploads/686f446e-1da6-4fa8-8ff4-d33a1df6bb2a.jpg"
+      ]
+    },
+    {
+      "id": "469dc97801a43c6235d0a764",
+      "type": "photo",
+      "url": "/uploads/fb063dcc-30c5-48c5-aa0d-9c4c0e8f884c.jpg",
+      "image": "/uploads/fb063dcc-30c5-48c5-aa0d-9c4c0e8f884c.jpg",
+      "caption": "Debating Club",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/fb063dcc-30c5-48c5-aa0d-9c4c0e8f884c.jpg"
+      ]
+    },
+    {
+      "id": "ed18dadd477d806fe4224c0f",
+      "type": "photo",
+      "url": "/uploads/6654f5dd-fb1d-44d5-867f-0a635c5d64c4.png",
+      "image": "/uploads/6654f5dd-fb1d-44d5-867f-0a635c5d64c4.png",
+      "caption": "BRICOSS Brass Band",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/6654f5dd-fb1d-44d5-867f-0a635c5d64c4.png"
+      ]
+    },
+    {
+      "id": "7a7e8a387bc6c3cdc92b70b1",
+      "type": "photo",
+      "url": "/uploads/f499ce04-7362-4894-899a-85e935647028.jpg",
+      "image": "/uploads/f499ce04-7362-4894-899a-85e935647028.jpg",
+      "caption": "Pathfinder Club",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json",
+        "co-curricular.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/f499ce04-7362-4894-899a-85e935647028.jpg",
+        "/uploads/db566b8f-7def-4f5d-8275-0100773fb366.jpg"
+      ]
+    },
+    {
+      "id": "1e772afe9255db5844c12990",
+      "type": "photo",
+      "url": "/uploads/e876c8b9-c8c7-4af1-bc13-162e08cf36f0.jpg",
+      "image": "/uploads/e876c8b9-c8c7-4af1-bc13-162e08cf36f0.jpg",
+      "caption": "The Football Club",
+      "category": "School Life",
+      "source": "school-clubs.json",
+      "published": true,
+      "sources": [
+        "school-clubs.json",
+        "co-curricular.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/e876c8b9-c8c7-4af1-bc13-162e08cf36f0.jpg",
+        "/uploads/c1169842-1a18-4762-bf43-527f23a3460e.jpg"
+      ]
+    },
+    {
+      "id": "fb1478b81ad96bf12378d536",
+      "type": "photo",
+      "url": "/uploads/b13319df-fa69-4423-8fd6-619f27b07897.png",
+      "image": "/uploads/b13319df-fa69-4423-8fd6-619f27b07897.png",
+      "caption": "Co-curricular Activities",
+      "category": "School Life",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b13319df-fa69-4423-8fd6-619f27b07897.png"
+      ]
+    },
+    {
+      "id": "84fa41bcc8b5a51ddc113092",
+      "type": "photo",
+      "url": "/uploads/d587115c-d855-4468-8109-808f2354a41a.jpg",
+      "image": "/uploads/d587115c-d855-4468-8109-808f2354a41a.jpg",
+      "caption": "Music & Choir",
+      "category": "School Life",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json",
+        "school-choirs.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/d587115c-d855-4468-8109-808f2354a41a.jpg",
+        "/uploads/52978847-bb9b-4feb-b7c7-b84f0fb5ed06.jpg"
+      ]
+    },
+    {
+      "id": "5ef85ed8e22f9ed43ded7843",
+      "type": "photo",
+      "url": "/uploads/676272ea-0bc9-49cc-bff9-6d3bd784803f.png",
+      "image": "/uploads/676272ea-0bc9-49cc-bff9-6d3bd784803f.png",
+      "caption": "BRICOSS Brass Band",
+      "category": "School Life",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json",
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 4,
+      "aliases": [
+        "/uploads/676272ea-0bc9-49cc-bff9-6d3bd784803f.png",
+        "/uploads/7f17adf1-1686-4794-becc-dee5396a730f.png",
+        "/uploads/4f53bc9c-fcfe-4040-8cff-0699750c5307.png",
+        "/uploads/1ecd0ef9-f2fe-4f3f-b1ee-8acba3056af2.png"
+      ]
+    },
+    {
+      "id": "6d1a11bb593d69f3cd2b13ad",
+      "type": "photo",
+      "url": "/uploads/29bb5418-e192-4dcd-834f-18009a1516f7.jpg",
+      "image": "/uploads/29bb5418-e192-4dcd-834f-18009a1516f7.jpg",
+      "caption": "Educational Visits",
+      "category": "School Life",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/29bb5418-e192-4dcd-834f-18009a1516f7.jpg"
+      ]
+    },
+    {
+      "id": "dbbdc97ca9f76bbb638ccbd2",
+      "type": "photo",
+      "url": "/uploads/5b79442b-d7ed-41b2-a167-32eafc237298.jpg",
+      "image": "/uploads/5b79442b-d7ed-41b2-a167-32eafc237298.jpg",
+      "caption": "Swimming Lessons",
+      "category": "sports",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/5b79442b-d7ed-41b2-a167-32eafc237298.jpg"
+      ]
+    },
+    {
+      "id": "832de984b8ec1f95df3a9982",
+      "type": "photo",
+      "url": "/uploads/b0abe460-5ad6-4966-abba-df3481202772.jpg",
+      "image": "/uploads/b0abe460-5ad6-4966-abba-df3481202772.jpg",
+      "caption": "Athletics",
+      "category": "sports",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b0abe460-5ad6-4966-abba-df3481202772.jpg"
+      ]
+    },
+    {
+      "id": "8db5cee26560f77085e20366",
+      "type": "photo",
+      "url": "/uploads/4cbd6e7a-5422-4531-bccf-f52df37b89fc.jpg",
+      "image": "/uploads/4cbd6e7a-5422-4531-bccf-f52df37b89fc.jpg",
+      "caption": "A Fully Stoked Library",
+      "category": "visits",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/4cbd6e7a-5422-4531-bccf-f52df37b89fc.jpg"
+      ]
+    },
+    {
+      "id": "dccac94f396f19e06f813324",
+      "type": "photo",
+      "url": "/uploads/b3ea3787-65cd-4c5f-9b79-2726369a03ad.jpg",
+      "image": "/uploads/b3ea3787-65cd-4c5f-9b79-2726369a03ad.jpg",
+      "caption": "Computer Laboratory",
+      "category": "visits",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/b3ea3787-65cd-4c5f-9b79-2726369a03ad.jpg"
+      ]
+    },
+    {
+      "id": "461c8d2899460510fa1ba933",
+      "type": "photo",
+      "url": "/uploads/993c69e4-cc16-4b46-bdf8-97b02d1cb329.jpg",
+      "image": "/uploads/993c69e4-cc16-4b46-bdf8-97b02d1cb329.jpg",
+      "caption": "Dormitories",
+      "category": "science",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/993c69e4-cc16-4b46-bdf8-97b02d1cb329.jpg"
+      ]
+    },
+    {
+      "id": "5f659d20c688828cfd154051",
+      "type": "photo",
+      "url": "/uploads/9eeb3f56-0ffb-4235-84ea-f79497af6159.jpg",
+      "image": "/uploads/9eeb3f56-0ffb-4235-84ea-f79497af6159.jpg",
+      "caption": "Science Laboratoey",
+      "category": "music",
+      "source": "co-curricular.json",
+      "published": true,
+      "sources": [
+        "co-curricular.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/9eeb3f56-0ffb-4235-84ea-f79497af6159.jpg"
+      ]
+    },
+    {
+      "id": "7c0d16486ebbb4ce756d3754",
+      "type": "photo",
+      "url": "/uploads/d5bd0f9b-e28c-4b45-8719-8c2eea46ea16.png",
+      "image": "/uploads/d5bd0f9b-e28c-4b45-8719-8c2eea46ea16.png",
+      "caption": "BRICOSS Science, Innovation, Talent and Cultural Festival",
+      "category": "Term Dates",
+      "source": "calendar.json",
+      "published": true,
+      "sources": [
+        "calendar.json",
+        "events.html"
+      ],
+      "duplicateCount": 3,
+      "aliases": [
+        "/uploads/d5bd0f9b-e28c-4b45-8719-8c2eea46ea16.png",
+        "/uploads/27737a4e-af7d-426a-8f1e-649e687d3dad.png",
+        "/uploads/798979aa-2848-481a-9553-cda4867a51e7.png"
+      ]
+    },
+    {
+      "id": "f26ecc044525198d1cfabc82",
+      "type": "photo",
+      "url": "/uploads/c0b59561-22a6-47b9-a567-f136bc31f76d.jpg",
+      "image": "/uploads/c0b59561-22a6-47b9-a567-f136bc31f76d.jpg",
+      "caption": "End Of Term Three Examinations",
+      "category": "Examinations",
+      "source": "calendar.json",
+      "published": true,
+      "sources": [
+        "calendar.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/c0b59561-22a6-47b9-a567-f136bc31f76d.jpg"
+      ]
+    },
+    {
+      "id": "63fc224055fa2fc3fdad9b27",
+      "type": "photo",
+      "url": "/uploads/4870f006-81fe-4a44-8590-488878f8d4e0.jpg",
+      "image": "/uploads/4870f006-81fe-4a44-8590-488878f8d4e0.jpg",
+      "caption": "BRICOSS Kiro More Farewell Party",
+      "category": "Activities",
+      "source": "calendar.json",
+      "published": true,
+      "sources": [
+        "calendar.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/4870f006-81fe-4a44-8590-488878f8d4e0.jpg"
+      ]
+    },
+    {
+      "id": "06bbc08158d9ed77ee8118c4",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=6q_RKQmFnBI&list=RD6q_RKQmFnBI&start_radio=1",
+      "image": "",
+      "caption": "Our School Choirs",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=6q_RKQmFnBI&list=RD6q_RKQmFnBI&start_radio=1"
+      ]
+    },
+    {
+      "id": "1a881cb7b2dd4dfb5dd0e189",
+      "type": "photo",
+      "url": "/uploads/e276a72c-0af1-43e3-a132-4ff9a3ac638e.png",
+      "image": "/uploads/e276a72c-0af1-43e3-a132-4ff9a3ac638e.png",
+      "caption": "Our School Choirs",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/e276a72c-0af1-43e3-a132-4ff9a3ac638e.png",
+        "/uploads/80d6ae6f-d1fa-4e29-bf9d-07acabba50d0.png"
+      ]
+    },
+    {
+      "id": "1d5fb2c027457928afe02916",
+      "type": "photo",
+      "url": "/uploads/db607407-01f5-4fc0-a0af-a32c484e90f6.jpg",
+      "image": "/uploads/db607407-01f5-4fc0-a0af-a32c484e90f6.jpg",
+      "caption": "Sacred Gospel Choir",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/db607407-01f5-4fc0-a0af-a32c484e90f6.jpg"
+      ]
+    },
+    {
+      "id": "3152fe70b78c4dd769f75e5f",
+      "type": "photo",
+      "url": "/uploads/13aec490-08cf-4b21-a30b-6f6faaed0ad6.webp",
+      "image": "/uploads/13aec490-08cf-4b21-a30b-6f6faaed0ad6.webp",
+      "caption": "Pearl Of Africa Uganda",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/13aec490-08cf-4b21-a30b-6f6faaed0ad6.webp"
+      ]
+    },
+    {
+      "id": "cc5c8e2827e02c7fb7cc6187",
+      "type": "photo",
+      "url": "/uploads/d8f03aca-0fe1-480e-ad09-746c4dea5bc1.jpg",
+      "image": "/uploads/d8f03aca-0fe1-480e-ad09-746c4dea5bc1.jpg",
+      "caption": "Era Kale",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/d8f03aca-0fe1-480e-ad09-746c4dea5bc1.jpg"
+      ]
+    },
+    {
+      "id": "8950238163cb44677b563cc3",
+      "type": "photo",
+      "url": "/uploads/36752de7-4e88-4a26-902c-7c30f6806b68.png",
+      "image": "/uploads/36752de7-4e88-4a26-902c-7c30f6806b68.png",
+      "caption": "Oze Obikola",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json",
+        "sacred-gospel-choir.json"
+      ],
+      "duplicateCount": 7,
+      "aliases": [
+        "/uploads/36752de7-4e88-4a26-902c-7c30f6806b68.png",
+        "/uploads/f6f4af1c-03ab-4556-93a3-2de1f1c1bc4c.png",
+        "/uploads/65825ed0-dc4c-4bdd-bc2b-651d03c8bfeb.png",
+        "/uploads/840d83d5-b5c2-4dda-90b0-3536605b5538.png",
+        "/uploads/0950c286-8386-4ed3-8651-9316d01efe29.png",
+        "/uploads/398f993b-13e1-4e49-9d2c-041cf7370bba.png",
+        "/uploads/63357062-381a-4485-827d-7cba26eb2bfa.png"
+      ]
+    },
+    {
+      "id": "9a296c1054182256d34372b6",
+      "type": "photo",
+      "url": "/uploads/5803177b-f466-4160-89ed-836801303150.png",
+      "image": "/uploads/5803177b-f466-4160-89ed-836801303150.png",
+      "caption": "Our School Choirs",
+      "category": "Music & Choirs",
+      "source": "school-choirs.json",
+      "published": true,
+      "sources": [
+        "school-choirs.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/5803177b-f466-4160-89ed-836801303150.png"
+      ]
+    },
+    {
+      "id": "840300e0cf930d5479dc784f",
+      "type": "video",
+      "url": "https://youtu.be/t6BchhYW9ZM?si=DGRxKHzKbg1TdJJR",
+      "image": "/uploads/840d83d5-b5c2-4dda-90b0-3536605b5538.png",
+      "caption": "Oze Obikola",
+      "category": "",
+      "source": "sacred-gospel-choir.json",
+      "published": true,
+      "sources": [
+        "sacred-gospel-choir.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/t6BchhYW9ZM?si=DGRxKHzKbg1TdJJR"
+      ]
+    },
+    {
+      "id": "9c4e191101ec44923b23e497",
+      "type": "video",
+      "url": "https://youtu.be/Phgg3JDcCBY?si=txA02V_B_fPtFbxP",
+      "image": "/uploads/0950c286-8386-4ed3-8651-9316d01efe29.png",
+      "caption": "Wambatira",
+      "category": "",
+      "source": "sacred-gospel-choir.json",
+      "published": true,
+      "sources": [
+        "sacred-gospel-choir.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/Phgg3JDcCBY?si=txA02V_B_fPtFbxP"
+      ]
+    },
+    {
+      "id": "6add9eed4280e7d5c3c06bcd",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=qKXb4BxIF8Y",
+      "image": "",
+      "caption": "music club json",
+      "category": "Creative Arts",
+      "source": "music-club.json",
+      "published": true,
+      "sources": [
+        "music-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=qKXb4BxIF8Y"
+      ]
+    },
+    {
+      "id": "4061a5a687a1e149ed416c4a",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=2atiEX5L2Q4",
+      "image": "",
+      "caption": "Brass Band Club",
+      "category": "Performing Arts",
+      "source": "brass-band-club.json",
+      "published": true,
+      "sources": [
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=2atiEX5L2Q4"
+      ]
+    },
+    {
+      "id": "23f38dcf5224ab7bfff0e5d2",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=NG8m5zieV5c",
+      "image": "",
+      "caption": "Live in Kisala",
+      "category": "Performing Arts",
+      "source": "brass-band-club.json",
+      "published": true,
+      "sources": [
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=NG8m5zieV5c"
+      ]
+    },
+    {
+      "id": "f7fafcf5fa46a952a1199523",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=Up502Wi5MmE",
+      "image": "",
+      "caption": "In Kabulasoke",
+      "category": "Performing Arts",
+      "source": "brass-band-club.json",
+      "published": true,
+      "sources": [
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=Up502Wi5MmE"
+      ]
+    },
+    {
+      "id": "b8bb1cd95583d19dfd21ee1a",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=75pZKh9KxHs",
+      "image": "",
+      "caption": "Kasanda",
+      "category": "Performing Arts",
+      "source": "brass-band-club.json",
+      "published": true,
+      "sources": [
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=75pZKh9KxHs"
+      ]
+    },
+    {
+      "id": "7163c01acd76250e7e599e36",
+      "type": "video",
+      "url": "https://www.youtube.com/watch?v=TAIVS2Z223g",
+      "image": "",
+      "caption": "Kabulasoke",
+      "category": "Performing Arts",
+      "source": "brass-band-club.json",
+      "published": true,
+      "sources": [
+        "brass-band-club.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://www.youtube.com/watch?v=TAIVS2Z223g"
+      ]
+    },
+    {
+      "id": "b8987898a6ea38b540d3e8af",
+      "type": "photo",
+      "url": "/uploads/351c8ea0-89ef-489a-bf52-8685a2ad7f50.webp",
+      "image": "/uploads/351c8ea0-89ef-489a-bf52-8685a2ad7f50.webp",
+      "caption": "club pathfinder cms json",
+      "category": "Student Affairs",
+      "source": "club-pathfinder-cms.json",
+      "published": true,
+      "sources": [
+        "club-pathfinder-cms.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/351c8ea0-89ef-489a-bf52-8685a2ad7f50.webp"
+      ]
+    },
+    {
+      "id": "085298e28d787052ba652478",
+      "type": "video",
+      "url": "https://youtu.be/w0qjruo2oKw?si=y6m-W-mikAxeVE14",
+      "image": "",
+      "caption": "Awareness Sabbath",
+      "category": "Student Affairs",
+      "source": "club-pathfinder-cms.json",
+      "published": true,
+      "sources": [
+        "club-pathfinder-cms.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/w0qjruo2oKw?si=y6m-W-mikAxeVE14"
+      ]
+    },
+    {
+      "id": "f48ea70a074a366d1e5c3da4",
+      "type": "video",
+      "url": "https://youtu.be/BJQvgfTZEsE?si=-OlzpBi0q3Z8ssSe",
+      "image": "",
+      "caption": "2025 Kiboga Camporee",
+      "category": "Student Affairs",
+      "source": "club-pathfinder-cms.json",
+      "published": true,
+      "sources": [
+        "club-pathfinder-cms.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/BJQvgfTZEsE?si=-OlzpBi0q3Z8ssSe"
+      ]
+    },
+    {
+      "id": "97e5cf867fb3e65cc2d6e212",
+      "type": "video",
+      "url": "https://youtu.be/82aEbVezGLk?si=efGmmcjDULkXj_aj",
+      "image": "",
+      "caption": "Interview with the Pathfinders",
+      "category": "Student Affairs",
+      "source": "club-pathfinder-cms.json",
+      "published": true,
+      "sources": [
+        "club-pathfinder-cms.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/82aEbVezGLk?si=efGmmcjDULkXj_aj"
+      ]
+    },
+    {
+      "id": "c58ce29616d092aa428ee951",
+      "type": "photo",
+      "url": "/uploads/a9b527fa-ed91-4365-b5ea-6a53d3162520.png",
+      "image": "/uploads/a9b527fa-ed91-4365-b5ea-6a53d3162520.png",
+      "caption": "Smart Irrigation System",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/a9b527fa-ed91-4365-b5ea-6a53d3162520.png"
+      ]
+    },
+    {
+      "id": "0c435608898a27e1d7bd6338",
+      "type": "photo",
+      "url": "/uploads/a375b7c3-e750-403b-bb1d-19727255b5b0.png",
+      "image": "/uploads/a375b7c3-e750-403b-bb1d-19727255b5b0.png",
+      "caption": "Power solar model",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/a375b7c3-e750-403b-bb1d-19727255b5b0.png"
+      ]
+    },
+    {
+      "id": "cb397cb31c0b9bf0f2c03266",
+      "type": "photo",
+      "url": "/uploads/ea925c44-c5ff-4d76-8d3b-da488eb8c00e.png",
+      "image": "/uploads/ea925c44-c5ff-4d76-8d3b-da488eb8c00e.png",
+      "caption": "Water Purification Filter",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/ea925c44-c5ff-4d76-8d3b-da488eb8c00e.png"
+      ]
+    },
+    {
+      "id": "6c5045ce9f9cafaec4b90d7b",
+      "type": "photo",
+      "url": "/uploads/033604b1-7cc6-484d-90b4-68638d84cc0a.png",
+      "image": "/uploads/033604b1-7cc6-484d-90b4-68638d84cc0a.png",
+      "caption": "Science Club",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/033604b1-7cc6-484d-90b4-68638d84cc0a.png"
+      ]
+    },
+    {
+      "id": "ed8a583d6c6a6adb3cd85990",
+      "type": "photo",
+      "url": "/uploads/5204e225-efd0-443c-8e04-c3b65c9f0eb5.png",
+      "image": "/uploads/5204e225-efd0-443c-8e04-c3b65c9f0eb5.png",
+      "caption": "Science Club",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/5204e225-efd0-443c-8e04-c3b65c9f0eb5.png"
+      ]
+    },
+    {
+      "id": "7ab660cb33c72ee6d6d42d53",
+      "type": "photo",
+      "url": "/uploads/0daa8f8a-4de3-4553-aeb0-c0951bdf8bb2.png",
+      "image": "/uploads/0daa8f8a-4de3-4553-aeb0-c0951bdf8bb2.png",
+      "caption": "Science Club",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/0daa8f8a-4de3-4553-aeb0-c0951bdf8bb2.png"
+      ]
+    },
+    {
+      "id": "f6272e189cbaa2fc00104c34",
+      "type": "photo",
+      "url": "/uploads/fea8a6d2-46f4-49fe-bdac-1e0cabc0a0d1.png",
+      "image": "/uploads/fea8a6d2-46f4-49fe-bdac-1e0cabc0a0d1.png",
+      "caption": "Science Club",
+      "category": "Academics",
+      "source": "bricoss-science-showcase.json",
+      "published": true,
+      "sources": [
+        "bricoss-science-showcase.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/fea8a6d2-46f4-49fe-bdac-1e0cabc0a0d1.png"
+      ]
+    },
+    {
+      "id": "dac29142b7ec38a0d1eaad73",
+      "type": "photo",
+      "url": "/uploads/682777a8-3d1e-4760-8fbf-9ab1628db0a5.jpg",
+      "image": "/uploads/682777a8-3d1e-4760-8fbf-9ab1628db0a5.jpg",
+      "caption": "bricoss sports page json",
+      "category": "Sports",
+      "source": "bricoss-sports-page.json",
+      "published": true,
+      "sources": [
+        "bricoss-sports-page.json"
+      ],
+      "duplicateCount": 2,
+      "aliases": [
+        "/uploads/682777a8-3d1e-4760-8fbf-9ab1628db0a5.jpg",
+        "/uploads/2ecf7519-a2f2-432b-a362-c00b1e01ba4f.jpg"
+      ]
+    },
+    {
+      "id": "c02947c5db92751f9aa869ce",
+      "type": "video",
+      "url": "https://youtu.be/H3ijsTFmeyw?si=WLHCsrpxB-QtPEAt",
+      "image": "",
+      "caption": "The science tour",
+      "category": "Sports",
+      "source": "bricoss-sports-page.json",
+      "published": true,
+      "sources": [
+        "bricoss-sports-page.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/H3ijsTFmeyw?si=WLHCsrpxB-QtPEAt"
+      ]
+    },
+    {
+      "id": "b35d76b85904882acbe90cf3",
+      "type": "photo",
+      "url": "/assets/bricoss-tours-banner.png",
+      "image": "/assets/bricoss-tours-banner.png",
+      "caption": "tours json",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-tours-banner.png"
+      ]
+    },
+    {
+      "id": "8fbcd9088724f9ff976ed7a4",
+      "type": "video",
+      "url": "https://youtu.be/H3ijsTFmeyw?si=niu0gjqCDUngek97",
+      "image": "",
+      "caption": "Explore Uganda",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "https://youtu.be/H3ijsTFmeyw?si=niu0gjqCDUngek97"
+      ]
+    },
+    {
+      "id": "3fb2af97ab5bfe03d8c38087",
+      "type": "photo",
+      "url": "/uploads/8ffe5ff4-e7bf-4cd7-9783-7d1d9ad9751b.jpg",
+      "image": "/uploads/8ffe5ff4-e7bf-4cd7-9783-7d1d9ad9751b.jpg",
+      "caption": "Explore Uganda",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/8ffe5ff4-e7bf-4cd7-9783-7d1d9ad9751b.jpg"
+      ]
+    },
+    {
+      "id": "ccfdb3e3e406161879c85d5d",
+      "type": "photo",
+      "url": "/uploads/4c424560-bce8-4604-bbae-0a6c103ad75a.jpg",
+      "image": "/uploads/4c424560-bce8-4604-bbae-0a6c103ad75a.jpg",
+      "caption": "Sipi Falls",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/4c424560-bce8-4604-bbae-0a6c103ad75a.jpg"
+      ]
+    },
+    {
+      "id": "19c3c887111a100347bbed48",
+      "type": "photo",
+      "url": "/uploads/2e02f257-959d-4a0d-abbf-969418701e00.webp",
+      "image": "/uploads/2e02f257-959d-4a0d-abbf-969418701e00.webp",
+      "caption": "Tororo Rock",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/2e02f257-959d-4a0d-abbf-969418701e00.webp"
+      ]
+    },
+    {
+      "id": "f6fba831c3613389d1c9e34b",
+      "type": "photo",
+      "url": "/uploads/92337f09-12cd-4e8a-91a9-0057dae0341d.jpg",
+      "image": "/uploads/92337f09-12cd-4e8a-91a9-0057dae0341d.jpg",
+      "caption": "Mabira Forest",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/92337f09-12cd-4e8a-91a9-0057dae0341d.jpg"
+      ]
+    },
+    {
+      "id": "5c58215a59a54721ce6e0634",
+      "type": "photo",
+      "url": "/uploads/baab6f58-bbd6-48dd-9eac-bcfcd076db5b.jpg",
+      "image": "/uploads/baab6f58-bbd6-48dd-9eac-bcfcd076db5b.jpg",
+      "caption": "Jinja Bridge",
+      "category": "Study Tours",
+      "source": "tours.json",
+      "published": true,
+      "sources": [
+        "tours.json"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/baab6f58-bbd6-48dd-9eac-bcfcd076db5b.jpg"
+      ]
+    },
+    {
+      "id": "ce564da23dbeb9f2a0564306",
+      "type": "photo",
+      "url": "/uploads/77cec05d-114c-44a8-9b8e-c4baf22683e3.png",
+      "image": "/uploads/77cec05d-114c-44a8-9b8e-c4baf22683e3.png",
+      "caption": "school calendar html",
+      "category": "Festival",
+      "source": "school-calendar.html",
+      "published": true,
+      "sources": [
+        "school-calendar.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/uploads/77cec05d-114c-44a8-9b8e-c4baf22683e3.png"
+      ]
+    },
+    {
+      "id": "cf1d4066a062408eb9d0c254",
+      "type": "photo",
+      "url": "/assets/bricoss-home-campus.png",
+      "image": "/assets/bricoss-home-campus.png",
+      "caption": "BRICOSS administration block and library",
+      "category": "Campus & Facilities",
+      "source": "about.html",
+      "published": true,
+      "sources": [
+        "about.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-home-campus.png"
+      ]
+    },
+    {
+      "id": "51a60a8ede4392596ed00d03",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-hero-students.jpg",
+      "image": "/assets/bricoss-debate-hero-students.jpg",
+      "caption": "Illustrative students taking part in a debate",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-hero-students.jpg"
+      ]
+    },
+    {
+      "id": "de2407896492f3e47c9305cb",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-event-debate.jpg",
+      "image": "/assets/bricoss-debate-event-debate.jpg",
+      "caption": "Illustrative debate",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-event-debate.jpg"
+      ]
+    },
+    {
+      "id": "d65e708afa231835fc825ebf",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-event-forum.jpg",
+      "image": "/assets/bricoss-debate-event-forum.jpg",
+      "caption": "Illustrative public speaking",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-event-forum.jpg"
+      ]
+    },
+    {
+      "id": "74595c9b50e68f126fdc61d0",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-event-team.jpg",
+      "image": "/assets/bricoss-debate-event-team.jpg",
+      "caption": "Illustrative debating team",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-event-team.jpg"
+      ]
+    },
+    {
+      "id": "1fb891111cb5e72b9dbc93ce",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-gallery-speaker.jpg",
+      "image": "/assets/bricoss-debate-gallery-speaker.jpg",
+      "caption": "Illustrative debating scene",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-gallery-speaker.jpg"
+      ]
+    },
+    {
+      "id": "042d35807db1e046198f08ee",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-gallery-group.jpg",
+      "image": "/assets/bricoss-debate-gallery-group.jpg",
+      "caption": "Illustrative debate group",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-gallery-group.jpg"
+      ]
+    },
+    {
+      "id": "cc2bd1b58549a18e5c2337f5",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-gallery-study.jpg",
+      "image": "/assets/bricoss-debate-gallery-study.jpg",
+      "caption": "Illustrative researching students",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-gallery-study.jpg"
+      ]
+    },
+    {
+      "id": "2c88d05c78d8ad92073e15b8",
+      "type": "photo",
+      "url": "/assets/bricoss-debate-gallery-speaking.jpg",
+      "image": "/assets/bricoss-debate-gallery-speaking.jpg",
+      "caption": "Illustrative public speaking",
+      "category": "School Life",
+      "source": "club-debating.html",
+      "published": true,
+      "sources": [
+        "club-debating.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-debate-gallery-speaking.jpg"
+      ]
+    },
+    {
+      "id": "2bd282af002d410e620204fc",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-showcase-hero.jpg",
+      "image": "/assets/bricoss-pathfinder-showcase-hero.jpg",
+      "caption": "Pathfinder Club — Faith, Service, Leadership and Teamwork",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-showcase-hero.jpg"
+      ]
+    },
+    {
+      "id": "1e3cc2e5e08a541daa25a94f",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-event-camp.jpg",
+      "image": "/assets/bricoss-pathfinder-event-camp.jpg",
+      "caption": "Illustrative camp",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-event-camp.jpg"
+      ]
+    },
+    {
+      "id": "6909a2fce0c813ea4ba2ed0d",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-event-service.jpg",
+      "image": "/assets/bricoss-pathfinder-event-service.jpg",
+      "caption": "Illustrative service",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-event-service.jpg"
+      ]
+    },
+    {
+      "id": "81de4dd657bb3ccaf5a5f966",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-event-parade.jpg",
+      "image": "/assets/bricoss-pathfinder-event-parade.jpg",
+      "caption": "Illustrative parade",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-event-parade.jpg"
+      ]
+    },
+    {
+      "id": "643abee406649575c03cc813",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-gallery-1.jpg",
+      "image": "/assets/bricoss-pathfinder-gallery-1.jpg",
+      "caption": "Illustrative Pathfinder photo",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-gallery-1.jpg"
+      ]
+    },
+    {
+      "id": "9aa2b06df7853411533ebe12",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-gallery-2.jpg",
+      "image": "/assets/bricoss-pathfinder-gallery-2.jpg",
+      "caption": "Illustrative Pathfinder photo",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-gallery-2.jpg"
+      ]
+    },
+    {
+      "id": "73d945324b8d7a7e9c88c744",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-gallery-3.jpg",
+      "image": "/assets/bricoss-pathfinder-gallery-3.jpg",
+      "caption": "Illustrative Pathfinder photo",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-gallery-3.jpg"
+      ]
+    },
+    {
+      "id": "f5a386c5e1449169e98b1ca4",
+      "type": "photo",
+      "url": "/assets/bricoss-pathfinder-gallery-4.jpg",
+      "image": "/assets/bricoss-pathfinder-gallery-4.jpg",
+      "caption": "Illustrative Pathfinder photo",
+      "category": "School Life",
+      "source": "club-pathfinder.html",
+      "published": true,
+      "sources": [
+        "club-pathfinder.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/bricoss-pathfinder-gallery-4.jpg"
+      ]
+    },
+    {
+      "id": "dd4655437bf56cff32c0c6aa",
+      "type": "photo",
+      "url": "/assets/science-hero-students.jpg",
+      "image": "/assets/science-hero-students.jpg",
+      "caption": "Students conducting science experiments",
+      "category": "Academics",
+      "source": "club-science.html",
+      "published": true,
+      "sources": [
+        "club-science.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/science-hero-students.jpg"
+      ]
+    },
+    {
+      "id": "29d995b1a661265ba7158dd9",
+      "type": "photo",
+      "url": "/assets/science-hero-lab.jpg",
+      "image": "/assets/science-hero-lab.jpg",
+      "caption": "Science laboratory and plant experiment",
+      "category": "Academics",
+      "source": "club-science.html",
+      "published": true,
+      "sources": [
+        "club-science.html"
+      ],
+      "duplicateCount": 1,
+      "aliases": [
+        "/assets/science-hero-lab.jpg"
+      ]
+    }
+  ],
+  "albums": [],
+  "updatedAt": "2026-12-06T15:13:03.838Z"
+}

@@ -1,0 +1,13 @@
+/* BRICOSS public candidate grid */
+#bx-panel-candidates .bx-candidate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:100%;margin-top:18px}
+#bx-panel-candidates .bx-candidate-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #d8e4f2;border-radius:16px;box-shadow:0 5px 15px #102c4d10;overflow:hidden}
+#bx-panel-candidates .bx-candidate-photo{width:100%;aspect-ratio:3/4;object-fit:contain;background:#edf3fa;display:block}
+#bx-panel-candidates .bx-candidate-copy{padding:15px;display:flex;flex:1;flex-direction:column;gap:8px}
+#bx-panel-candidates .bx-candidate-name{font-size:19px;font-weight:800;color:#0b2850;margin:0;line-height:1.2}
+#bx-panel-candidates .bx-candidate-position{font-size:14px;color:#49617b;margin:0;font-weight:650}
+#bx-panel-candidates .bx-candidate-description{font-size:13px;color:#52657c;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;flex:1;margin:0}
+#bx-panel-candidates .bx-candidate-vote{background:#ffc844;color:#081f41;text-align:center;text-decoration:none;font-weight:800;border-radius:10px;padding:13px 8px;margin-top:auto;display:block}
+#bx-panel-candidates .bx-candidate-vote:hover,#bx-panel-candidates .bx-candidate-vote:focus-visible{background:#efae20;outline:2px solid #0b3b74;outline-offset:2px}
+#bx-panel-candidates .bx-poster-area:has(.bx-candidate-grid){display:block}#bx-panel-candidates .bx-poster-area:has(.bx-candidate-grid)>.bx-arrow,#bx-panel-candidates .bx-dots:has(+ .bx-candidate-grid){display:none}
+#bx-panel-candidates .bx-poster-area:has(.bx-candidate-grid)>.bx-dots{display:none}
+@media(max-width:1050px){#bx-panel-candidates .bx-candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#bx-panel-candidates .bx-candidate-grid{grid-template-columns:1fr}}

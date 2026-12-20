@@ -1,0 +1,55 @@
+{
+  "title": "School Clubs",
+  "subtitle": "Explore our clubs that build talent, leadership, creativity and real-life skills.",
+  "banner": "/uploads/0fcb42df-2dfe-41c7-85ed-d3db10095763.png",
+  "clubs": [
+    {
+      "id": "drama",
+      "title": "BRICOSS Drama Club",
+      "description": "Drama, acting, storytelling and film production.",
+      "link": "club-drama.html",
+      "image": "/uploads/fc92a519-ce52-473c-90d5-b69adcc9b501.jpg",
+      "visible": true
+    },
+    {
+      "id": "science",
+      "title": "Science Club",
+      "description": "Hands-on experiments, scientific inquiry and innovation.",
+      "link": "club-science.html",
+      "image": "/uploads/903a0700-d762-4fe5-a7b5-5ac0e44db77a.jpg",
+      "visible": true
+    },
+    {
+      "id": "debating",
+      "title": "Debating Club",
+      "description": "Public speaking, research and respectful argument.",
+      "link": "club-debating.html",
+      "image": "/uploads/fb063dcc-30c5-48c5-aa0d-9c4c0e8f884c.jpg",
+      "visible": true
+    },
+    {
+      "id": "music",
+      "title": "BRICOSS Brass Band",
+      "description": "Massive sounds throughout the worl",
+      "link": "club-brass.html",
+      "image": "/uploads/6654f5dd-fb1d-44d5-867f-0a635c5d64c4.png",
+      "visible": true
+    },
+    {
+      "id": "pathfinder",
+      "title": "Pathfinder Club",
+      "description": "Faith, service, leadership and practical life skills.",
+      "link": "club-pathfinder.html",
+      "image": "/uploads/f499ce04-7362-4894-899a-85e935647028.jpg",
+      "visible": true
+    },
+    {
+      "id": "other",
+      "title": "The Football Club",
+      "description": "Explore other interests and student activities.",
+      "link": "sports.html",
+      "image": "/uploads/e876c8b9-c8c7-4af1-bc13-162e08cf36f0.jpg",
+      "visible": true
+    }
+  ]
+}

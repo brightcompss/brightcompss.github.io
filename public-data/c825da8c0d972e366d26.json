@@ -1,0 +1,56 @@
+{
+  "title": "Brass Band Club",
+  "tagline": "Music · Discipline · Teamwork · Performance",
+  "intro": "A vibrant school band that develops musical excellence, discipline, teamwork and leadership through brass and percussion performance.",
+  "about": "The BRICOSS Brass Band trains students in brass and percussion music, prepares for school ceremonies and public events, and encourages confidence, creativity, discipline and teamwork.",
+  "category": "Performing Arts",
+  "meetingDays": "To be announced",
+  "venue": "To be announced",
+  "membership": "Open to interested students",
+  "instruments": [
+    "Trumpet",
+    "Trombone",
+    "Saxophone",
+    "Euphonium",
+    "Tuba",
+    "Side Drum",
+    "Bass Drum",
+    "Cymbals"
+  ],
+  "activities": [
+    "Band Training",
+    "Parades & Ceremonies",
+    "Competitions",
+    "School Events"
+  ],
+  "youtubeUrl": "https://www.youtube.com/watch?v=2atiEX5L2Q4",
+  "youtubeUrl2": "https://www.youtube.com/watch?v=l26X9S7nFNg",
+  "youtubeUrl3": "https://www.youtube.com/watch?v=75pZKh9KxHs",
+  "extraVideos": [
+    {
+      "title": "Live in Kisala",
+      "url": "https://www.youtube.com/watch?v=NG8m5zieV5c"
+    },
+    {
+      "title": "In Kabulasoke",
+      "url": "https://www.youtube.com/watch?v=Up502Wi5MmE"
+    },
+    {
+      "title": "Kasanda",
+      "url": "https://www.youtube.com/watch?v=75pZKh9KxHs"
+    },
+    {
+      "title": "Kabulasoke",
+      "url": "https://www.youtube.com/watch?v=TAIVS2Z223g"
+    }
+  ],
+  "heroImage": "/uploads/7f17adf1-1686-4794-becc-dee5396a730f.png",
+  "featuredImage": "/uploads/4f53bc9c-fcfe-4040-8cff-0699750c5307.png",
+  "photos": [
+    "/uploads/1ecd0ef9-f2fe-4f3f-b1ee-8acba3056af2.png"
+  ],
+  "showGallery": true,
+  "showVideos": true,
+  "showInstruments": true,
+  "publishedAt": "2026-11-16T11:48:28.216Z"
+}

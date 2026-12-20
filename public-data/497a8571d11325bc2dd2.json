@@ -1,0 +1,30 @@
+{
+  "heading": "Pathfinder Club",
+  "subheading": "Student Affairs · School Clubs",
+  "description": "The Pathfinder Club encourages curiosity, scientific investigation, experiments and student innovation.",
+  "about": "The Pathfinder Club promotes responsibility, service, teamwork and practical skills.",
+  "category": "Leadership & Service",
+  "meetingDays": "",
+  "venue": "",
+  "patron": "",
+  "tagline": "Service · Responsibility · Teamwork · Leadership",
+  "banner": "",
+  "photos": [],
+  "activities": [
+    "Leadership training",
+    "Community service",
+    "Teamwork activities"
+  ],
+  "projects": [],
+  "members": [],
+  "settings": {
+    "banner": true,
+    "intro": true,
+    "gallery": true,
+    "activities": true,
+    "projects": true,
+    "members": true,
+    "details": true
+  },
+  "publishedAt": null
+}

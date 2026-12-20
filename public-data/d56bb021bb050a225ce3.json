@@ -1,0 +1,83 @@
+{
+  "clubName": "Pathfinder Club",
+  "pageTitle": "Pathfinder Club",
+  "intro": "Faith, service, leadership and practical skills.",
+  "tagline": "Faith · Leadership · Service · Adventure",
+  "about": "The Pathfinder Club encourages faith, responsibility, teamwork, practical learning and service to others. Members develop leadership skills, build character and participate in community service, outdoor activities and life-skills training.",
+  "category": "Student Affairs",
+  "meetingDays": "",
+  "venue": "",
+  "patron": "",
+  "banner": "",
+  "photos": [
+    "/uploads/351c8ea0-89ef-489a-bf52-8685a2ad7f50.webp"
+  ],
+  "activities": [],
+  "members": [
+    {
+      "name": "MG. Nsamba Seth",
+      "role": "Club Director",
+      "active": true
+    },
+    {
+      "name": "MG. Nsamba Peter",
+      "role": "Club Manager & Director",
+      "active": true
+    }
+  ],
+  "settings": {
+    "banner": true,
+    "introduction": true,
+    "activities": true,
+    "gallery": true,
+    "members": true,
+    "coreValues": true,
+    "recentActivities": true
+  },
+  "videos": [
+    {
+      "url": "https://youtu.be/w0qjruo2oKw?si=y6m-W-mikAxeVE14",
+      "title": "Awareness Sabbath"
+    },
+    {
+      "url": "https://youtu.be/BJQvgfTZEsE?si=-OlzpBi0q3Z8ssSe",
+      "title": "2025 Kiboga Camporee"
+    },
+    {
+      "url": "https://youtu.be/82aEbVezGLk?si=efGmmcjDULkXj_aj",
+      "title": "Interview with the Pathfinders"
+    }
+  ],
+  "joinUrl": "",
+  "coreValues": [
+    {
+      "label": "Faith in Action",
+      "icon": "✝",
+      "iconImage": ""
+    },
+    {
+      "label": "Service to Others",
+      "icon": "♟",
+      "iconImage": ""
+    },
+    {
+      "label": "Leadership Development",
+      "icon": "★",
+      "iconImage": ""
+    },
+    {
+      "label": "Discipline & Teamwork",
+      "icon": "⬟",
+      "iconImage": ""
+    }
+  ],
+  "recentActivities": [
+    {
+      "title": "New activity",
+      "description": "",
+      "date": "",
+      "image": ""
+    }
+  ],
+  "publishedAt": "2026-11-19T18:19:45.850Z"
+}

@@ -1,0 +1,50 @@
+{
+  "title": "BRICOSS Prefectorial Elections",
+  "session": "2026–2027",
+  "opens": "",
+  "closes": "",
+  "positions": [
+    {
+      "id": "head-prefect",
+      "name": "Head Prefect",
+      "description": ""
+    },
+    {
+      "id": "head-girl",
+      "name": "Head Girl",
+      "description": ""
+    },
+    {
+      "id": "head-monitor",
+      "name": "Head Monitor",
+      "description": ""
+    },
+    {
+      "id": "furniture-prefect",
+      "name": "Furniture Prefect",
+      "description": ""
+    },
+    {
+      "id": "sanitary-prefect",
+      "name": "Sanitary Prefect",
+      "description": ""
+    },
+    {
+      "id": "entertainment-prefect",
+      "name": "Entertainment Prefect",
+      "description": ""
+    },
+    {
+      "id": "liturgy-prefect",
+      "name": "Liturgy Prefect",
+      "description": ""
+    },
+    {
+      "id": "head-boy",
+      "name": "Head Boy",
+      "description": ""
+    }
+  ],
+  "candidates": [],
+  "phase": "closed"
+}

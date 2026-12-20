@@ -1,0 +1,41 @@
+{
+  "clubName": "Debating Club",
+  "pageTitle": "Debating Club",
+  "intro": "The Debating Club develops communication, research, analytical thinking and respectful discussion.",
+  "tagline": "Think · Research · Argue · Listen · Respect",
+  "about": "The Debating Club at BRICOSS provides a platform for students to express ideas, analyse issues, build confidence in public speaking and engage in constructive, respectful debate. The club promotes critical thinking, teamwork and informed citizenship.",
+  "category": "Student Affairs",
+  "meetingDays": "Wednesdays",
+  "venue": "",
+  "patron": "",
+  "banner": "",
+  "photos": [],
+  "activities": [
+    {
+      "title": "Inter-school Debates",
+      "description": "Representing BRICOSS in competitions",
+      "date": ""
+    },
+    {
+      "title": "Public Speaking",
+      "description": "Building confidence and leadership",
+      "date": ""
+    },
+    {
+      "title": "Research & Analysis",
+      "description": "Developing informed, evidence-based views",
+      "date": ""
+    }
+  ],
+  "members": [],
+  "settings": {
+    "banner": true,
+    "introduction": true,
+    "activities": true,
+    "gallery": true,
+    "members": true
+  },
+  "videos": [],
+  "joinUrl": "admissions.html",
+  "publishedAt": "2026-11-18T18:09:21.617Z"
+}

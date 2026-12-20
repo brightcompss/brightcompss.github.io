@@ -1,0 +1,24 @@
+{
+  "intro": "",
+  "heroImage": "/uploads/682777a8-3d1e-4760-8fbf-9ab1628db0a5.jpg",
+  "gallery": [
+    "/uploads/2ecf7519-a2f2-432b-a362-c00b1e01ba4f.jpg"
+  ],
+  "videos": [
+    {
+      "title": "The science tour",
+      "url": "https://youtu.be/H3ijsTFmeyw?si=WLHCsrpxB-QtPEAt"
+    }
+  ],
+  "fixtures": [
+    {
+      "date": "2026-11-19",
+      "time": "14:50",
+      "sport": "Sack Racing",
+      "match": "Neptune VS Mars",
+      "venue": "Mukimbiri Stadium",
+      "type": "Inter-House"
+    }
+  ],
+  "updatedAt": "2026-11-18T16:15:09.786Z"
+}
