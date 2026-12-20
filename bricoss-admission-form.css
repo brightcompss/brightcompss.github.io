@@ -107,3 +107,25 @@
 .adm-page .adm-error-message{display:block;color:#a32020;font-size:12px;font-weight:600;line-height:1.45;margin:4px 0 7px}
 .adm-page [aria-invalid="true"]{scroll-margin-top:120px;scroll-margin-bottom:100px}
 .adm-page .adm-upload-panel.adm-invalid-field{border-color:#b42318;background:#fff7f6}
+
+
+/* Confirmed admission receipt in the school's existing paper-style layout. */
+.adm-receipt{max-width:690px;margin:26px auto 30px;padding:clamp(18px,4vw,35px);text-align:center;border:1px solid #ccdce7;border-radius:9px;background:#fff;color:#364c5d;box-shadow:0 5px 20px rgba(16,46,77,.06)}
+.adm-receipt-check{width:68px;height:68px;border-radius:50%;background:#e8f5eb;color:#228344;display:grid;place-items:center;margin:0 auto 17px;font-size:40px;line-height:1;font-weight:700}
+.adm-receipt h2{color:#102e4d;font-size:clamp(23px,3vw,31px);line-height:1.24;margin:0 0 12px!important}
+.adm-receipt p{font-size:14px;line-height:1.6;margin:12px 0}
+.adm-receipt-details{text-align:left;border:1px solid #d0d9e0;border-radius:7px;background:#edf4f8;margin:21px 0 15px;padding:5px 17px}
+.adm-receipt-field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;min-width:0}
+.adm-receipt-field+ .adm-receipt-field{border-top:1px solid #cddce6}
+.adm-receipt-field>div{min-width:0}
+.adm-receipt-field span{display:block;color:#516574;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.25px;margin:0 0 5px}
+.adm-receipt-field strong{display:block;font-size:clamp(14px,2vw,19px);color:#102e4d;overflow-wrap:anywhere}
+.adm-receipt-field .adm-receipt-badge{font-size:12px;background:#fff0cd;color:#805b1f;border:1px solid #e9d298;border-radius:20px;padding:6px 10px;text-align:center}
+.adm-receipt-warning{background:#fff7e5;color:#78551b;padding:12px 15px;border:1px solid #ecd6a1;border-radius:5px;font-size:13px;line-height:1.5;margin:14px 0}
+.adm-receipt-actions{display:grid;grid-template-columns:1fr;gap:9px;margin:19px 0 17px}
+.adm-receipt-actions .adm-button{width:100%;min-height:43px}
+.adm-receipt-contact{border-top:1px solid #d0d9e0;padding-top:13px;font-size:12px!important;margin:12px 0 0!important}
+.adm-copy-status{font-size:12px!important;color:#1e6b35}
+.adm-page #adm-track-status.adm-track-confirmed{color:#1c6231;background:#eaf6ec;border-color:#bad8c0}
+.adm-page #adm-track-status.adm-track-failed{color:#8f2525;background:#fff0f0;border-color:#dfb6b6}
+@media(max-width:530px){.adm-receipt{margin:18px auto 24px;padding:18px 13px}.adm-receipt-details{padding:3px 11px}.adm-receipt-field{flex-wrap:wrap;align-items:flex-start}.adm-receipt-field .adm-button{padding:6px 10px}.adm-receipt-field strong{font-size:15px}.adm-receipt-field .adm-receipt-badge{font-size:11px}}
