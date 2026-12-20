@@ -1,2 +1,2 @@
-/* Set this only to the verified school-owned Google Apps Script /exec deployment URL. */
-window.BRICOSS_ADMISSIONS_EMAIL_ENDPOINT = "";
+/* Verified BRICOSS school-owned Google Apps Script web app. */
+window.BRICOSS_ADMISSIONS_EMAIL_ENDPOINT = "https://script.google.com/macros/s/AKfycbxZuOWV2wokWlPpCDa-ZBYJFneuabtfKv1f8NRNqEQarqRQb96wgCn98iRkVnU0529moA/exec";
