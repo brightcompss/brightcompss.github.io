@@ -258,6 +258,7 @@ function lockForm(buttons){
 function displayReceipt(result,fields){
  if(!result.ok||!REF_PATTERN.test(String(result.reference||"")))throw new Error("The service did not return a valid application receipt. Please contact the school office before submitting again.");
  receipt={reference:result.reference,phone:fields.phone};
+ trackStatus("",null);
  $("adm-receipt-reference").textContent=receipt.reference;
  $("adm-receipt-phone").textContent=receipt.phone;
  $("adm-receipt-status").textContent=result.status&&result.status!=="Received"?result.status:"Received — awaiting review";
@@ -279,6 +280,7 @@ $("adm-receipt-copy").addEventListener("click",async()=>{
 });
 $("adm-receipt-track").addEventListener("click",()=>{
  if(!receipt)return;
+ trackStatus("",null);
  $("adm-tracking-section").open=true;tracking.elements.reference.value=receipt.reference;tracking.elements.phone.value=receipt.phone;
  $("adm-tracking-section").scrollIntoView({behavior:"smooth",block:"start"});
  tracking.elements.reference.focus({preventScroll:true});
@@ -343,9 +345,64 @@ $("adm-submit-button").addEventListener("click",()=>submitApplication(false));
 $("adm-send-button").addEventListener("click",()=>submitApplication(true));
 const tracking=$("adm-tracking-form"),trackButton=$("adm-track-button");
 function trackStatus(message,ok){
+ clearTrackReport();
  showStatus("adm-track-status",message);
  $("adm-track-status").classList.toggle("adm-track-confirmed",ok===true);
  $("adm-track-status").classList.toggle("adm-track-failed",ok===false);
+}
+const TRACK_REPORTS={
+ "Received":{title:"Application received",badge:"Received — awaiting review",tone:"amber",icon:"✓",stage:0,message:"Thank you for applying to Bright Comprehensive Secondary School. Your application and supporting documents have been received and are awaiting review by the Admissions Office.\n\nPlease check your application status regularly for further updates."},
+ "Under review":{title:"Application under review",badge:"Under review",tone:"blue",icon:"…",stage:1,message:"The Admissions Office is reviewing your application and supporting documents. Please allow the school time to complete the review.\n\nCheck your application status regularly for further updates."},
+ "More information required":{title:"Additional information required",badge:"Additional information required",tone:"orange",icon:"!",stage:1,message:"The Admissions Office requires further information or supporting documents to continue processing your application.\n\nPlease contact the school office with your application reference number for guidance on what is required."},
+ "Admission offered":{title:"Admission offered",badge:"Admission offered",tone:"green",icon:"✓",stage:2,message:"Congratulations! The Admissions Office has recorded an offer of admission.\n\nPlease contact the school office with your application reference number to obtain official admission instructions and confirm the next steps."},
+ "Not approved":{title:"Application unsuccessful",badge:"Application unsuccessful",tone:"red",icon:"×",stage:2,message:"Thank you for your interest in Bright Comprehensive Secondary School. The Admissions Office has reviewed your application and it has not been approved.\n\nIf you require further information, please contact the school office and quote your application reference number."},
+ "Status being processed":{title:"Application status being processed",badge:"Status being processed",tone:"neutral",icon:"…",stage:0,message:"Your application record has been verified, but its current status is being processed. Please check again later or contact the Admissions Office with your application reference number."}
+};
+function reportDate(reference){
+ const match=/^BRICOSS-(\d{4})(\d{2})(\d{2})-/.exec(reference);
+ if(!match)return "Not available";
+ const iso=match[1]+"-"+match[2]+"-"+match[3],date=new Date(iso+"T00:00:00Z");
+ if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==iso)return "Not available";
+ return new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(date);
+}
+function clearTrackReport(){
+ const report=$("adm-track-report");
+ report.hidden=true;
+ for(const id of ["adm-track-report-ref","adm-track-report-date","adm-track-report-badge","adm-track-report-title","adm-track-report-message","adm-track-report-icon"])$(id).textContent="";
+ for(const step of report.querySelectorAll("[data-stage]")){
+  step.classList.remove("is-current","is-complete");step.removeAttribute("aria-current");
+  step.querySelector(".adm-track-step-icon").textContent="";
+  step.querySelector(".adm-track-step-state").textContent="";
+ }
+ report.removeAttribute("data-tone");
+}
+function displayTrackReport(result){
+ // Never use unverified or client-entered status, reference or personal information.
+ if(!result||result.ok!==true||!REF_PATTERN.test(String(result.reference||"")))return;
+ const settings=Object.prototype.hasOwnProperty.call(TRACK_REPORTS,result.status)?TRACK_REPORTS[result.status]:TRACK_REPORTS["Status being processed"];
+ const report=$("adm-track-report");
+ report.dataset.tone=settings.tone;
+ $("adm-track-report-title").textContent=settings.title;
+ $("adm-track-report-icon").textContent=settings.icon;
+ $("adm-track-report-ref").textContent=result.reference;
+ $("adm-track-report-date").textContent=reportDate(result.reference);
+ $("adm-track-report-badge").textContent=settings.badge;
+ $("adm-track-report-message").textContent=settings.message;
+ const unknown=settings===TRACK_REPORTS["Status being processed"];
+ for(const step of report.querySelectorAll("[data-stage]")){
+  const stage=Number(step.dataset.stage);
+  const current=!unknown&&stage===settings.stage;
+  const complete=stage<settings.stage||(stage===0&&settings.stage===0);
+  step.classList.toggle("is-complete",complete);
+  step.classList.toggle("is-current",current);
+  if(current)step.setAttribute("aria-current","step");else step.removeAttribute("aria-current");
+  step.querySelector(".adm-track-step-icon").textContent=complete?"✓":current?"●":String(stage+1);
+  step.querySelector(".adm-track-step-state").textContent=unknown?(stage===0?"Received":"Not confirmed"):current?(stage===0?"Awaiting review":stage===1?(settings.tone==="orange"?"Action required":"In progress"):"Decision recorded"):complete?"Completed":"Pending";
+ }
+ showStatus("adm-track-status","");
+ report.hidden=false;
+ try{report.focus({preventScroll:true});}catch(_){report.focus();}
+ report.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 async function trackApplication(){
  if(trackButton.disabled)return;
@@ -354,14 +411,14 @@ async function trackApplication(){
  const ref=reference.value.trim().toUpperCase(),number=phone.value.trim();
  if(!REF_PATTERN.test(ref))reference.setCustomValidity("Enter the full BRICOSS application reference.");
  if(!/^[+\d\s()-]+$/.test(number)||number.replace(/\D/g,"").length<7||number.replace(/\D/g,"").length>15)phone.setCustomValidity("Enter the registered telephone number with 7–15 digits.");
- if(!tracking.reportValidity())return;
+ if(!tracking.reportValidity()){clearTrackReport();return;}
  if(!automatic){trackStatus("Online tracking is temporarily unavailable. Contact the school office.",false);return;}
  trackButton.disabled=true;reference.disabled=true;phone.disabled=true;trackButton.textContent="Checking application…";trackStatus("",null);
  try{
   await checkService();
   const result=await postToService({action:"track",reference:ref,phone:number},25000);
   if(result.ok&&result.reference===ref&&typeof result.status==="string"){
-   trackStatus("Application status: "+(result.status==="Received"?"Received — awaiting review":result.status)+". Reference: "+ref+".",true);
+   displayTrackReport(result);
   }else trackStatus(result.message||"Application status could not be verified.",false);
  }catch(_){trackStatus("The school’s tracking service could not be reached. Please try again later. Your application reference is unchanged.",false);}
  finally{trackButton.disabled=false;reference.disabled=false;phone.disabled=false;trackButton.textContent="Track my application";}
