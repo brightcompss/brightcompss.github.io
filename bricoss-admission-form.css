@@ -1,0 +1,60 @@
+.adm-page{max-width:1080px;margin:36px auto 64px;padding:0 24px}.adm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 18px}.adm-toolbar h1{font-size:29px;line-height:1.2;margin:0;color:var(--navy);letter-spacing:-.45px}.adm-toolbar p{font-size:13.5px;margin:5px 0 0;color:var(--muted)}.adm-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.adm-button{border:1px solid #9caebd;background:white;color:var(--navy);padding:11px 15px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none;line-height:1.4}.adm-button.adm-primary{background:var(--navy);color:white;border-color:var(--navy)}.adm-button:hover{box-shadow:0 2px 5px #102e4d15}.adm-button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.adm-notice{padding:12px 16px;border:1px solid #d3dee8;background:#eaf1f7;color:#344e65;border-radius:8px;margin-bottom:17px;font-size:13px;display:flex;gap:10px;align-items:flex-start}.adm-notice strong{color:var(--navy)}.adm-notice-icon{flex:0 0 auto;font-size:16px;line-height:1.2}.adm-document{border:1px solid #dce2e8;border-top:7px solid var(--navy);background:white;padding:25px 37px 23px;box-shadow:0 8px 25px rgba(16,46,77,.06);border-radius:5px}.adm-document-header{display:grid;grid-template-columns:95px minmax(0,1fr);align-items:center;gap:15px;padding:0 0 15px;border-bottom:2px solid var(--gold);margin-bottom:18px}.adm-document-header img{width:88px;height:91px;object-fit:contain}.adm-school-details{text-align:center}.adm-school-details h2{margin:0 0 6px;font-size:clamp(13px,1.65vw,21px);line-height:1.18;letter-spacing:.55px;color:var(--navy);font-weight:800;white-space:nowrap}.adm-school-details p{margin:2px 0;color:var(--muted);font-size:12px;line-height:1.3}.adm-school-details a:hover{text-decoration:underline}.adm-school-details .adm-motto{font-weight:800;color:var(--navy);font-size:12px;letter-spacing:.5px;margin-top:5px}.adm-separator{margin:0 3px;color:#9aabb6}.adm-doc-title{font-size:25px;letter-spacing:.35px;margin:0;color:var(--navy);font-weight:800;line-height:1.2}.adm-doc-intro{font-size:13px;color:var(--muted);margin:4px 0 23px}.adm-section-title{display:flex;gap:15px;align-items:center;margin:0 0 7px;background:var(--pale);border-radius:4px;padding:7px 12px;color:var(--navy);font-size:13px;letter-spacing:.4px;font-weight:800;text-transform:uppercase}.adm-section-title span{font-size:12px;color:var(--blue);min-width:20px}.adm-form-section{margin:0 0 17px}.adm-form-row{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:15px;margin:0 0 10px}.adm-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px;color:var(--ink);font-weight:700}.adm-field b{font-size:12px;color:#986c28}.adm-field input,.adm-field select{display:block;width:100%;height:37px;border:1px solid #a4b3be;border-radius:0;background:#fff;padding:7px 9px;color:var(--ink);font:inherit}.adm-field input:disabled,.adm-field select:disabled{opacity:1;cursor:not-allowed}.adm-warning{border:1px solid #d9b65d;background:#fff7e6;border-radius:5px;padding:8px 12px;font-size:12.5px;margin:12px 0 0;color:#283e50}.adm-warning strong{color:var(--navy)}.adm-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:3px 0}.adm-check{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.4}.adm-check input{appearance:auto;accent-color:var(--blue);width:16px;height:16px;flex:0 0 16px;margin:0;cursor:pointer}.adm-declaration{font-size:12.5px;margin:5px 0 12px}.adm-signature-area{display:grid;grid-template-columns:2.3fr 1fr;gap:30px}.adm-sig{height:29px;border-bottom:1px solid #a4b3be;display:block}.adm-office{background:#edf4f8;border:1px solid #d0d9e0;border-radius:5px;padding:10px 13px;margin:19px 0 0}.adm-office h3{font-size:12px;color:var(--navy);margin:0 0 7px}.adm-office .adm-form-row{margin:0}.adm-office .adm-field{font-size:11px;color:#516574}.adm-office input{height:28px}.adm-doc-footer{display:flex;justify-content:space-between;margin-top:23px;padding-top:10px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}.adm-fee{border:1px solid #d9b65d;background:#fff7e6;display:flex;justify-content:space-between;align-items:center;gap:25px;padding:14px 20px;border-radius:6px;margin:6px 0 20px}.adm-fee small{display:block;letter-spacing:.6px;text-transform:uppercase;font-weight:800;color:var(--navy);font-size:12px}.adm-fee strong{font-size:28px;letter-spacing:-.7px;color:var(--navy);white-space:nowrap}.adm-fee p{font-size:13px;margin:0;max-width:355px;color:var(--ink)}.adm-req-heading{color:var(--navy);font-size:18px;padding-bottom:6px;border-bottom:1px solid var(--gold);margin:20px 0 9px}.adm-requirements ul{padding-left:21px;margin:8px 0 14px;color:var(--ink);font-size:14px}.adm-requirements li{padding:3px 0}.adm-steps{list-style:none!important;padding:0!important;margin:12px 0!important}.adm-steps li{display:flex;gap:13px;align-items:flex-start;margin-bottom:11px}.adm-step-n{display:grid;place-items:center;background:var(--blue);color:#fff;width:29px;height:29px;border-radius:4px;flex:none;font-weight:700}.adm-steps strong{display:block;color:var(--navy);font-size:14px}.adm-steps p{margin:2px 0 0;font-size:13px;color:var(--muted)}.adm-requirements .adm-body-text{font-size:14px;margin:8px 0 16px}.adm-contact-block{background:var(--navy);color:white;border-radius:6px;padding:16px 20px;margin-top:22px;display:flex;justify-content:space-between;align-items:end;gap:12px}.adm-contact-block h4{font-size:13px;margin:0 0 5px;letter-spacing:.3px}.adm-contact-block p{margin:3px 0;font-size:13px}.adm-contact-block .adm-tel{font-weight:700;font-size:14px}
+
+.admission-paper-page{background:#f3f5f8!important}
+.adm-page{--navy:#102e4d;--ink:#183349;--muted:#516574;--blue:#174d78;--pale:#edf4f8;--gold:#d8a43c;--line:#d0d9e0;font-family:Arial,Helvetica,sans-serif!important;color:var(--ink);font-size:15px;line-height:1.45}
+.adm-page *{box-sizing:border-box}
+.adm-page [hidden]{display:none!important}
+.adm-page h1,.adm-page h2,.adm-page h3,.adm-page h4{font-family:Arial,Helvetica,sans-serif;letter-spacing:normal;text-transform:none}
+.adm-page a{color:inherit;text-decoration:none}
+.adm-page .adm-button{cursor:pointer}
+.adm-page .adm-button.adm-primary{color:white}
+.adm-page .adm-field input,.adm-page .adm-field select{min-width:0!important;border:1px solid #a4b3be!important;box-shadow:none!important;border-radius:0!important;opacity:1;background:white!important;color:var(--ink)!important;height:37px!important;line-height:normal!important;max-width:100%;margin:0!important}
+.adm-page .adm-field select{font-size:12px;padding-right:12px}
+.adm-page .adm-office input{height:28px!important}
+.adm-docs-instruction{font-size:13px;margin:8px 0 4px;color:var(--navy)}
+.adm-docs-hint{font-size:12px;color:var(--muted);margin:0 0 11px}
+.adm-doc-item{min-width:0}
+.adm-check{cursor:pointer;min-height:24px}
+.adm-check input{appearance:auto!important;accent-color:#174d78;width:16px!important;height:16px!important;min-width:16px!important;border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+.adm-upload-panel{border:1px dashed #a4b3be;background:#f8fafc;padding:12px 13px;border-radius:6px;margin:6px 0 12px}
+.adm-upload-title{display:block;font-size:13px;font-weight:700;color:var(--navy)}
+.adm-upload-help,.adm-upload-format,.adm-upload-status{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.45}
+.adm-upload-panel input[type=file]{width:100%;min-width:0;max-width:100%;font-size:12px!important;padding:7px 0;opacity:.85;cursor:not-allowed}
+.adm-upload-status{color:#725019;background:#fff7e6;padding:7px 9px;border-radius:4px}
+.adm-tracking{padding:12px 14px;margin-top:17px;border:1px solid #d0d9e0;border-radius:5px;font-size:13px;color:var(--muted)}
+.adm-tracking summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.adm-tracking p{margin:8px 0}.adm-tracking a,.adm-inline-link{color:var(--blue)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:2px}
+.adm-toolbar{margin-top:0}
+.adm-page .adm-doc-title{font-size:25px!important;letter-spacing:.35px!important}
+.adm-page .adm-section-title{font-size:13px!important;letter-spacing:.4px!important;text-transform:uppercase!important}
+.adm-page .adm-school-details h2{line-height:1.18!important;letter-spacing:.4px!important}
+.adm-page .adm-steps{list-style:none!important}
+.adm-page .adm-doc-footer{background:white;position:static}
+@media(max-width:900px){.adm-page .adm-school-details h2{font-size:clamp(12px,1.85vw,18px)!important}.adm-toolbar{flex-wrap:wrap;gap:12px}.adm-actions{gap:8px}}
+@media(max-width:700px){
+.adm-page{margin:22px auto 36px;padding:0 12px}
+.adm-toolbar{flex-direction:column;align-items:stretch;gap:12px}
+.adm-page .adm-toolbar h1{font-size:24px!important}
+.adm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-button{white-space:normal;text-align:center;font-size:12px;padding:10px 8px}
+.adm-document{padding:18px 15px;border-top-width:5px}
+.adm-document-header{grid-template-columns:55px 1fr;gap:8px;align-items:start;padding-bottom:12px}
+.adm-document-header img{width:53px;height:63px}
+.adm-page .adm-school-details h2{font-size:clamp(10px,2.5vw,17px)!important;white-space:normal;letter-spacing:0!important}
+.adm-school-details p{font-size:9.5px}
+.adm-school-details .adm-motto{font-size:10px}
+.adm-page .adm-doc-title{font-size:20px!important}
+.adm-doc-intro{font-size:12px;margin-bottom:17px}
+.adm-form-row{grid-template-columns:1fr!important;gap:9px}
+.adm-form-row.adm-age-row{grid-template-columns:2fr 1fr!important}
+.adm-page .adm-section-title{font-size:12px!important;gap:8px}
+.adm-field{font-size:12px}
+.adm-check-grid{grid-template-columns:1fr}
+.adm-signature-area{grid-template-columns:1.8fr 1fr;gap:15px}
+.adm-office .adm-form-row{grid-template-columns:1fr!important}
+.adm-fee{align-items:flex-start;flex-direction:column;gap:8px;padding:12px 15px}
+.adm-fee strong{font-size:24px}
+.adm-contact-block{align-items:flex-start;flex-direction:column}
+.adm-doc-footer{font-size:10px}
+.adm-notice{font-size:12px}
+}
