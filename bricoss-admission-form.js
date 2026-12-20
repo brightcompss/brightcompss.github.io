@@ -40,7 +40,7 @@ function syncDocument(id,limit){
 for(const [id,,limit] of docTypes){
  const box=$("check-"+id),file=$("file-"+id);
  box.addEventListener("change",()=>syncDocument(id,limit));
- file.addEventListener("change",()=>{validateFile(box,file,limit,id);if(!file.checkValidity())file.reportValidity();});
+ file.addEventListener("change",()=>{validateFile(box,file,limit,id);if(!file.checkValidity()&&!validationActive)file.reportValidity();});
  syncDocument(id,limit);
 }
 cls.addEventListener("change",updateAcademic);updateAcademic();
@@ -56,20 +56,117 @@ function verifyPhones(){
  }
 }
 for(const key of ["phone","whatsapp","guardianContact"])form.elements[key].addEventListener("input",verifyPhones);
-function collect(){
+// Persistent, accessible field-level errors replace the generic browser popup.
+// Validate every relevant field, then focus the first problem without clearing entered data.
+let validationActive=false;
+function academicLabel(){
+ if(["S.1","S.2","S.3","S.4"].includes(cls.value))return "PLE result slip";
+ if(["S.5","S.6"].includes(cls.value))return "UCE result slip";
+ return "PLE / UCE result slip";
+}
+function fieldMessage(el,label){
+ const v=el.validity;
+ if(v.badInput)return "Enter a valid "+(el.type==="number"?"number":el.type==="date"?"date":"value")+".";
+ if(el.required&&(v.valueMissing||!String(el.value||"").trim())){
+   if(el.tagName==="SELECT")return "Select an option.";
+   if(el.type==="date")return "Choose a date.";
+   return "This field is required.";
+ }
+ if(v.customError)return el.validationMessage;
+ if(v.typeMismatch&&el.type==="email")return "Enter a valid email address (for example, name@example.com).";
+ if(v.rangeUnderflow)return el.type==="date"?"Choose a date on or after "+el.min+".":"Enter a value of at least "+el.min+".";
+ if(v.rangeOverflow)return el.type==="date"?"Choose a date on or before "+el.max+".":"Enter a value no greater than "+el.max+".";
+ if(v.stepMismatch)return el.type==="number"?"Enter a whole number.":"Enter a valid value.";
+ if(v.tooLong)return "Use no more than "+el.maxLength+" characters.";
+ if(v.tooShort)return "Use at least "+el.minLength+" characters.";
+ if(v.patternMismatch)return el.validationMessage||"Enter the requested format.";
+ return !v.valid?(el.validationMessage||"Correct this field."):"";
+}
+function getIssues(){
+ const issues=[];
+ const add=(el,label,message)=>{if(message)issues.push({el,label,message});};
+ for(const [key] of keys)form.elements[key].setCustomValidity("");
  verifyPhones();
- for(const [id,,limit] of docTypes)validateFile($("check-"+id),$("file-"+id),limit,id);
- if(!form.reportValidity()){showStatus("adm-form-status","Please complete or correct the required information and selected documents before submitting.");return null;}
+ for(const [key,label] of keys){
+   if(key==="consentDate")continue;
+   const el=form.elements[key];
+   add(el,label,fieldMessage(el,label));
+ }
+ let totalBytes=0,firstDocument=null;
+ for(const [id,label,limit] of docTypes){
+   const box=$("check-"+id),input=$("file-"+id),name=id==="academic"?academicLabel():label;
+   const valid=validateFile(box,input,limit,id);
+   if(box.required&&!box.checked){add(box,name,"Select this required document and upload a copy.");continue;}
+   if(!box.checked)continue;
+   if(!input.files?.[0]){add(input,name,"Upload a copy of this document.");continue;}
+   totalBytes+=input.files[0].size;firstDocument=firstDocument||input;
+   if(!valid||!input.validity.valid)add(input,name,input.validationMessage||"Select an accepted file within the size limit.");
+ }
+ if(totalBytes>10*1024*1024&&firstDocument)add(firstDocument,"Supporting documents","The combined file size must not exceed 10 MB. Remove or compress a document.");
+ const consent=$("adm-consent");
+ if(!consent.checked)add(consent,"Declaration / Consent","Tick the box to sign the declaration.");
+ const consentDate=form.elements.consentDate;
+ add(consentDate,"Declaration / Consent date",fieldMessage(consentDate,"Declaration / Consent date"));
+ return issues;
+}
+function jumpToIssue(el){
+ el.scrollIntoView({behavior:"smooth",block:"center"});
+ try{el.focus({preventScroll:true});}catch(_){el.focus();}
+}
+function clearValidation(){
+ for(const el of form.querySelectorAll("[data-adm-error-description]")){
+  const id=el.dataset.admErrorDescription;
+  const remaining=(el.getAttribute("aria-describedby")||"").split(/\s+/).filter(x=>x&&x!==id);
+  if(remaining.length)el.setAttribute("aria-describedby",remaining.join(" "));else el.removeAttribute("aria-describedby");
+  el.removeAttribute("aria-invalid");el.removeAttribute("data-adm-error-description");
+  el.closest(".adm-field,.adm-check,.adm-upload-panel")?.classList.remove("adm-invalid-field");
+ }
+ form.querySelectorAll(".adm-error-message").forEach(el=>el.remove());
+ $("adm-validation-list").replaceChildren();
+ $("adm-validation-summary").hidden=true;
+}
+function renderValidation(issues,focusFirst){
+ clearValidation();
+ if(!issues.length)return;
+ const list=$("adm-validation-list");
+ const grouped=new Map();
+ for(const issue of issues){
+   if(!grouped.has(issue.el))grouped.set(issue.el,[]);
+   grouped.get(issue.el).push(issue);
+ }
+ let index=0;
+ for(const [el,entries] of grouped){
+   const id="adm-inline-error-"+(++index);
+   const error=document.createElement("span");error.id=id;error.className="adm-error-message";
+   error.textContent=entries.map(x=>x.message).join(" ");
+   el.dataset.admErrorDescription=id;
+   const described=(el.getAttribute("aria-describedby")||"").trim();
+   el.setAttribute("aria-describedby",described?described+" "+id:id);
+   el.setAttribute("aria-invalid","true");
+   const label=el.closest(".adm-field,.adm-check");
+   (label||el.closest(".adm-upload-panel"))?.classList.add("adm-invalid-field");
+   // Place checkbox feedback below its full label and other feedback below the input.
+   (el.type==="checkbox"&&label?label:el).insertAdjacentElement("afterend",error);
+   for(const entry of entries){
+     const li=document.createElement("li"),button=document.createElement("button");
+     button.type="button";button.className="adm-error-link";button.textContent=entry.label+": "+entry.message;
+     button.addEventListener("click",()=>jumpToIssue(el));li.append(button);list.append(li);
+   }
+ }
+ const n=grouped.size;
+ $("adm-validation-title").textContent=n===1?"1 field needs attention. Select the error to go directly to it.":n+" fields need attention. Select an error to go directly to it.";
+ $("adm-validation-summary").hidden=false;
+ if(focusFirst)jumpToIssue(issues[0].el);
+}
+function collect(){
+ validationActive=true;
+ const issues=getIssues();renderValidation(issues,true);
+ if(issues.length)return null;
  const fields={};
  for(const [key] of keys)fields[key]=String(form.elements[key].value||"").trim();
  fields.consent=$("adm-consent").checked;
  fields.website=String(form.elements.website.value||"");
- // A required whitespace-only field must not pass.
- for(const [key] of keys){
-   const e=form.elements[key];if(e.required&&!fields[key]){e.setCustomValidity("Please provide this information.");e.reportValidity();e.addEventListener("input",()=>e.setCustomValidity(""),{once:true});return null;}
- }
  const attachments=docTypes.filter(([id])=>$("check-"+id).checked).map(([id,label])=>({id,label,file:$("file-"+id).files[0]}));
- if(attachments.some(x=>!x.file)||attachments.reduce((n,x)=>n+x.file.size,0)>10*1024*1024){showStatus("adm-form-status","Please select all required documents, with a combined size no greater than 10 MB.");return null;}
  return {fields,attachments};
 }
 function printable(data){
@@ -96,9 +193,11 @@ if(!automatic){$("adm-submit-button").textContent="Prepare application for email
 // button invokes browser validation without using that guard or sending data.
 form.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&!["checkbox","file","date"].includes(e.target.type)){e.preventDefault();review();}});
 $("adm-edit-button").addEventListener("click",()=>{$("adm-review").hidden=true;reviewData=null;form.scrollIntoView({behavior:"smooth",block:"start"});});
-$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");$("adm-review").hidden=true;reviewData=null;requestId=null;});
+$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();validationActive=false;clearValidation();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");$("adm-review").hidden=true;reviewData=null;requestId=null;});
 function invalidateReview(){requestId=null;if(!$("adm-review").hidden){$("adm-review").hidden=true;reviewData=null;}}
 form.addEventListener("input",invalidateReview);form.addEventListener("change",invalidateReview);
+function refreshValidation(){if(validationActive)renderValidation(getIssues(),false);}
+form.addEventListener("input",refreshValidation);form.addEventListener("change",refreshValidation);
 $("adm-download-completed").addEventListener("click",()=>{
  if(!reviewData)return;const url=URL.createObjectURL(new Blob([printable(reviewData)],{type:"text/plain;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="BRICOSS_Completed_Admission_Application.txt";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });

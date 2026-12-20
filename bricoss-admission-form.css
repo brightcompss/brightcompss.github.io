@@ -93,3 +93,17 @@
 #adm-track-button{width:100%;min-height:42px}
 #adm-track-status{margin:0;padding:10px;border:1px solid #d3dee8;background:#edf4f8;border-radius:5px;overflow-wrap:anywhere}
 .adm-tracking .adm-track-help{font-size:12px;margin:12px 0 0}
+
+
+/* Accessible, persistent validation feedback with direct error navigation. */
+.adm-validation-summary{border:1px solid #d7a5a5;border-left:4px solid #b42318;background:#fff4f2;color:#822020;border-radius:5px;padding:12px 14px;margin:12px 0;font-size:13px}
+.adm-validation-summary p{margin:0 0 8px;font-weight:700}
+.adm-validation-summary ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.adm-page .adm-error-link{font:inherit;color:#8e2424;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;border:0;border-radius:2px;background:transparent;padding:3px 0;white-space:normal;line-height:1.5}
+.adm-page .adm-error-link:hover,.adm-page .adm-error-link:focus-visible{color:#641515;outline:2px solid #ad2929;outline-offset:3px}
+.adm-page .adm-field input[aria-invalid="true"],.adm-page .adm-field select[aria-invalid="true"],.adm-page .adm-upload-panel input[aria-invalid="true"]{border:2px solid #b42318!important;background:#fff7f6!important}
+.adm-page .adm-field input[aria-invalid="true"]:focus,.adm-page .adm-field select[aria-invalid="true"]:focus,.adm-page .adm-upload-panel input[aria-invalid="true"]:focus{outline:2px solid #b42318;outline-offset:2px}
+.adm-page .adm-invalid-field.adm-check{color:#9d2727;outline:1px solid #d7a5a5;border-radius:4px;padding:5px;background:#fff4f2}
+.adm-page .adm-error-message{display:block;color:#a32020;font-size:12px;font-weight:600;line-height:1.45;margin:4px 0 7px}
+.adm-page [aria-invalid="true"]{scroll-margin-top:120px;scroll-margin-bottom:100px}
+.adm-page .adm-upload-panel.adm-invalid-field{border-color:#b42318;background:#fff7f6}
