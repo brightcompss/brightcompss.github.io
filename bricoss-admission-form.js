@@ -11,7 +11,8 @@ const endpoint=String(window.BRICOSS_ADMISSIONS_EMAIL_ENDPOINT||"").trim();
 const automatic=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint);
 const keys=[["fullName","Full name"],["age","Age (years)"],["gender","Gender"],["district","District / Area"],["phone","Phone number"],["whatsapp","WhatsApp number"],["email","Email address"],["currentSchool","Current / Previous school"],["currentClass","Current class / level"],["applyingClass","Class applying for"],["reportDate","Expected reporting date"],["guardianName","Parent / Guardian name"],["guardianContact","Parent / Guardian contact"],["consentDate","Declaration / Consent date"]];
 const docTypes=[["academic","Academic result slip",3],["report","Recent results slip / report card",3],["transfer","Transfer letter / recommendation",2],["other","Other supporting document",2]];
-let reviewData=null,requestId=null;
+let reviewData=null,requestId=null,sending=false;
+const newRequestId=()=>crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
 const dateToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Kampala",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).reduce((a,x)=>(a[x.type]=x.value,a),{});
 const t=dateToday();$("adm-consent-date").max=t.year+"-"+t.month+"-"+t.day;
 const showStatus=(id,message)=>{let e=$(id);e.textContent=message;e.hidden=!message;};
@@ -58,7 +59,7 @@ for(const key of ["phone","whatsapp","guardianContact"])form.elements[key].addEv
 function collect(){
  verifyPhones();
  for(const [id,,limit] of docTypes)validateFile($("check-"+id),$("file-"+id),limit,id);
- if(!form.reportValidity())return null;
+ if(!form.reportValidity()){showStatus("adm-form-status","Please complete or correct the required information and selected documents before submitting.");return null;}
  const fields={};
  for(const [key] of keys)fields[key]=String(form.elements[key].value||"").trim();
  fields.consent=$("adm-consent").checked;
@@ -81,7 +82,7 @@ function printable(data){
 }
 function review(){
  showStatus("adm-form-status","");const data=collect();if(!data)return;
- reviewData=data;requestId=crypto.randomUUID?.()||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ reviewData=data;requestId=requestId||newRequestId();
  const dl=$("adm-review-data");dl.replaceChildren();
  for(const [key,label] of keys){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=data.fields[key]||"Not provided";dl.append(dt,dd);}
  const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent="Electronic signature";dd.textContent="Confirmed";dl.append(dt,dd);
@@ -90,27 +91,59 @@ function review(){
  showStatus("adm-review-status","");$("adm-review").hidden=false;$("adm-review").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("adm-review-button").addEventListener("click",review);
+if(!automatic){$("adm-submit-button").textContent="Prepare application for email";$("adm-submit-help").textContent="Review your completed application to prepare your email to the school.";}
 // The site's existing global offline guard blocks generic submit events. The review
 // button invokes browser validation without using that guard or sending data.
 form.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&!["checkbox","file","date"].includes(e.target.type)){e.preventDefault();review();}});
 $("adm-edit-button").addEventListener("click",()=>{$("adm-review").hidden=true;reviewData=null;form.scrollIntoView({behavior:"smooth",block:"start"});});
-$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");$("adm-review").hidden=true;reviewData=null;});
-form.addEventListener("input",()=>{if(!$("adm-review").hidden){$("adm-review").hidden=true;reviewData=null;}});
+$("adm-clear-button").addEventListener("click",()=>{if(!confirm("Clear the completed application and selected files from this page?"))return;form.reset();for(const [id,,limit] of docTypes)syncDocument(id,limit);updateAcademic();showStatus("adm-form-status","");$("adm-review").hidden=true;reviewData=null;requestId=null;});
+function invalidateReview(){requestId=null;if(!$("adm-review").hidden){$("adm-review").hidden=true;reviewData=null;}}
+form.addEventListener("input",invalidateReview);form.addEventListener("change",invalidateReview);
 $("adm-download-completed").addEventListener("click",()=>{
  if(!reviewData)return;const url=URL.createObjectURL(new Blob([printable(reviewData)],{type:"text/plain;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="BRICOSS_Completed_Admission_Application.txt";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 function encodeFile(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=()=>reject(new Error("Unable to read a supporting document."));r.onload=()=>resolve(String(r.result).split(",",2)[1]);r.readAsDataURL(file);});}
-$("adm-send-button").addEventListener("click",async()=>{
- if(!automatic||!reviewData)return;
- const button=$("adm-send-button");button.disabled=true;button.textContent="Preparing documents…";showStatus("adm-review-status","");
- try{
-  const fresh=collect();if(!fresh)throw new Error("Please review and complete your application again.");
+function postToService(data){
+ const transport=document.createElement("form");transport.method="POST";transport.action=endpoint;transport.enctype="application/x-www-form-urlencoded";transport.hidden=true;
+ const field=document.createElement("input");field.type="hidden";field.name="payload";field.value=JSON.stringify(data);transport.append(field);document.body.append(transport);
+ HTMLFormElement.prototype.submit.call(transport);
+}
+async function submitApplication(fromReview){
+ if(sending)return;
+ if(!automatic){review();return;}
+ const status=fromReview?"adm-review-status":"adm-form-status";
+ showStatus(status,"");
+ const fresh=collect();if(!fresh)return;
+ if(!fromReview&&!confirm("Submit this application and the selected documents to BRICOSS?"))return;
+ requestId=requestId||newRequestId();
+ const buttons=[$("adm-submit-button"),$("adm-send-button"),$("adm-review-button"),$("adm-clear-button"),$("adm-edit-button")];
+ const active=fromReview?$("adm-send-button"):$("adm-submit-button"),label=active.textContent;
+ sending=true;buttons.forEach(b=>b.disabled=true);active.textContent="Preparing documents…";
+ try {
   const data={...fresh.fields,requestId,documents:[]};
   for(const a of fresh.attachments)data.documents.push({id:a.id,data:await encodeFile(a.file)});
-  // POST data to the verified school-owned HTTPS service; no applicant data in URL.
-  const transport=document.createElement("form");transport.method="POST";transport.action=endpoint;transport.enctype="application/x-www-form-urlencoded";transport.hidden=true;
-  const field=document.createElement("input");field.type="hidden";field.name="payload";field.value=JSON.stringify(data);transport.append(field);document.body.append(transport);
-  HTMLFormElement.prototype.submit.call(transport);
- }catch(e){showStatus("adm-review-status",e.message||"Unable to prepare your application. Please try again.");button.disabled=false;button.textContent="Submit application to BRICOSS";}
-});
+  active.textContent="Submitting application…";
+  postToService(data);
+ }catch(e){showStatus(status,e.message||"Unable to prepare your application. Please try again.");sending=false;buttons.forEach(b=>b.disabled=false);active.textContent=label;}
+}
+$("adm-submit-button").addEventListener("click",()=>submitApplication(false));
+$("adm-send-button").addEventListener("click",()=>submitApplication(true));
+// The tracking request contains only the reference and registered phone number.
+// Send it only after the private tracking service has been deployed.
+const tracking=$("adm-tracking-form"),trackButton=$("adm-track-button");
+function trackApplication(){
+ const reference=tracking.elements.reference,phone=tracking.elements.phone;
+ reference.setCustomValidity("");phone.setCustomValidity("");
+ const ref=reference.value.trim().toUpperCase(),number=phone.value.trim();
+ if(!/^BRICOSS-\d{8}-[A-F0-9]{8,32}$/.test(ref))reference.setCustomValidity("Enter the full BRICOSS application reference.");
+ if(!/^[+\d\s()-]+$/.test(number)||number.replace(/\D/g,"").length<7||number.replace(/\D/g,"").length>15)phone.setCustomValidity("Enter the registered telephone number with 7–15 digits.");
+ if(!tracking.reportValidity())return;
+ if(!automatic||window.BRICOSS_ADMISSIONS_TRACKING_ENABLED!==true){showStatus("adm-track-status","Online tracking is being set up. For now, contact the school office with your application reference.");return;}
+ trackButton.disabled=true;trackButton.textContent="Checking application…";
+ try{postToService({action:"track",reference:ref,phone:number});}catch(e){showStatus("adm-track-status","Unable to check your application. Please try again later.");trackButton.disabled=false;trackButton.textContent="Track my application";}
+}
+trackButton.addEventListener("click",trackApplication);
+tracking.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();trackApplication();}});
+tracking.addEventListener("input",()=>{tracking.elements.reference.setCustomValidity("");tracking.elements.phone.setCustomValidity("");showStatus("adm-track-status","");});
+window.addEventListener("pageshow",()=>{sending=false;[$("adm-submit-button"),$("adm-send-button"),$("adm-review-button"),$("adm-clear-button"),$("adm-edit-button"),trackButton].forEach(b=>b.disabled=false);$("adm-submit-button").textContent=automatic?"Submit application":"Prepare application for email";$("adm-send-button").textContent="Submit application to BRICOSS";trackButton.textContent="Track my application";});
 })();

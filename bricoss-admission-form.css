@@ -82,3 +82,14 @@
 .adm-review-panel button#adm-edit-button{margin-top:14px}
 .adm-form-status,#adm-review-status{color:#8f2525;background:#fff0f0;border:1px solid #dfb6b6;border-radius:4px;padding:9px;margin-top:10px;font-size:13px}
 @media(max-width:700px){.adm-page .adm-field input:not([type=checkbox]),.adm-page .adm-field select{font-size:16px!important;height:44px!important}.adm-page .adm-office input{height:30px!important}.adm-signature-area{grid-template-columns:1fr;gap:12px}.adm-submit-row{align-items:stretch;flex-direction:column}.adm-submit-row .adm-button{width:100%}}
+
+
+/* Visible submission controls and compact application tracking form. */
+.adm-submit-help{font-size:12px;color:var(--muted);margin:7px 0 0}
+.adm-page .adm-button:disabled{opacity:.6;cursor:wait}
+.adm-tracking-body{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#adm-tracking-form{display:grid;gap:12px;margin-top:12px}
+.adm-page #adm-tracking-form .adm-field input{border-radius:7px!important;height:42px!important}
+#adm-track-button{width:100%;min-height:42px}
+#adm-track-status{margin:0;padding:10px;border:1px solid #d3dee8;background:#edf4f8;border-radius:5px;overflow-wrap:anywhere}
+.adm-tracking .adm-track-help{font-size:12px;margin:12px 0 0}
