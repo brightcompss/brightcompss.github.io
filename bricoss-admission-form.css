@@ -58,3 +58,27 @@
 .adm-doc-footer{font-size:10px}
 .adm-notice{font-size:12px}
 }
+
+.adm-page .adm-field input:not(:disabled),.adm-page .adm-field select:not(:disabled){cursor:text!important}
+.adm-page .adm-field select:not(:disabled),.adm-page .adm-field input[type=date]:not(:disabled){cursor:pointer!important}
+.adm-page .adm-field input:focus,.adm-page .adm-field select:focus{outline:2px solid #84b3d3;outline-offset:1px}
+.adm-page input[type=date]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+.adm-page input[type=file]:not(:disabled){cursor:pointer;opacity:1}
+.adm-page .adm-upload-status{background:#edf4f8;color:#183349}
+.adm-page .adm-consent-check{margin-top:8px;align-items:flex-start;font-weight:600;gap:9px}
+.adm-check input{flex-shrink:0!important}
+.adm-submission{border-top:1px solid #d0d9e0;padding-top:12px;margin:18px 0}
+.adm-privacy{font-size:12px;color:#516574;margin:0 0 12px}
+.adm-privacy a{color:#174d78;text-decoration:underline}
+.adm-submit-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-page button.adm-button{font-family:inherit}
+.adm-honeypot{display:none!important}
+.adm-review-panel{border:1px solid #afc4d7;background:#f7fafc;padding:18px;border-radius:7px;margin:16px 0;color:var(--ink)}
+.adm-review-panel h3,.adm-review-panel h4{color:var(--navy);margin:0 0 8px}
+.adm-review-panel p,.adm-review-panel li{font-size:13px}
+.adm-review-data{display:grid;grid-template-columns:minmax(95px,.7fr) 1fr;gap:7px 12px;margin:12px 0 16px;font-size:13px}
+.adm-review-data dt{font-weight:bold;color:var(--navy)}
+.adm-review-data dd{margin:0;overflow-wrap:anywhere}
+.adm-review-panel button#adm-edit-button{margin-top:14px}
+.adm-form-status,#adm-review-status{color:#8f2525;background:#fff0f0;border:1px solid #dfb6b6;border-radius:4px;padding:9px;margin-top:10px;font-size:13px}
+@media(max-width:700px){.adm-page .adm-field input:not([type=checkbox]),.adm-page .adm-field select{font-size:16px!important;height:44px!important}.adm-page .adm-office input{height:30px!important}.adm-signature-area{grid-template-columns:1fr;gap:12px}.adm-submit-row{align-items:stretch;flex-direction:column}.adm-submit-row .adm-button{width:100%}}
