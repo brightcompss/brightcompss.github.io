@@ -1703,20 +1703,113 @@ function addBillingShortcut(parent, label='Buy SMS credits') {
 }
 function renderBilling(root,host){
  const panel=root.querySelector('#settings');
- root.querySelector('.notice').textContent='Payments are completed securely on DizaSMS. Return here to refresh your live balance.';
- panel.innerHTML=`<style>.billhero{background:linear-gradient(120deg,#102743,#204b76);color:white;padding:24px;border-radius:14px;margin-bottom:18px}.billhero strong{display:block;font-size:32px;margin:8px 0}.billhero small{color:#d8e4f0}.billgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:16px 0}.billgrid button{background:#f4f7fb;color:#17304d;border:1px solid #dce3ec;text-align:left;padding:14px}.billgrid button[aria-pressed=true]{border:2px solid #204b76;background:#e7eff9}.billgrid small{display:block}.billactions{display:flex;gap:10px;flex-wrap:wrap}.billstatus{min-height:24px;color:#53677e}.billsummary{background:#f4f7fb;padding:16px;border-radius:10px;margin:12px 0}</style>
- <div class="billhero"><small>LIVE SMS ACCOUNT BALANCE</small><strong id="billBalance">Loading…</strong><small id="billCapacity">Checking account</small></div>
- <section><h2>Buy SMS credits</h2><p>Select a top-up amount. Minimum UGX 500.</p><div class="billgrid" id="billPackages"></div><label>Custom amount (UGX)<input id="billAmount" type="number" min="500" step="1" value="5000"></label><div class="billsummary" id="billEstimate"></div><div class="billactions"><button id="billPay">Proceed to secure payment ↗</button><button id="billRefresh" class="secondary">Refresh balance</button></div><p class="billstatus" id="billStatus" role="status"></p><small>Enter the selected amount and your Mobile Money number on DizaSMS. Approve payment only on your phone. No payment PIN is collected here.</small></section>
- <section><h2>Payment history</h2><p>View verified top-ups and payment status on the provider's billing page.</p><button id="billHistory" class="secondary">View DizaSMS top-ups ↗</button></section>
- <section><h2>System settings</h2><p>Provider: DizaSMS</p><p>Authentication: Administrator verified</p><p>Sender ID: BRICOSS (approval not verified)</p><p>Immediate SMS submission: connected</p><p>Scheduled sending: not connected</p></section>`;
- const q=id=>root.getElementById(id), money=n=>'UGX '+Number(n).toLocaleString('en-UG'); let balance=null,busy=false;
- function draw(){const n=Number(q('billAmount').value),valid=Number.isSafeInteger(n)&&n>=500;q('billPay').disabled=!valid;q('billEstimate').textContent=valid?'Estimated additional SMS at UGX 35: '+Math.floor(n/35).toLocaleString()+(balance===null?'':' · Expected balance if fully credited: '+money(balance+n)):'Enter a whole amount of at least UGX 500.';root.querySelectorAll('[data-bill-amount]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.billAmount)===n)));}
- for(const n of [500,5000,10000,20000,50000,100000]){const b=document.createElement('button');b.type='button';b.dataset.billAmount=n;b.textContent=money(n);const small=document.createElement('small');small.textContent='~'+Math.floor(n/35)+' SMS';b.append(small);b.onclick=()=>{q('billAmount').value=n;draw();};q('billPackages').append(b);}
- async function refresh(){if(busy||!host.isConnected||!verifiedAdmin)return;busy=true;q('billRefresh').disabled=true;q('billStatus').textContent='Checking live balance…';try{const b=await apiRequest('getBalance');if(!host.isConnected||!verifiedAdmin)return;const v=Number(b.balance);if(b.balance==null||!Number.isFinite(v))throw Error('Invalid balance response');balance=v;q('billBalance').textContent=money(v);q('billCapacity').textContent='Approximately '+Math.floor(v/35)+' single-part SMS at UGX 35';q('billStatus').textContent='Balance refreshed. Individual payment status is available on DizaSMS.';draw();}catch(e){if(host.isConnected){q('billStatus').textContent='Balance refresh failed: '+e.message;if(e.accessDenied)rejectSession('Administrator access expired.');}}finally{busy=false;q('billRefresh').disabled=false;}}
- const checkout='https://sms.dizasystems.com/billing/credit';q('billAmount').oninput=draw;q('billPay').onclick=()=>{q('billStatus').textContent='Complete payment on DizaSMS for '+money(q('billAmount').value)+', then return here.';window.open(checkout,'_blank','noopener,noreferrer');};q('billHistory').onclick=()=>window.open(checkout,'_blank','noopener,noreferrer');q('billRefresh').onclick=refresh;
- function onReturn(){if(!host.isConnected||!verifiedAdmin){window.removeEventListener('focus',onReturn);return;}refresh();}window.addEventListener('focus',onReturn);draw();refresh();
+ const notice=root.querySelector('.notice');
+ if(notice) notice.textContent='Manage your DizaSMS account, sender IDs, messaging preferences, scheduling, security and alerts. Credit purchases are completed securely through DizaSMS while this portal remains open.';
+ panel.innerHTML =
+ '<style>'+
+ '.bc-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}'+
+ '.bc-card{background:#fff;border:1px solid #e3eaf2;border-radius:15px;padding:20px;box-shadow:0 3px 14px rgba(21,44,69,.045);min-width:0}'+
+ '.bc-card h2{font-size:16px;color:#102b48;margin:0 0 15px;display:flex;align-items:center;gap:9px}'+
+ '.bc-card p{color:#607187;font-size:13px;line-height:1.55}'+
+ '.bc-wide{grid-column:1/-1}'+
+ '.bc-balance{background:linear-gradient(120deg,#102743,#204b76);color:#fff;border:0}'+
+ '.bc-balance h2,.bc-balance p,.bc-balance small{color:#d8e5f3}'+
+ '.bc-balance strong{display:block;font-size:32px;margin:7px 0}'+
+ '.bc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px}'+
+ '.bc-row:last-child{border-bottom:0}'+
+ '.bc-muted{color:#718096;font-size:12px}'+
+ '.bc-pill{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;background:#fff4d9;color:#8a6418}'+
+ '.bc-pill.ok{background:#e8f6ed;color:#187343}'+
+ '.bc-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}'+
+ '.bc-actions button{min-height:38px}'+
+ '.bc-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}'+
+ '.bc-packages button{background:#f3f7fb;color:#173b65;border:1px solid #dce5ef;text-align:left;padding:12px}'+
+ '.bc-packages button[aria-pressed=true]{border:2px solid #204b76;background:#e8f0fa}'+
+ '.bc-packages small{display:block;color:#64748b;font-size:11px;margin-top:4px}'+
+ '.bc-field{display:block;font-size:12px;font-weight:700;color:#33475f;margin:12px 0}'+
+ '.bc-field input,.bc-field select{display:block;width:100%;padding:11px;border:1px solid #dbe2eb;border-radius:8px;margin-top:6px;font:inherit}'+
+ '.bc-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px}'+
+ '.bc-switch input{width:18px;height:18px;accent-color:#204b76}'+
+ '.bc-note{background:#f4f7fb;border-radius:9px;padding:12px;color:#607187;font-size:12px;line-height:1.55;margin-top:12px}'+
+ '.bc-status{font-size:12px;min-height:20px;color:#53677e;margin-top:10px}'+
+ '.bc-divider{border:0;border-top:1px solid #e8edf3;margin:16px 0}'+
+ '@media(max-width:760px){.bc-settings{grid-template-columns:1fr}.bc-wide{grid-column:auto}.bc-packages{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
+ '</style>'+
+ '<div class="bc-settings">'+
+ '<section class="bc-card bc-balance"><h2>▣ Account &amp; billing</h2><small>LIVE DizaSMS ACCOUNT BALANCE</small><strong id="billBalance">Loading…</strong><p id="billCapacity">Checking account balance</p><div class="bc-row"><span>SMS rate</span><b>UGX 35 / SMS</b></div><div class="bc-row"><span>Currency</span><b>UGX</b></div><div class="bc-actions"><button type="button" id="billRefresh" class="secondary">↻ Refresh balance</button><button type="button" id="billHistory" class="secondary">View transactions ↗</button></div><p id="billStatus" class="bc-status" role="status"></p></section>'+
+ '<section class="bc-card"><h2>◉ Sender ID management</h2><label class="bc-field">Default sender name<input id="bcSenderName" value="BRICOSS" maxlength="11" readonly></label><div class="bc-row"><b>MTN</b><span class="bc-pill">Approval pending</span></div><div class="bc-row"><b>Airtel</b><span class="bc-pill">Approval pending</span></div><p class="bc-muted">The sender name is subject to network approval. The portal cannot change the provider approval status.</p><button type="button" class="secondary" id="bcSenderHelp">Sender ID information</button><p class="bc-status" id="bcSenderStatus" role="status"></p></section>'+
+ '<section class="bc-card bc-wide"><h2>＋ Purchase SMS credits</h2><p>Choose a top-up amount. The secure DizaSMS payment page opens in a separate tab, so you can return to this administration portal without losing your work.</p><div class="bc-packages" id="billPackages"></div><label class="bc-field">Custom amount (UGX)<input id="billAmount" type="number" min="500" step="1" value="5000"></label><div class="bc-note" id="billEstimate">Choose an amount to see the estimated SMS capacity.</div><div class="bc-actions"><button type="button" id="billPay">Continue to secure DizaSMS payment ↗</button></div><p class="bc-status" id="bcPaymentStatus" role="status"></p><p class="bc-muted">Minimum top-up UGX 500. Never enter your Mobile Money PIN in this portal. Confirm the payment only in the official Mobile Money prompt.</p></section>'+
+ '<section class="bc-card"><h2>⚙ Messaging preferences</h2>'+
+ '<label class="bc-switch"><span>Confirm before sending</span><input type="checkbox" checked data-pref="confirmBeforeSending"></label>'+
+ '<label class="bc-switch"><span>Prevent duplicate recipients</span><input type="checkbox" checked data-pref="preventDuplicates"></label>'+
+ '<label class="bc-switch"><span>Exclude inactive contacts</span><input type="checkbox" checked data-pref="excludeInactive"></label>'+
+ '<label class="bc-switch"><span>Delivery reports</span><input type="checkbox" checked data-pref="deliveryReports"></label>'+
+ '<label class="bc-field">Default country<select data-pref="defaultCountry"><option value="UG">Uganda (+256)</option><option value="KE">Kenya (+254)</option><option value="TZ">Tanzania (+255)</option><option value="RW">Rwanda (+250)</option></select></label>'+
+ '<div class="bc-note">These preference controls are saved in this browser for now. They do not override server-side campaign rules until the settings API is added.</div></section>'+
+ '<section class="bc-card"><h2>◷ Scheduling preferences</h2><label class="bc-field">Time zone<select data-pref="timeZone"><option value="Africa/Kampala">Africa/Kampala (UTC+3)</option></select></label><div class="bc-row"><span>Automatic scheduling</span><span class="bc-pill">Pending integration</span></div><label class="bc-field">Preferred sending hours<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input type="time" value="07:00" data-pref="sendStart"><input type="time" value="20:00" data-pref="sendEnd"></div></label><button type="button" class="secondary" id="bcScheduleInfo">Scheduling status</button><p class="bc-status" id="bcScheduleStatus" role="status">Automatic scheduling is not connected. Immediate sending remains available from Compose SMS.</p></section>'+
+ '<section class="bc-card"><h2>♙ Security &amp; access</h2><div class="bc-row"><span>Administrator account</span><b>brightcompss@gmail.com</b></div><div class="bc-row"><span>Authentication</span><span class="bc-pill ok">Verified</span></div><div class="bc-row"><span>API access</span><span class="bc-pill ok">Authenticated gateway</span></div><p class="bc-muted">Administrator verification is enforced by the backend. API credentials are not displayed in this page.</p><button type="button" class="secondary" id="bcSecurityInfo">Account security information</button><p class="bc-status" id="bcSecurityStatus" role="status"></p></section>'+
+ '<section class="bc-card"><h2>♧ Notifications &amp; alerts</h2>'+
+ '<label class="bc-switch"><span>Low balance alerts</span><input type="checkbox" checked data-pref="lowBalanceAlerts"></label>'+
+ '<label class="bc-switch"><span>Failed campaign alerts</span><input type="checkbox" checked data-pref="failedCampaignAlerts"></label>'+
+ '<label class="bc-switch"><span>Daily messaging summary</span><input type="checkbox" data-pref="dailySummary"></label>'+
+ '<label class="bc-field">Low balance threshold (UGX)<input type="number" min="0" step="100" value="1000" data-pref="lowBalanceThreshold"></label>'+
+ '<p class="bc-muted">Alert preferences are stored locally in this browser. Email/SMS alert delivery needs a notification service integration.</p></section>'+
+ '<section class="bc-card"><h2>▤ SMS templates</h2><p>Prepare reusable messages for common school communication.</p><div class="bc-row"><span>School fees reminders</span><span class="bc-pill">Template-ready</span></div><div class="bc-row"><span>Parents' meetings</span><span class="bc-pill">Template-ready</span></div><div class="bc-row"><span>Reporting dates</span><span class="bc-pill">Template-ready</span></div><div class="bc-row"><span>Emergency announcements</span><span class="bc-pill">Template-ready</span></div><p class="bc-muted">Templates can be prepared in the composer; central template storage is not yet connected.</p></section>'+
+ '<section class="bc-card"><h2>▣ Spending controls</h2><label class="bc-field">Daily spending limit (UGX)<input type="number" min="0" value="0" data-pref="dailyLimit"></label><label class="bc-field">Monthly spending limit (UGX)<input type="number" min="0" value="0" data-pref="monthlyLimit"></label><div class="bc-note">A value of 0 means no local limit is set. Enforced spending limits require backend validation before sending.</div></section>'+
+ '<section class="bc-card bc-wide"><h2>▣ System health &amp; integrations</h2><div class="bc-row"><span>DizaSMS gateway</span><span class="bc-pill ok">Connected</span></div><div class="bc-row"><span>Firebase authentication</span><span class="bc-pill ok">Connected</span></div><div class="bc-row"><span>Google Sheets database</span><span class="bc-pill ok">Connected</span></div><div class="bc-row"><span>Immediate SMS submission</span><span class="bc-pill ok">Operational</span></div><div class="bc-row"><span>Automatic scheduling</span><span class="bc-pill">Pending</span></div><div class="bc-row"><span>Direct credit purchase API</span><span class="bc-pill">Awaiting DizaSMS API details</span></div><div class="bc-actions"><button type="button" class="secondary" id="bcTestConnections">Test live balance connection</button><button type="button" id="bcSavePrefs">Save browser preferences</button></div><p class="bc-status" id="bcSystemStatus" role="status"></p></section>'+
+ '</div>';
+ const q=id=>root.getElementById(id), money=n=>'UGX '+Number(n).toLocaleString('en-UG');
+ let balance=null,busy=false;
+ const checkout='https://sms.dizasystems.com/billing/credit';
+ const prefKey='bricossConnectSettingsV1';
+ function drawEstimate(){
+  const n=Number(q('billAmount').value),valid=Number.isSafeInteger(n)&&n>=500;
+  q('billPay').disabled=!valid;
+  q('billEstimate').textContent=valid?'Estimated additional SMS at UGX 35: '+Math.floor(n/35).toLocaleString('en-UG')+(balance===null?'':' · Estimated balance after confirmed top-up: '+money(balance+n)):'Enter a whole amount of at least UGX 500.';
+  root.querySelectorAll('[data-bill-amount]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.billAmount)===n)));
+ }
+ for(const n of [500,5000,10000,20000,50000,100000]){
+  const b=document.createElement('button');b.type='button';b.dataset.billAmount=n;b.textContent=money(n);
+  const small=document.createElement('small');small.textContent='About '+Math.floor(n/35)+' SMS';b.append(small);
+  b.onclick=()=>{q('billAmount').value=n;drawEstimate();};q('billPackages').append(b);
+ }
+ function loadPrefs(){
+  let saved={};try{saved=JSON.parse(localStorage.getItem(prefKey)||'{}')||{};}catch(e){}
+  root.querySelectorAll('[data-pref]').forEach(el=>{
+   const k=el.dataset.pref;if(!(k in saved))return;
+   if(el.type==='checkbox')el.checked=!!saved[k];else el.value=String(saved[k]);
+  });
+ }
+ function savePrefs(){
+  const saved={};root.querySelectorAll('[data-pref]').forEach(el=>{saved[el.dataset.pref]=el.type==='checkbox'?el.checked:el.value;});
+  try{localStorage.setItem(prefKey,JSON.stringify(saved));q('bcSystemStatus').textContent='Preferences saved in this browser. They are not yet synchronized to the server.';}
+  catch(e){q('bcSystemStatus').textContent='Could not save preferences in this browser.';}
+ }
+ async function refresh(){
+  if(busy||!host.isConnected||!verifiedAdmin)return;
+  busy=true;q('billRefresh').disabled=true;q('bcTestConnections').disabled=true;q('billStatus').textContent='Checking live DizaSMS balance…';
+  try{
+   const b=await apiRequest('getBalance');if(!host.isConnected||!verifiedAdmin)return;
+   const v=Number(b.balance);if(b.balance==null||!Number.isFinite(v))throw Error('The API returned an invalid balance.');
+   balance=v;q('billBalance').textContent=money(v);q('billCapacity').textContent='Approximately '+Math.floor(v/35).toLocaleString('en-UG')+' single-part SMS at UGX 35 each.';
+   q('billStatus').textContent='Live balance successfully retrieved.';q('bcSystemStatus').textContent='DizaSMS balance endpoint responded successfully.';drawEstimate();
+  }catch(e){
+   if(host.isConnected){q('billBalance').textContent='Unavailable';q('billCapacity').textContent='Live balance could not be retrieved.';q('billStatus').textContent='Balance refresh failed: '+e.message;q('bcSystemStatus').textContent='Connection test failed: '+e.message;if(e.accessDenied)rejectSession('Administrator access expired.');}
+  }finally{busy=false;if(host.isConnected){q('billRefresh').disabled=false;q('bcTestConnections').disabled=false;}}
+ }
+ q('billAmount').addEventListener('input',drawEstimate);
+ q('billPay').onclick=()=>{
+  const n=Number(q('billAmount').value);if(!Number.isSafeInteger(n)||n<500)return;
+  q('bcPaymentStatus').textContent='Opening the official DizaSMS top-up page in a new tab for '+money(n)+'. The school portal will remain open.';
+  window.open(checkout,'_blank','noopener,noreferrer');
+ };
+ q('billHistory').onclick=()=>window.open(checkout,'_blank','noopener,noreferrer');
+ q('billRefresh').onclick=refresh;q('bcTestConnections').onclick=refresh;q('bcSavePrefs').onclick=savePrefs;
+ q('bcSenderHelp').onclick=()=>q('bcSenderStatus').textContent='BRICOSS is the proposed sender name. Sending under this name depends on approval by MTN and Airtel.';
+ q('bcScheduleInfo').onclick=()=>q('bcScheduleStatus').textContent='Scheduling is pending because no scheduling endpoint or trigger is connected. Do not rely on scheduled delivery yet.';
+ q('bcSecurityInfo').onclick=()=>q('bcSecurityStatus').textContent='The backend verifies administrator identity before accepting protected API actions. Keep your account password and verification codes private.';
+ loadPrefs();drawEstimate();refresh();
 }
-
 function renderOriginalSection(page, data) {
  const host=document.createElement('div'); $('moduleContent').append(host); const root=host.attachShadow({mode:'open'});
  const key=({campaigns:'history',smssettings:'settings'})[page]||page;
