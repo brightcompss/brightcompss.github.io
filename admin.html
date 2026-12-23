@@ -548,6 +548,26 @@
         font-size: 17px;
       }
     }
+
+body.admin-workspace {margin:0!important;padding:0!important;background:#f2f5f9!important;}
+body.admin-workspace > .site-header,body.admin-workspace > .site-footer {display:none!important;}
+body.admin-workspace #adminMain {padding:0!important;margin:0!important;max-width:none!important;width:100%!important;min-height:100vh;}
+#dashboardView {max-width:none;margin:0;display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh;}
+.admin-sidebar {background:#08264a;color:white;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:8px;}
+.admin-sidebar img {width:48px;height:48px;object-fit:contain;}
+.admin-sidebar-brand {display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+.admin-sidebar small {display:block;color:#b6cce4;font-size:11px;}
+.admin-sidebar button,.admin-sidebar a {display:block;text-align:left;width:100%;padding:12px;border:0;border-radius:8px;background:transparent;color:#e1eaf5;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;}
+.admin-sidebar button[aria-current=page],.admin-sidebar button:hover {background:#21466e;color:#ffc34d;}
+.admin-sidebar .nav-label {font-size:10px;letter-spacing:1.5px;color:#a9bfd7;margin:16px 12px 4px;}
+.admin-workarea {min-width:0;padding:26px 32px;}
+.admin-dashboard-header {background:white;color:#08264a;border:1px solid #dce4ee;padding:16px 20px;}
+.admin-dashboard-header h2 {color:#08264a;} .admin-dashboard-header p {color:#64748b;} .admin-logout {background:#08264a;color:white;}
+.admin-module button {margin-top:12px;} .admin-panel {background:white;border:1px solid #dce4ee;border-radius:12px;padding:22px;overflow:auto;}
+.admin-panel table {width:100%;border-collapse:collapse;font-size:13px;} .admin-panel th,.admin-panel td {text-align:left;padding:10px;border-bottom:1px solid #dce4ee;overflow-wrap:anywhere;}
+.admin-menu-toggle {display:none;} .admin-sidebar-bottom {margin-top:auto;}
+@media(max-width:800px){#dashboardView {grid-template-columns:1fr;} .admin-sidebar {position:static;height:auto;display:none;} .admin-sidebar.open {display:flex;} .admin-menu-toggle {display:inline-block;} .admin-workarea {padding:16px;} .admin-dashboard-header {gap:10px;} .admin-stats {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.admin-stats,.admin-modules {grid-template-columns:1fr;}}
   </style>
 </head>
 
@@ -785,9 +805,9 @@
 
   <!-- AUTHENTICATED DASHBOARD -->
 
-  <section id="dashboardView" class="admin-dashboard" hidden>
+  <section id="dashboardView" class="admin-dashboard" hidden><aside id="adminSidebar" class="admin-sidebar" aria-label="Administration navigation"><div class="admin-sidebar-brand"><img src="assets/bricoss-badge.png" alt=""><div><strong>BRICOSS</strong><small>Administration portal</small></div></div><div class="nav-label">WORKSPACE</div><button type="button" data-admin-page="overview">Overview</button><button type="button" data-admin-page="connect">BRICOSS Connect</button><button type="button" data-admin-page="contacts">Contacts &amp; Groups</button><button type="button" data-admin-page="campaigns">SMS Campaigns</button><button type="button" data-admin-page="reports">Delivery Reports</button><button type="button" data-admin-page="admissions">Admissions</button><button type="button" data-admin-page="settings">System Settings</button><div class="admin-sidebar-bottom"><a href="index.html">Return to school website</a></div></aside><div class="admin-workarea">
 
-    <div class="admin-dashboard-header">
+    <div class="admin-dashboard-header"><button id="adminMenuToggle" class="admin-button admin-refresh admin-menu-toggle" type="button" aria-controls="adminSidebar" aria-expanded="false">☰ Menu</button>
 
       <div class="admin-dashboard-brand">
 
@@ -808,16 +828,16 @@
 
     </div>
 
-    <div class="admin-welcome">
-      <h1 id="welcomeName">Welcome, Administrator</h1>
-      <p>Manage school administration and communication services.</p>
-    </div>
-
     <div id="dashboardMessage"
       class="admin-message"
       role="status"
       aria-live="polite"
       hidden>
+    </div>
+
+    <div id="overviewPanel"><div class="admin-welcome">
+      <h1 id="welcomeName">Welcome, Administrator</h1>
+      <p>Manage school administration and communication services.</p>
     </div>
 
     <div class="admin-stats">
@@ -846,7 +866,7 @@
         <div class="admin-stat-caption">Administrator privileges</div>
       </article>
 
-    </div>
+<article class="admin-stat"><div class="admin-stat-label">Contacts</div><div id="totalContacts" class="admin-stat-value">—</div><div class="admin-stat-caption">Live database total</div></article><article class="admin-stat"><div class="admin-stat-label">Groups</div><div id="totalGroups" class="admin-stat-value">—</div><div class="admin-stat-caption">Live database total</div></article><article class="admin-stat"><div class="admin-stat-label">Campaigns</div><div id="totalCampaigns" class="admin-stat-value">—</div><div class="admin-stat-caption">Live database total</div></article>    </div>
 
     <h2 class="admin-section-title">Administration Modules</h2>
 
@@ -898,11 +918,11 @@
 
     </div>
 
-    <div class="admin-security-footer">
+    </div><section id="modulePanel" hidden><div class="admin-welcome"><h1 id="moduleTitle"></h1><p id="moduleDescription"></p></div><div class="admin-panel"><button id="moduleRefresh" type="button" class="admin-button admin-refresh">Refresh records</button><div id="moduleContent" aria-live="polite"></div></div></section><div class="admin-security-footer">
       BRICOSS Administration Portal · Restricted access
     </div>
 
-  </section>
+  </div></section>
 
 </main>
 
@@ -999,6 +1019,7 @@
   let loginBusy = false;
 
   function showView(view) {
+    document.body.classList.toggle("admin-workspace", view === "dashboard");
     $("loadingView").hidden = view !== "loading";
     $("loginView").hidden = view !== "login";
     $("dashboardView").hidden = view !== "dashboard";
@@ -1024,6 +1045,8 @@
 
   function clearDashboard() {
     verifiedAdmin = null;
+    ["totalContacts","totalGroups","totalCampaigns"].forEach(id => $(id).textContent = "—");
+    $("moduleContent").replaceChildren();
     $("smsBalance").textContent = "—";
     $("apiStatus").textContent = "Checking...";
     $("apiStatus").classList.remove("admin-online");
@@ -1298,7 +1321,8 @@
 
       showView("dashboard");
 
-      await loadBalance();
+      openPage("overview");
+      await Promise.all([loadBalance(), loadTotals()]);
 
     } catch (error) {
 
@@ -1465,7 +1489,7 @@
 
       });
 
-      $("refreshBalance").addEventListener("click", loadBalance);
+      $("refreshBalance").addEventListener("click", () => {loadBalance();loadTotals();});
 
       $("logoutButton").addEventListener("click", async () => {
 
@@ -1514,6 +1538,56 @@
       );
     }
   }
+
+
+  let currentPage = "overview", pageVersion = 0;
+  const moduleInfo = {
+    connect: ["BRICOSS Connect", "SMS account and communication summary.", "getDashboardSummary"],
+    contacts: ["Contacts & Groups", "Read-only contact and group directory.", "getContacts", "getGroups"],
+    campaigns: ["SMS Campaigns", "Review existing campaigns. Sending will be connected separately.", "getCampaigns"],
+    reports: ["Delivery Reports", "Review stored delivery records.", "getStoredDeliveryReports"],
+    admissions: ["Admissions", "This module is not yet connected."],
+    settings: ["System Settings", "Administrator permissions are managed in the backend."]
+  };
+  async function loadTotals() {
+    const version = sessionVersion;
+    try {
+      const data = await apiRequest("getDashboardSummary");
+      if (version !== sessionVersion || !verifiedAdmin) return;
+      for (const key of ["totalContacts","totalGroups","totalCampaigns"]) $(key).textContent = Number.isFinite(Number(data?.[key])) && data?.[key] != null ? Number(data[key]).toLocaleString("en-UG") : "Unavailable";
+    } catch(error) {
+      if (version !== sessionVersion || !verifiedAdmin) return;
+      if (error.accessDenied) return rejectSession("Administrator access expired. Please sign in again.");
+      for (const key of ["totalContacts","totalGroups","totalCampaigns"]) $(key).textContent = "Unavailable";
+    }
+  }
+  function renderRecords(parent, title, data) {
+    const heading = document.createElement("h3"); heading.textContent = title; parent.append(heading);
+    const rows = Array.isArray(data) ? data : data && typeof data === "object" ? (Object.values(data).find(Array.isArray) || [data]) : [];
+    if (!rows.length) {const p = document.createElement("p");p.textContent="No records found.";parent.append(p);return;}
+    const keys = [...new Set(rows.flatMap(row => Object.keys(row || {})))].filter(k => !/token|password|secret|apikey|api_key/i.test(k));
+    const table = document.createElement("table"), head = table.createTHead().insertRow(), body = table.createTBody();
+    keys.forEach(k => {const th=document.createElement("th");th.textContent=k.replace(/([a-z])([A-Z])/g,"$1 $2");head.append(th);});
+    rows.forEach(row => {const tr=body.insertRow();keys.forEach(k=>{const val=row?.[k];tr.insertCell().textContent=val==null?"—":typeof val==="object"?JSON.stringify(val):String(val);});});parent.append(table);
+  }
+  async function openPage(page) {
+    if (!verifiedAdmin) return;
+    currentPage=page; const pv=++pageVersion, sv=sessionVersion;
+    document.querySelectorAll("[data-admin-page]").forEach(b=>{if(b.dataset.adminPage===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+    $("adminSidebar").classList.remove("open"); $("adminMenuToggle").setAttribute("aria-expanded","false");
+    $("overviewPanel").hidden=page!=="overview"; $("modulePanel").hidden=page==="overview";
+    $("moduleContent").replaceChildren();
+    if(page==="overview") return;
+    const [title,description,...actions]=moduleInfo[page]; $("moduleTitle").textContent=title;$("moduleDescription").textContent=description;$("moduleRefresh").hidden=!actions.length;
+    if(!actions.length) return;
+    $("moduleContent").textContent="Loading records…";
+    try {const results=await Promise.all(actions.map(action=>apiRequest(action)));if(pv!==pageVersion||sv!==sessionVersion||!verifiedAdmin)return;$("moduleContent").replaceChildren();results.forEach((data,i)=>renderRecords($("moduleContent"),actions[i].replace(/^get/,""),data));}
+    catch(error){if(pv!==pageVersion||sv!==sessionVersion||!verifiedAdmin)return;if(error.accessDenied)return rejectSession("Administrator access expired. Please sign in again.");$("moduleContent").textContent="Records could not be loaded. Check the API connection and refresh.";}
+  }
+  document.querySelectorAll("[data-admin-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.adminPage)));
+  $("moduleRefresh").addEventListener("click",()=>openPage(currentPage));
+  $("adminMenuToggle").addEventListener("click",()=>{const open=$("adminSidebar").classList.toggle("open");$("adminMenuToggle").setAttribute("aria-expanded",String(open));});
+  document.querySelectorAll(".admin-module").forEach((card,i)=>{const status=card.querySelector(".admin-module-status");status.textContent=i<4?"Open module":"Planned module";const button=document.createElement("button");button.type="button";button.className="admin-button admin-refresh";button.textContent="Open →";button.addEventListener("click",()=>openPage(["connect","contacts","campaigns","reports","admissions","settings"][i]));card.append(button);});
 
   $("footerYear").textContent = new Date().getFullYear();
 
