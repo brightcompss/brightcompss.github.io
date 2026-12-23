@@ -1664,14 +1664,37 @@ async function connectDirectory(root,page,rows,host){
  let busy=false;
  async function run(fn){if(busy||!alive())return;busy=true;try{await fn();}catch(e){if(alive()){status.textContent=e.message+' Check records before retrying.';if(e.accessDenied)rejectSession('Administrator access expired.');}}finally{busy=false;}}
  const enable=(...ids)=>ids.forEach(id=>q('#'+id).disabled=false);
- root.querySelector('.notice').textContent='Live contact management. Changes are saved permanently. SMS sending remains disabled.';
+ root.querySelector('.notice').textContent='Live contact management. Changes are saved permanently. Importing contacts does not send SMS.';
  if(page==='contacts'){
- addBRICOSSTemplateButton(q('#exportContact'),'BRICOSS-contact-template.csv','name,phone,category,status','Enter one contact per row. Use full names, 2567XXXXXXXX phone format, category and Active or Inactive. Save as CSV. Bulk contact import is not yet enabled.');
+ addBRICOSSTemplateButton(q('#exportContact'),'BRICOSS-contact-template.csv','name,phone,email,category,status','Enter one contact per row. Use full names, 2567XXXXXXXX phone format, category and Active or Inactive. Save as CSV.');
  const groups=await apiRequest('getGroups');if(!alive())return;
  const memberships=await Promise.all(groups.map(g=>apiRequest('getGroupMembers',{groupId:g.id})));if(!alive())return;
  const memberIds=c=>groups.filter((g,i)=>memberships[i].some(m=>m.id===c.id)).map(g=>g.id);
  const selected=new Set();let visible=[],editing=null;
  enable('newContact','directorySearch','directoryFilter','selectAllContacts','exportContact','bulkDelete','name','surname','phone','category','group','blocked','cancelContact');q('#contactForm button').disabled=false;
+ enable('importContact','contactCSV');
+ const picker=q('#contactCSV');
+ q('#importContact').onclick=()=>{picker.value='';picker.click();};
+ picker.onchange=()=>run(async()=>{
+ const file=picker.files[0];if(!file)return;if(file.size>2000000)throw Error('CSV exceeds 2 MB');
+ const raw=(await file.text()).replace(/^\uFEFF/,'');
+ const parsed=[];let row=[],field='',quoted=false;
+ for(let i=0;i<raw.length;i++){const ch=raw[i];if(ch==='"'){if(quoted&&raw[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&ch===','){row.push(field);field='';}else if(!quoted&&(ch==='\n'||ch==='\r')){if(ch==='\r'&&raw[i+1]==='\n')i++;row.push(field);parsed.push(row);row=[];field='';}else field+=ch;}
+ if(quoted)throw Error('Unclosed CSV quotation');row.push(field);parsed.push(row);
+ const headers=parsed.shift().map(x=>x.trim().toLowerCase());if(!headers.includes('name')||!headers.includes('phone'))throw Error('CSV must contain name and phone headings');
+ const normalize=v=>{let n=String(v||'').replace(/[\s()+-]/g,'');if(/^07\d{8}$/.test(n))n='256'+n.slice(1);return n;};
+ const existing=new Set(rows.map(c=>normalize(c.phone))),seen=new Set(),records=[],issues=[];let duplicates=0;
+ parsed.forEach((r,i)=>{if(!r.some(x=>x.trim()))return;const get=k=>(r[headers.indexOf(k)]||'').trim();const name=get('name'),phone=normalize(get('phone')),category=get('category')||'General',email=get('email'),state=get('status')||'Active';if(!name||!/^2567\d{8}$/.test(phone)||!['Active','Inactive'].includes(state)){issues.push('Row '+(i+2)+': missing name, invalid phone or status');return;}if(existing.has(phone)||seen.has(phone)){duplicates++;return;}seen.add(phone);records.push({name,phone,email,category,status:state});});
+ const dialog=document.createElement('dialog');dialog.style.cssText='max-width:680px;width:90%;padding:24px';dialog.append(el('h2','Review contact import'),el('p',records.length+' valid new contacts · '+duplicates+' duplicates · '+issues.length+' invalid rows'),el('p','Only valid new contacts will be imported. No SMS will be sent.'));
+ const preview=el('pre',[...records.slice(0,12).map(c=>c.name+' | '+c.phone+' | '+c.category),...issues.slice(0,15)].join('\n'));preview.style.cssText='white-space:pre-wrap;max-height:260px;overflow:auto';dialog.append(preview);
+ const actions=el('div','');actions.className='actions';const cancel=el('button','Cancel'),go=el('button','Import '+records.length+' contacts');go.disabled=!records.length;actions.append(cancel,go);dialog.append(actions);root.append(dialog);
+ const approved=await new Promise(resolve=>{cancel.onclick=()=>{dialog.close();resolve(false);};go.onclick=()=>{dialog.close();resolve(true);};dialog.oncancel=()=>resolve(false);dialog.showModal();});dialog.remove();if(!approved||!alive())return;
+ let imported=0,serverDuplicates=0,invalid=0;for(let i=0;i<records.length;i+=25){if(!alive())return;status.textContent='Importing contacts: '+i+' / '+records.length;const result=await apiRequest('importContacts',{records:records.slice(i,i+25)});imported+=Number(result.imported||0);serverDuplicates+=Number(result.duplicates||0);invalid+=Number(result.invalid||0);}
+ if(!alive())return;
+ const fresh=await apiRequest('getContacts');const byPhone=new Map(fresh.map(c=>[normalize(c.phone),c]));const assignments=new Map();for(const record of records){const c=byPhone.get(record.phone);if(!c)continue;const match=record.category.match(/^S\.?\s*([1-6])(?:\s*Parents)?$/i);if(!match)continue;for(const g of groups.filter(g=>g.name==='All Parents'||g.name==='S.'+match[1]+' Parents')){if(!assignments.has(g.id))assignments.set(g.id,[]);assignments.get(g.id).push(c.id);}}
+ let groupErrors=0;for(const [groupId,contactIds] of assignments){for(let i=0;i<contactIds.length;i+=25){try{await apiRequest('addContactsToGroup',{groupId,contactIds:contactIds.slice(i,i+25)});}catch(e){groupErrors++;}}}
+ const done=document.createElement('dialog');done.style.padding='24px';done.append(el('h2','Import completed'),el('p',imported+' imported · '+(duplicates+serverDuplicates)+' duplicates · '+(issues.length+invalid)+' invalid rows'),el('p',groupErrors?groupErrors+' group assignment batches failed. Review contact groups.':'Class group assignment completed for recognised class categories.'));const close=el('button','Done');done.append(close);root.append(done);close.onclick=()=>done.close();done.onclose=()=>{done.remove();if(alive())openPage(page);};done.showModal();
+ });
  for(const id of ['altPhone','location','contactNotes'])q('#'+id).closest('label').hidden=true;
  const filter=q('#directoryFilter');filter.add(new Option('All groups',''));filter.add(new Option('Ungrouped','ungrouped'));groups.forEach(g=>filter.add(new Option(g.name,g.id)));
  q('#cg').textContent=groups.length;q('#cu').textContent=rows.filter(c=>!memberIds(c).length).length;
