@@ -1,32 +1,1525 @@
-<!doctype html><html lang="en"><head><script src="bricoss-static-public.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08264a"><link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="school-v3.css"><title>BRICOSS Staff Administration</title><link rel="stylesheet" href="bricoss-final-header.css?v=1"><link rel="stylesheet" href="bricoss-dropdown-pages.css?v=1"><link rel="stylesheet" href="bricoss-club-pages.css"><link rel="stylesheet" href="bricoss-drama-cinema.css?v=1"><link rel="stylesheet" href="bricoss-drama-slider.css?v=1"><link rel="stylesheet" href="bricoss-drama-card-size-fix.css?v=1"><link rel="stylesheet" href="/bricoss-mobile-all-pages.css?v=1">
 
-<meta name="description" content="Staff administration information for authorised school staff.">
-<meta name="robots" content="noindex, follow">
-</head><body class="website redesigned"><a class="skip-link" href="#main">Skip to content</a><header class="site-header bricoss-fixed-header"><div class="container bricoss-fixed-row"><a class="bricoss-fixed-brand" href="index.html"><img src="assets/bricoss-badge.png" alt="BRICOSS badge"><span><strong>BRICOSS</strong><small>Bright Comprehensive Secondary School</small></span></a><button class="bricoss-fixed-mobile" type="button" aria-expanded="false" aria-controls="bricoss-fixed-nav" aria-label="Toggle navigation">☰</button><nav id="bricoss-fixed-nav" class="bricoss-fixed-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-students">Student Affairs <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-students" class="bricoss-fixed-options"><a href="prefects.html">Prefects</a><a href="school-calendar.html">School Calendar</a><a href="co-curricular.html">Co-curricular Activities</a><a href="clubs.html">School Clubs</a><a href="choirs.html">Choirs</a><a href="houses.html">Houses</a></div></div><a href="admissions.html">Admissions</a><a href="facilities.html">Fees Structure &amp; Requirements</a><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-events">Events <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-events" class="bricoss-fixed-options"><a href="events.html">Events &amp; Activities</a><a href="adverts.html">Updates &amp; Brochure</a><a href="gallery.html">Gallery</a><a href="tours.html">Tours &amp; Travels</a><a href="festival-vote.html">Festival Voting</a></div></div><div class="bricoss-fixed-menu"><button class="bricoss-fixed-trigger" type="button" aria-expanded="false" aria-controls="bricoss-fixed-contact">Contact <span aria-hidden="true">▾</span></button><div id="bricoss-fixed-contact" class="bricoss-fixed-options"><a href="contact.html">Contact Us</a><a href="admin.html">Admin Login</a></div></div><a class="bricoss-fixed-apply" href="admissions.html">Apply Now</a></nav></div></header><main id="main"><section class="container" style="margin:30px auto;padding:25px;background:#f0f5fb;border:1px solid #ccdaed;border-radius:12px"><h1 style="font-size:1.75rem;color:#0b3970">BRICOSS staff administration</h1><p>The secure administration system is being connected separately.</p><p><a href="contact.html" style="color:#0b3970;font-weight:700">Contact the school office</a> · <a href="index.html">Return home</a></p></section></main><footer class="site-footer bricoss-footer" aria-label="School footer">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08264a">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="BRICOSS secure staff administration portal.">
+
+  <title>BRICOSS Administration Portal</title>
+
+  <script src="bricoss-static-public.js"></script>
+
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="school-v3.css">
+  <link rel="stylesheet" href="bricoss-final-header.css?v=1">
+  <link rel="stylesheet" href="bricoss-dropdown-pages.css?v=1">
+  <link rel="stylesheet" href="bricoss-club-pages.css">
+  <link rel="stylesheet" href="bricoss-drama-cinema.css?v=1">
+  <link rel="stylesheet" href="bricoss-drama-slider.css?v=1">
+  <link rel="stylesheet" href="bricoss-drama-card-size-fix.css?v=1">
+  <link rel="stylesheet" href="/bricoss-mobile-all-pages.css?v=1">
+
+  <style>
+    #adminMain {
+      --admin-navy: #08264a;
+      --admin-blue: #105ba5;
+      --admin-gold: #ffc34d;
+      --admin-muted: #64748b;
+      --admin-border: #dce4ee;
+      font-family: inherit;
+      background: #f2f5f9;
+      min-height: 75vh;
+      padding: 42px 20px;
+      color: #172b45;
+    }
+
+    #adminMain * {
+      box-sizing: border-box;
+    }
+
+    #adminMain [hidden] {
+      display: none !important;
+    }
+
+    .admin-login-layout {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: white;
+      border: 1px solid var(--admin-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 55px rgba(8,38,74,.09);
+    }
+
+    .admin-intro {
+      background: linear-gradient(145deg,#071d38,#104c87);
+      color: white;
+      padding: 48px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .admin-intro img {
+      width: 85px;
+      height: 85px;
+      object-fit: contain;
+      margin-bottom: 24px;
+    }
+
+    .admin-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffc34d;
+      margin-bottom: 12px;
+    }
+
+    .admin-intro h1 {
+      font-size: clamp(28px,4vw,40px);
+      line-height: 1.15;
+      color: white;
+      margin: 0 0 18px;
+    }
+
+    .admin-intro p {
+      color: #d4e3f3;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .admin-feature {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      font-size: 13px;
+      color: #e4edf7;
+    }
+
+    .admin-feature:last-child {
+      border-bottom: 0;
+    }
+
+    .admin-feature span {
+      color: #ffc34d;
+      margin-right: 8px;
+    }
+
+    .admin-login-form {
+      padding: 45px 38px;
+    }
+
+    .admin-login-form h2 {
+      font-size: 27px;
+      color: var(--admin-navy);
+      margin: 0 0 8px;
+    }
+
+    .admin-subtitle {
+      color: var(--admin-muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .admin-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 16px 0 7px;
+    }
+
+    .admin-input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #ccd7e5;
+      border-radius: 9px;
+      padding: 12px 14px;
+      background: #fbfcfe;
+      font-size: 14px;
+      color: #172b45;
+      outline: none;
+    }
+
+    .admin-input:focus {
+      border-color: #105ba5;
+      box-shadow: 0 0 0 3px rgba(16,91,165,.1);
+    }
+
+    .admin-password-wrap {
+      position: relative;
+    }
+
+    .admin-password-wrap input {
+      padding-right: 65px;
+    }
+
+    .admin-show-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #105ba5;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 20px;
+      min-height: 46px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .admin-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .admin-primary {
+      background: var(--admin-navy);
+      color: white;
+      width: 100%;
+    }
+
+    .admin-primary:hover:not(:disabled) {
+      background: var(--admin-blue);
+    }
+
+    .admin-google {
+      width: 100%;
+      border: 1px solid #d6dfeb;
+      background: white;
+      color: #25354a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-google svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .admin-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #94a3b8;
+      font-size: 12px;
+      margin: 22px 0;
+    }
+
+    .admin-or::before,
+    .admin-or::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #dce4ee;
+    }
+
+    .admin-forgot-row {
+      text-align: right;
+      margin: 12px 0 20px;
+    }
+
+    .admin-text-button {
+      background: transparent;
+      border: 0;
+      color: #105ba5;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .admin-notice {
+      margin-top: 20px;
+      padding: 13px;
+      background: #f1f5fa;
+      border-radius: 9px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .admin-message {
+      padding: 12px 14px;
+      margin: 14px 0;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: #edf4ff;
+      color: #174e82;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-message.error {
+      background: #fff0f0;
+      color: #a32626;
+    }
+
+    .admin-message.success {
+      background: #edf8f1;
+      color: #17623a;
+    }
+
+    .admin-loading {
+      max-width: 500px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--admin-border);
+    }
+
+    .admin-spinner {
+      width: 35px;
+      height: 35px;
+      margin: 0 auto 18px;
+      border: 3px solid #dce4ee;
+      border-top-color: #105ba5;
+      border-radius: 50%;
+      animation: adminSpin .8s linear infinite;
+    }
+
+    @keyframes adminSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .admin-dashboard {
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .admin-dashboard-header {
+      background: var(--admin-navy);
+      border-radius: 15px;
+      padding: 24px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .admin-dashboard-brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .admin-dashboard-brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .admin-dashboard-header h2 {
+      color: white;
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+
+    .admin-dashboard-header p {
+      margin: 0;
+      color: #c6d9ee;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-logout {
+      color: white;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.3);
+    }
+
+    .admin-welcome {
+      margin: 28px 0 20px;
+    }
+
+    .admin-welcome h1 {
+      font-size: 28px;
+      color: var(--admin-navy);
+      margin: 0 0 8px;
+    }
+
+    .admin-welcome p {
+      color: var(--admin-muted);
+      font-size: 14px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .admin-stat {
+      background: white;
+      border: 1px solid var(--admin-border);
+      border-radius: 13px;
+      padding: 22px;
+    }
+
+    .admin-stat-label {
+      color: var(--admin-muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .admin-stat-value {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--admin-navy);
+      overflow-wrap: anywhere;
+    }
+
+    .admin-stat-caption {
+      font-size: 12px;
+      color: var(--admin-muted);
+      margin-top: 8px;
+    }
+
+    .admin-online {
+      color: #16834c;
+    }
+
+    .admin-section-title {
+      color: var(--admin-navy);
+      font-size: 20px;
+      margin: 25px 0 15px;
+    }
+
+    .admin-modules {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .admin-module {
+      background: white;
+      border: 1px solid var(--admin-border);
+      border-radius: 13px;
+      padding: 24px;
+    }
+
+    .admin-module-icon {
+      width: 45px;
+      height: 45px;
+      background: #edf4fc;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .admin-module h3 {
+      color: var(--admin-navy);
+      font-size: 17px;
+      margin: 0 0 9px;
+    }
+
+    .admin-module p {
+      color: var(--admin-muted);
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 42px;
+    }
+
+    .admin-module-status {
+      display: inline-block;
+      background: #eef2f7;
+      color: #64748b;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .admin-module-status.active {
+      background: #e8f5ec;
+      color: #187440;
+    }
+
+    .admin-refresh {
+      background: #edf4fc;
+      color: #105ba5;
+      font-size: 12px;
+      min-height: 36px;
+      padding: 8px 12px;
+      margin-top: 12px;
+    }
+
+    .admin-security-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 25px 0 0;
+    }
+
+    @media(max-width:850px) {
+      .admin-login-layout {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+
+      .admin-intro {
+        padding: 30px;
+      }
+
+      .admin-intro img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 14px;
+      }
+
+      .admin-intro h1 {
+        font-size: 28px;
+      }
+
+      .admin-intro-features {
+        display: none;
+      }
+
+      .admin-login-form {
+        padding: 30px;
+      }
+
+      .admin-modules {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:550px) {
+      #adminMain {
+        padding: 22px 12px;
+      }
+
+      .admin-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-modules {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .admin-module {
+        padding: 15px;
+      }
+
+      .admin-module h3 {
+        font-size: 14px;
+      }
+
+      .admin-module p {
+        font-size: 12px;
+      }
+
+      .admin-login-form {
+        padding: 25px 20px;
+      }
+
+      .admin-dashboard-header {
+        padding: 16px;
+      }
+
+      .admin-dashboard-header h2 {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body class="website redesigned">
+
+<a class="skip-link" href="#adminMain">Skip to content</a>
+
+<header class="site-header bricoss-fixed-header">
+  <div class="container bricoss-fixed-row">
+
+    <a class="bricoss-fixed-brand" href="index.html">
+      <img src="assets/bricoss-badge.png" alt="BRICOSS badge">
+      <span>
+        <strong>BRICOSS</strong>
+        <small>Bright Comprehensive Secondary School</small>
+      </span>
+    </a>
+
+    <button class="bricoss-fixed-mobile"
+      type="button"
+      aria-expanded="false"
+      aria-controls="bricoss-fixed-nav"
+      aria-label="Toggle navigation">☰</button>
+
+    <nav id="bricoss-fixed-nav"
+      class="bricoss-fixed-nav"
+      aria-label="Main navigation">
+
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="academics.html">Academics</a>
+
+      <div class="bricoss-fixed-menu">
+        <button class="bricoss-fixed-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="bricoss-fixed-students">
+          Student Affairs <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="bricoss-fixed-students" class="bricoss-fixed-options">
+          <a href="prefects.html">Prefects</a>
+          <a href="school-calendar.html">School Calendar</a>
+          <a href="co-curricular.html">Co-curricular Activities</a>
+          <a href="clubs.html">School Clubs</a>
+          <a href="choirs.html">Choirs</a>
+          <a href="houses.html">Houses</a>
+        </div>
+      </div>
+
+      <a href="admissions.html">Admissions</a>
+      <a href="facilities.html">Fees Structure &amp; Requirements</a>
+
+      <div class="bricoss-fixed-menu">
+        <button class="bricoss-fixed-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="bricoss-fixed-events">
+          Events <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="bricoss-fixed-events" class="bricoss-fixed-options">
+          <a href="events.html">Events &amp; Activities</a>
+          <a href="adverts.html">Updates &amp; Brochure</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="tours.html">Tours &amp; Travels</a>
+          <a href="festival-vote.html">Festival Voting</a>
+        </div>
+      </div>
+
+      <div class="bricoss-fixed-menu">
+        <button class="bricoss-fixed-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="bricoss-fixed-contact">
+          Contact <span aria-hidden="true">▾</span>
+        </button>
+
+        <div id="bricoss-fixed-contact" class="bricoss-fixed-options">
+          <a href="contact.html">Contact Us</a>
+          <a href="admin.html">Admin Login</a>
+        </div>
+      </div>
+
+      <a class="bricoss-fixed-apply" href="admissions.html">Apply Now</a>
+
+    </nav>
+  </div>
+</header>
+
+<main id="adminMain">
+
+  <!-- INITIAL LOADING -->
+
+  <section id="loadingView" class="admin-loading">
+    <div class="admin-spinner"></div>
+    <h2>BRICOSS Administration</h2>
+    <p id="loadingText">Establishing secure connection...</p>
+  </section>
+
+  <!-- LOGIN PORTAL -->
+
+  <section id="loginView" class="admin-login-layout" hidden>
+
+    <div class="admin-intro">
+
+      <img src="assets/bricoss-badge.png" alt="BRICOSS badge">
+
+      <div class="admin-eyebrow">
+        Official School Management System
+      </div>
+
+      <h1>BRICOSS<br>Administration Portal</h1>
+
+      <p>
+        Bright Comprehensive Secondary School
+        <br>Maddu, Gomba District, Uganda
+      </p>
+
+      <div class="admin-intro-features">
+        <div class="admin-feature">
+          <span>✓</span> Secure administrator access
+        </div>
+        <div class="admin-feature">
+          <span>✓</span> School communication management
+        </div>
+        <div class="admin-feature">
+          <span>✓</span> BRICOSS Connect SMS integration
+        </div>
+        <div class="admin-feature">
+          <span>✓</span> Centralised administration
+        </div>
+      </div>
+
+      <p style="margin-top:25px;color:#ffc34d;font-weight:800;letter-spacing:2px">
+        WE TRUST IN GOD
+      </p>
+
+    </div>
+
+    <div class="admin-login-form">
+
+      <h2>Welcome back</h2>
+
+      <p class="admin-subtitle">
+        Sign in using your authorised BRICOSS administrator account.
+      </p>
+
+      <div id="loginMessage"
+        class="admin-message"
+        role="status"
+        aria-live="polite"
+        hidden>
+      </div>
+
+      <button id="googleLogin"
+        class="admin-button admin-google"
+        type="button">
+
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.7-.4-4H24v7.6h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8z"/>
+          <path fill="#34A853" d="M24 44c5.5 0 10.2-1.8 13.5-4.7l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8V33A20 20 0 0 0 24 44z"/>
+          <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/>
+          <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8A19.3 19.3 0 0 0 24 4 20 20 0 0 0 5.8 15l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+        </svg>
+
+        Continue with Google
+
+      </button>
+
+      <div class="admin-or">or sign in with email</div>
+
+      <form id="adminLoginForm">
+
+        <label class="admin-label" for="adminEmail">
+          Email address
+        </label>
+
+        <input id="adminEmail"
+          class="admin-input"
+          type="email"
+          autocomplete="username"
+          placeholder="Enter your email address"
+          required>
+
+        <label class="admin-label" for="adminPassword">
+          Password
+        </label>
+
+        <div class="admin-password-wrap">
+
+          <input id="adminPassword"
+            class="admin-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required>
+
+          <button id="showPassword"
+            class="admin-show-password"
+            type="button">
+            Show
+          </button>
+
+        </div>
+
+        <div class="admin-forgot-row">
+          <button id="resetPassword"
+            class="admin-text-button"
+            type="button">
+            Forgot password?
+          </button>
+        </div>
+
+        <button id="emailLogin"
+          class="admin-button admin-primary"
+          type="submit">
+          Sign in securely
+        </button>
+
+      </form>
+
+      <div class="admin-notice">
+        🔒 Restricted access. Only authorised administrators
+        may access this system. Signing in with a Google account
+        does not automatically grant administrator privileges.
+      </div>
+
+      <p style="text-align:center;margin-top:22px;font-size:12px">
+        <a href="index.html">← Return to school website</a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED DASHBOARD -->
+
+  <section id="dashboardView" class="admin-dashboard" hidden>
+
+    <div class="admin-dashboard-header">
+
+      <div class="admin-dashboard-brand">
+
+        <img src="assets/bricoss-badge.png" alt="BRICOSS badge">
+
+        <div>
+          <h2>BRICOSS Administration</h2>
+          <p id="signedInEmail"></p>
+        </div>
+
+      </div>
+
+      <button id="logoutButton"
+        class="admin-button admin-logout"
+        type="button">
+        Sign out
+      </button>
+
+    </div>
+
+    <div class="admin-welcome">
+      <h1 id="welcomeName">Welcome, Administrator</h1>
+      <p>Manage school administration and communication services.</p>
+    </div>
+
+    <div id="dashboardMessage"
+      class="admin-message"
+      role="status"
+      aria-live="polite"
+      hidden>
+    </div>
+
+    <div class="admin-stats">
+
+      <article class="admin-stat">
+        <div class="admin-stat-label">SMS Account Balance</div>
+        <div id="smsBalance" class="admin-stat-value">—</div>
+        <div class="admin-stat-caption">DizaSMS account</div>
+
+        <button id="refreshBalance"
+          class="admin-button admin-refresh"
+          type="button">
+          ↻ Refresh balance
+        </button>
+      </article>
+
+      <article class="admin-stat">
+        <div class="admin-stat-label">API Connection</div>
+        <div id="apiStatus" class="admin-stat-value">Checking...</div>
+        <div class="admin-stat-caption">BRICOSS Connect API v2.0</div>
+      </article>
+
+      <article class="admin-stat">
+        <div class="admin-stat-label">Account Access</div>
+        <div class="admin-stat-value admin-online">Verified</div>
+        <div class="admin-stat-caption">Administrator privileges</div>
+      </article>
+
+    </div>
+
+    <h2 class="admin-section-title">Administration Modules</h2>
+
+    <div class="admin-modules">
+
+      <article class="admin-module">
+        <div class="admin-module-icon">💬</div>
+        <h3>BRICOSS Connect</h3>
+        <p>School SMS communication and account balance.</p>
+        <span class="admin-module-status active">
+          Balance access
+        </span>
+      </article>
+
+      <article class="admin-module">
+        <div class="admin-module-icon">👥</div>
+        <h3>Contacts &amp; Groups</h3>
+        <p>Manage parent, student and staff contact groups.</p>
+        <span class="admin-module-status">Pending integration</span>
+      </article>
+
+      <article class="admin-module">
+        <div class="admin-module-icon">📨</div>
+        <h3>SMS Campaigns</h3>
+        <p>Compose, review and send school announcements.</p>
+        <span class="admin-module-status">Pending integration</span>
+      </article>
+
+      <article class="admin-module">
+        <div class="admin-module-icon">📊</div>
+        <h3>Delivery Reports</h3>
+        <p>Monitor message delivery and communication records.</p>
+        <span class="admin-module-status">Pending integration</span>
+      </article>
+
+      <article class="admin-module">
+        <div class="admin-module-icon">🎓</div>
+        <h3>Admissions</h3>
+        <p>Review student applications and admission records.</p>
+        <span class="admin-module-status">Planned module</span>
+      </article>
+
+      <article class="admin-module">
+        <div class="admin-module-icon">⚙️</div>
+        <h3>System Settings</h3>
+        <p>Manage administrative permissions and preferences.</p>
+        <span class="admin-module-status">Planned module</span>
+      </article>
+
+    </div>
+
+    <div class="admin-security-footer">
+      BRICOSS Administration Portal · Restricted access
+    </div>
+
+  </section>
+
+</main>
+
+<!-- EXISTING SCHOOL FOOTER -->
+
+<footer class="site-footer bricoss-footer" aria-label="School footer">
+
   <div class="container footer-main">
+
     <div class="footer-column footer-about">
-      <div class="footer-school-name">BRIGHT COMPREHENSIVE<br>SECONDARY SCHOOL</div>
+      <div class="footer-school-name">
+        BRIGHT COMPREHENSIVE<br>SECONDARY SCHOOL
+      </div>
       <p>Maddu, Gomba District, Uganda</p>
       <p class="footer-motto">WE TRUST IN GOD</p>
       <p>O-Level and A-Level education.</p>
     </div>
+
     <div class="footer-column">
       <h2>Contact Us</h2>
       <p>📍 Maddu, Gomba District, Uganda</p>
-      <div class="footer-contact-details" id="footerContactDetails"><p>For telephone and email enquiries, please contact the school office.</p></div>
-      <a class="footer-link-emphasis" href="contact.html">Contact the school →</a>
+      <div class="footer-contact-details" id="footerContactDetails">
+        <p>For telephone and email enquiries, please contact the school office.</p>
+      </div>
+      <a class="footer-link-emphasis" href="contact.html">
+        Contact the school →
+      </a>
     </div>
+
     <div class="footer-column">
       <h2>Quick Links</h2>
-      <nav aria-label="Footer quick links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="academics.html">Academics</a><a href="admissions.html">Admissions</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a></nav>
+      <nav aria-label="Footer quick links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+      </nav>
     </div>
+
     <div class="footer-column">
       <h2>Visit &amp; Connect</h2>
       <p>Visit our campus in Maddu, Gomba District.</p>
       <p>For office hours and admission enquiries, contact the school.</p>
-      <a class="footer-link-emphasis" href="admissions.html">Admissions information →</a>
-      <a class="footer-link-emphasis" href="facilities.html">Fees Structure &amp; Requirements</a>
+      <a class="footer-link-emphasis" href="admissions.html">
+        Admissions information →
+      </a>
+      <a class="footer-link-emphasis" href="facilities.html">
+        Fees Structure &amp; Requirements
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>
+        © <span id="footerYear">2026</span>
+        Bright Comprehensive Secondary School. All rights reserved.
+      </span>
+      <span>Maddu–Gomba · Uganda</span>
     </div>
   </div>
-  <div class="footer-bottom"><div class="container footer-bottom-inner"><span>© <span id="footerYear">2026</span> Bright Comprehensive Secondary School. All rights reserved.</span><span>Maddu–Gomba · Uganda</span></div></div>
-</footer><!-- BRICOSS_MANAGE_ALL_PAGES_V1 --><script defer src="bricoss-final-header.js"></script></body></html>
+
+</footer>
+
+<!-- BRICOSS_MANAGE_ALL_PAGES_V1 -->
+
+<script defer src="bricoss-final-header.js"></script>
+
+<script type="module">
+
+  const $ = id => document.getElementById(id);
+
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbydQG6BNIw-_LDO2_5oT_X_wNr2lDKv6tyGp6RAcDxyEdX_26nAzEA7laV3A1TgoDx3dQ/exec";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBaE9LJDrsEvCpEdVuBztikD6QSXnu-mqg",
+    authDomain: "bricoss-administration.firebaseapp.com",
+    projectId: "bricoss-administration",
+    storageBucket: "bricoss-administration.firebasestorage.app",
+    messagingSenderId: "267293705487",
+    appId: "1:267293705487:web:19ef74709664d31e216a7a",
+    measurementId: "G-Y0BKZKJHDJ"
+  };
+
+  let auth;
+  let authSDK;
+  let verifiedAdmin = null;
+  let sessionVersion = 0;
+  let pendingLoginMessage = "";
+  let loginBusy = false;
+
+  function showView(view) {
+    $("loadingView").hidden = view !== "loading";
+    $("loginView").hidden = view !== "login";
+    $("dashboardView").hidden = view !== "dashboard";
+  }
+
+  function message(id, text, type = "") {
+    const element = $(id);
+    element.textContent = text;
+    element.className = "admin-message" + (type ? " " + type : "");
+    element.hidden = !text;
+  }
+
+  function setLoginBusy(busy) {
+    loginBusy = busy;
+
+    $("googleLogin").disabled = busy;
+    $("emailLogin").disabled = busy;
+    $("resetPassword").disabled = busy;
+
+    $("emailLogin").textContent =
+      busy ? "Please wait..." : "Sign in securely";
+  }
+
+  function clearDashboard() {
+    verifiedAdmin = null;
+    $("smsBalance").textContent = "—";
+    $("apiStatus").textContent = "Checking...";
+    $("apiStatus").classList.remove("admin-online");
+    $("signedInEmail").textContent = "";
+    $("welcomeName").textContent = "Welcome, Administrator";
+    message("dashboardMessage", "");
+  }
+
+  function friendlyError(error) {
+    const code = error?.code || "";
+
+    const errors = {
+      "auth/invalid-credential":
+        "Incorrect email address or password.",
+
+      "auth/wrong-password":
+        "Incorrect email address or password.",
+
+      "auth/user-not-found":
+        "Incorrect email address or password.",
+
+      "auth/popup-closed-by-user":
+        "Google sign-in was cancelled.",
+
+      "auth/popup-blocked":
+        "Your browser blocked the sign-in popup. Please allow popups and try again.",
+
+      "auth/unauthorized-domain":
+        "This website has not been authorised in Firebase.",
+
+      "auth/network-request-failed":
+        "Network connection failed. Please try again.",
+
+      "auth/too-many-requests":
+        "Too many attempts. Please wait before trying again.",
+
+      "auth/user-disabled":
+        "This account has been disabled.",
+
+      "auth/invalid-email":
+        "Please enter a valid email address."
+    };
+
+    return errors[code] ||
+      "The operation could not be completed. Please try again.";
+  }
+
+  async function apiRequest(action, payload = {}) {
+
+    const user = auth?.currentUser;
+
+    if (!user) {
+      throw new Error("Authentication required.");
+    }
+
+    const token = await user.getIdToken();
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      25000
+    );
+
+    try {
+
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=UTF-8"
+        },
+        body: JSON.stringify({
+          ...payload,
+          action: action,
+          idToken: token
+        }),
+        redirect: "follow",
+        credentials: "omit",
+        cache: "no-store",
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error("API connection failed.");
+      }
+
+      const result = await response.json();
+
+      if (result.success !== true) {
+
+        const error = new Error(
+          result.message || "Request rejected."
+        );
+
+        if (
+          /administrator access denied|authentication required|session expired/i
+            .test(error.message)
+        ) {
+          error.accessDenied = true;
+        }
+
+        throw error;
+      }
+
+      return result.data;
+
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function rejectSession(text) {
+
+    sessionVersion++;
+    clearDashboard();
+
+    pendingLoginMessage = text;
+
+    $("loadingText").textContent =
+      "Closing administrator session...";
+
+    showView("loading");
+
+    try {
+      await authSDK.signOut(auth);
+    } catch (error) {
+      showView("login");
+      message(
+        "loginMessage",
+        "Access blocked. Sign-out could not be completed. Please reload the page.",
+        "error"
+      );
+      return;
+    }
+
+    showView("login");
+
+    message("loginMessage", text, "error");
+  }
+
+  async function loadBalance() {
+
+    if (!verifiedAdmin || !auth.currentUser) {
+      return;
+    }
+
+    const version = sessionVersion;
+
+    $("refreshBalance").disabled = true;
+    $("refreshBalance").textContent = "Refreshing...";
+    $("smsBalance").textContent = "Loading...";
+
+    message("dashboardMessage", "");
+
+    try {
+
+      const data = await apiRequest("getBalance");
+
+      if (version !== sessionVersion || !verifiedAdmin) {
+        return;
+      }
+
+      if (!data || data.balance === undefined || data.balance === null) {
+        throw new Error("Balance unavailable.");
+      }
+
+      const amount = Number(data.balance);
+
+      $("smsBalance").textContent =
+        Number.isFinite(amount)
+          ? new Intl.NumberFormat("en-UG", {
+              maximumFractionDigits: 2
+            }).format(amount) + " " + (data.currency || "UGX")
+          : String(data.formatted || data.balance);
+
+      $("apiStatus").textContent = "Online";
+      $("apiStatus").classList.add("admin-online");
+
+    } catch (error) {
+
+      if (version !== sessionVersion) {
+        return;
+      }
+
+      if (error.accessDenied) {
+        await rejectSession(
+          "Your administrator access could not be verified. Please sign in again."
+        );
+        return;
+      }
+
+      $("smsBalance").textContent = "Unavailable";
+      $("apiStatus").textContent = "Check connection";
+      $("apiStatus").classList.remove("admin-online");
+
+      message(
+        "dashboardMessage",
+        "Administrator login succeeded, but the SMS balance could not be retrieved. Please try refreshing.",
+        "error"
+      );
+
+    } finally {
+
+      if (version === sessionVersion) {
+        $("refreshBalance").disabled = false;
+        $("refreshBalance").textContent = "↻ Refresh balance";
+      }
+    }
+  }
+
+  async function handleAuthState(user) {
+
+    const version = ++sessionVersion;
+
+    clearDashboard();
+
+    if (!user) {
+
+      setLoginBusy(false);
+      showView("login");
+
+      if (pendingLoginMessage) {
+        message("loginMessage", pendingLoginMessage, "error");
+        pendingLoginMessage = "";
+      }
+
+      return;
+    }
+
+    $("loadingText").textContent =
+      "Verifying administrator permissions...";
+
+    showView("loading");
+
+    try {
+
+      const admin = await apiRequest("verifySession");
+
+      if (
+        version !== sessionVersion ||
+        auth.currentUser?.uid !== user.uid
+      ) {
+        return;
+      }
+
+      if (
+        !admin ||
+        admin.authenticated !== true ||
+        admin.role !== "administrator" ||
+        admin.uid !== user.uid
+      ) {
+        throw new Error("Administrator access denied.");
+      }
+
+      verifiedAdmin = admin;
+
+      $("signedInEmail").textContent = admin.email || "";
+
+      $("welcomeName").textContent =
+        "Welcome, " + (admin.displayName || "Administrator");
+
+      $("apiStatus").textContent = "Online";
+      $("apiStatus").classList.add("admin-online");
+
+      $("adminPassword").value = "";
+
+      $("refreshBalance").disabled = false;
+      $("refreshBalance").textContent = "↻ Refresh balance";
+
+      setLoginBusy(false);
+      message("loginMessage", "");
+
+      showView("dashboard");
+
+      await loadBalance();
+
+    } catch (error) {
+
+      if (version !== sessionVersion) {
+        return;
+      }
+
+      setLoginBusy(false);
+
+      const denied =
+        error.accessDenied ||
+        error.message === "Administrator access denied.";
+
+      await rejectSession(
+        denied
+          ? "Access denied. Only the authorised BRICOSS administrator may enter this portal. Ensure your email address is verified."
+          : "Unable to verify administrator access. Check your connection and try again."
+      );
+    }
+  }
+
+  async function initializePortal() {
+
+    try {
+
+      const appSDK = await import(
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"
+      );
+
+      authSDK = await import(
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"
+      );
+
+      const app = appSDK.initializeApp(firebaseConfig);
+
+      auth = authSDK.getAuth(app);
+
+      await authSDK.setPersistence(
+        auth,
+        authSDK.browserSessionPersistence
+      );
+
+      authSDK.onAuthStateChanged(
+        auth,
+        handleAuthState,
+        () => {
+          clearDashboard();
+          showView("login");
+          message(
+            "loginMessage",
+            "Authentication service unavailable.",
+            "error"
+          );
+        }
+      );
+
+      $("googleLogin").addEventListener("click", async () => {
+
+        if (loginBusy) return;
+
+        setLoginBusy(true);
+        message("loginMessage", "");
+
+        try {
+
+          const provider = new authSDK.GoogleAuthProvider();
+
+          provider.setCustomParameters({
+            prompt: "select_account"
+          });
+
+          await authSDK.signInWithPopup(auth, provider);
+
+        } catch (error) {
+
+          setLoginBusy(false);
+          message("loginMessage", friendlyError(error), "error");
+
+        }
+      });
+
+      $("adminLoginForm").addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (loginBusy) return;
+
+        setLoginBusy(true);
+        message("loginMessage", "");
+
+        try {
+
+          await authSDK.signInWithEmailAndPassword(
+            auth,
+            $("adminEmail").value.trim(),
+            $("adminPassword").value
+          );
+
+          $("adminPassword").value = "";
+
+        } catch (error) {
+
+          setLoginBusy(false);
+          message("loginMessage", friendlyError(error), "error");
+
+        }
+      });
+
+      $("resetPassword").addEventListener("click", async () => {
+
+        if (loginBusy) return;
+
+        const email = $("adminEmail").value.trim();
+
+        if (!email || !$("adminEmail").checkValidity()) {
+          message(
+            "loginMessage",
+            "Enter your administrator email address first.",
+            "error"
+          );
+          $("adminEmail").focus();
+          return;
+        }
+
+        setLoginBusy(true);
+
+        try {
+
+          await authSDK.sendPasswordResetEmail(auth, email);
+
+          message(
+            "loginMessage",
+            "If an eligible account exists, password reset instructions will be sent to that email address.",
+            "success"
+          );
+
+        } catch (error) {
+
+          if (error.code === "auth/user-not-found") {
+            message(
+              "loginMessage",
+              "If an eligible account exists, password reset instructions will be sent to that email address.",
+              "success"
+            );
+          } else {
+            message("loginMessage", friendlyError(error), "error");
+          }
+
+        } finally {
+          setLoginBusy(false);
+        }
+      });
+
+      $("showPassword").addEventListener("click", () => {
+
+        const input = $("adminPassword");
+
+        const visible = input.type === "password";
+
+        input.type = visible ? "text" : "password";
+
+        $("showPassword").textContent =
+          visible ? "Hide" : "Show";
+
+      });
+
+      $("refreshBalance").addEventListener("click", loadBalance);
+
+      $("logoutButton").addEventListener("click", async () => {
+
+        sessionVersion++;
+        clearDashboard();
+
+        $("loadingText").textContent = "Signing out...";
+
+        showView("loading");
+
+        try {
+
+          await authSDK.signOut(auth);
+
+          showView("login");
+
+          message(
+            "loginMessage",
+            "You have been signed out.",
+            "success"
+          );
+
+        } catch (error) {
+
+          showView("login");
+
+          message(
+            "loginMessage",
+            "Dashboard access closed. Sign-out failed; please reload the page and try again.",
+            "error"
+          );
+
+        }
+      });
+
+    } catch (error) {
+
+      showView("login");
+
+      setLoginBusy(true);
+
+      message(
+        "loginMessage",
+        "The authentication service could not be loaded. Please refresh the page or check your internet connection.",
+        "error"
+      );
+    }
+  }
+
+  $("footerYear").textContent = new Date().getFullYear();
+
+  initializePortal();
+
+</script>
+
+</body>
+</html>
