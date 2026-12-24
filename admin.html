@@ -1702,7 +1702,91 @@ async function connectDirectory(root,page,rows,host){
  function edit(c){editing=c;q('#contactForm').reset();q('#contactTitle').textContent=c?'Edit contact':'Add contact';q('#name').value=c?.name||'';q('#blocked').checked=c?.status==='Inactive';q('#phone').value=c?.phone||'';if(c){if(!Array.from(q('#category').options).some(o=>o.value===c.category))q('#category').add(new Option(c.category,c.category));q('#category').value=c.category;}q('#group').closest('label').hidden=true;const extra=q('#extraGroups');extra.replaceChildren(el('h3','Contact groups'));for(const g of groups){const label=el('label',g.name);const cb=document.createElement('input');cb.type='checkbox';cb.style.width='auto';cb.value=g.id;cb.checked=!!c&&memberIds(c).includes(g.id);label.prepend(cb);extra.append(label);}q('#contactDialog').showModal();}
  q('#newContact').onclick=()=>edit(null);q('#cancelContact').onclick=()=>q('#contactDialog').close();q('#directorySearch').oninput=draw;filter.onchange=draw;q('#selectAllContacts').onchange=e=>{visible.forEach(c=>e.target.checked?selected.add(c.id):selected.delete(c.id));draw();};
  q('#contactForm').onsubmit=e=>{e.preventDefault();run(async()=>{const wanted=Array.from(q('#extraGroups').querySelectorAll('input:checked')).map(c=>c.value);const result=await apiRequest('saveContact',{id:editing?.id,name:[q('#name').value,q('#surname').value].filter(Boolean).join(' ').trim(),phone:q('#phone').value,category:q('#category').value,status:q('#blocked').checked?'Inactive':'Active'});if(!result?.id)throw Error('Contact save not confirmed');const old=editing?memberIds(editing):[];for(const id of wanted.filter(x=>!old.includes(x)))await apiRequest('addContactsToGroup',{groupId:id,contactIds:[result.id]});for(const id of old.filter(x=>!wanted.includes(x)))await apiRequest('removeContactFromGroup',{groupId:id,contactId:result.id});if(alive()){q('#contactDialog').close();openPage(page);}});};
- q('#bulkDelete').onclick=()=>run(async()=>{if(!selected.size||!confirm('Delete '+selected.size+' selected contacts permanently?'))return;for(const id of selected)await apiRequest('deleteContact',{contactId:id});if(alive())openPage(page);});
+ 
+const bulkToolbar = document.createElement('div');
+
+bulkToolbar.style.cssText =
+  'display:flex;flex-wrap:wrap;gap:10px;' +
+  'padding:14px;margin:12px 0;' +
+  'background:#f1f5f9;border-radius:10px;';
+
+async function changeSelectedStatus(mode) {
+  if (!selected.size) {
+    alert('Please select contacts first.');
+    return;
+  }
+
+  const payload = {
+    contactIds: Array.from(selected),
+    changes: {
+      statusMode: mode
+    }
+  };
+
+  const preview = await apiRequest(
+    'bulkEditContacts',
+    payload
+  );
+
+  const summary = preview.summary;
+
+  if (!summary.affected) {
+    alert(
+      'No changes required. Contacts using ' +
+      'placeholder numbers cannot be activated.'
+    );
+    return;
+  }
+
+  if (!confirm(
+    'Selected contacts: ' + summary.selected +
+    '\nContacts to update: ' + summary.affected +
+    '\nUnchanged: ' + summary.unchanged +
+    '\n\nApply these changes? No SMS will be sent.'
+  )) return;
+
+  const result = await apiRequest(
+    'bulkEditContacts',
+    {
+      ...payload,
+      confirmed: true,
+      previewToken: preview.previewToken
+    }
+  );
+
+  alert(
+    'Updated: ' + result.updated +
+    '\nFailed: ' + result.failed
+  );
+
+  if (alive()) openPage(page);
+}
+
+const activateButton = document.createElement('button');
+activateButton.type = 'button';
+activateButton.textContent = 'Activate selected';
+activateButton.style.cssText =
+  'background:#15803d;color:white;';
+
+activateButton.onclick = () =>
+  run(() => changeSelectedStatus('activate'));
+
+const deactivateButton = document.createElement('button');
+deactivateButton.type = 'button';
+deactivateButton.textContent = 'Deactivate selected';
+deactivateButton.style.cssText =
+  'background:#b45309;color:white;';
+
+deactivateButton.onclick = () =>
+  run(() => changeSelectedStatus('deactivate'));
+
+bulkToolbar.append(
+  activateButton,
+  deactivateButton
+);
+
+q('#directory').before(bulkToolbar);
+q('#bulkDelete').onclick=()=>run(async()=>{if(!selected.size||!confirm('Delete '+selected.size+' selected contacts permanently?'))return;for(const id of selected)await apiRequest('deleteContact',{contactId:id});if(alive())openPage(page);});
  q('#exportContact').onclick=()=>{const cell=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';const csv=[['name','phone','category','status'],...rows.map(c=>[c.name,c.phone,c.category,c.status])].map(r=>r.map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='bricoss-contacts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};draw();status.textContent='Live directory · alternative phone, location and notes are not yet supported.';
  }else{
  enable('groupName','groupSearch');q('#groupForm button').disabled=false;
