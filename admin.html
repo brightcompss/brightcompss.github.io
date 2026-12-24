@@ -573,6 +573,11 @@ body.admin-workspace #adminMain {padding:0!important;margin:0!important;max-widt
 <style>
 #sms-confirm-dialog{padding:0;border:0;border-radius:20px;width:min(560px,calc(100% - 28px));max-height:90vh;overflow:auto;background:white;color:#142b43;box-shadow:0 24px 90px #071a3b55;font-family:inherit;margin:auto}#sms-confirm-dialog::backdrop{background:#081a31a8;backdrop-filter:blur(4px)}.sms-confirm-head{background:linear-gradient(125deg,#10243d,#244d74);color:white;padding:25px 28px;position:relative;border-bottom:4px solid #e8bc61}.sms-confirm-head span{font-size:11px;letter-spacing:2px;color:#f3ca75;font-weight:700}.sms-confirm-head h2{font-size:23px;margin:12px 0 5px;color:white}.sms-confirm-head p{margin:0;color:#dbe5f1;font-size:13px}.sms-confirm-head button{position:absolute;right:15px;top:12px;background:transparent;color:white;border:0;font-size:25px;cursor:pointer}.sms-confirm-body{padding:24px 28px}.sms-confirm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sms-confirm-grid div{background:#f3f6fa;border:1px solid #e2e8ef;border-radius:10px;padding:13px}.sms-confirm-grid small{display:block;color:#52677c;font-size:12px}.sms-confirm-grid strong{display:block;font-size:19px;margin-top:6px}.sms-confirm-label{font-size:11px;letter-spacing:1px;font-weight:700;margin:20px 0 8px}.sms-confirm-message{background:#eef3f9;padding:15px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}.sms-confirm-balance{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px 0;border-bottom:1px solid #e1e6ec;font-size:13px}.sms-confirm-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;margin:18px 0;line-height:1.5}.sms-confirm-check input{width:auto;margin-top:4px;accent-color:#214c74}.sms-confirm-actions{display:flex;gap:10px;justify-content:flex-end}.sms-confirm-actions button{border:1px solid #d7e0ea;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer;background:#f2f5f9;color:#18334e}.sms-confirm-actions [data-send]{background:#204b76;color:white;border-color:#204b76}.sms-confirm-actions [data-send]:disabled{opacity:.45;cursor:not-allowed}
 </style>
+<style id="bricoss-dialog-theme">
+.bricoss-dialog,#contactDialog{border:0!important;border-radius:18px!important;padding:0!important;width:min(540px,calc(100vw - 32px))!important;max-height:85vh;overflow:auto;box-shadow:0 24px 80px #071c3866;color:#142b45;background:white;margin:auto!important}
+.bricoss-dialog::backdrop,#contactDialog::backdrop,#sms-confirm-dialog::backdrop{background:#081b35aa;backdrop-filter:blur(3px)}
+.bricoss-dialog header{position:relative;background:#0c2748;color:white;padding:24px 28px;border-bottom:4px solid #d9b35b}.bricoss-dialog header small{color:#efd18a;letter-spacing:1.5px;font-size:10px}.bricoss-dialog header h2{color:white;font-size:23px;margin:8px 28px 0 0}.bricoss-dialog header button{position:absolute;right:15px;top:15px;background:transparent;color:white;border:0;font-size:25px;cursor:pointer}.bd-body{padding:26px 28px}.bd-body p,.bricoss-toast p{white-space:pre-wrap;line-height:1.65;margin:0 0 18px}.bd-body label{display:block;font-weight:600;margin:14px 0}.bd-body input{display:block;width:100%;box-sizing:border-box;border:1px solid #ccd6e2;border-radius:8px;padding:12px;margin-top:7px;font:inherit}.bd-body footer{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #e4e9ef;padding-top:18px;background:white;color:#142b45}.bd-body footer button{padding:12px 18px;border:1px solid #ccd6e2;border-radius:8px;font-weight:600;cursor:pointer;background:#f3f6fa;color:#0c2748}.bd-body footer [data-ok]{background:#0c2748;color:white;border-color:#0c2748}.bd-body footer .bd-danger{background:#b91c1c;border-color:#b91c1c}#bricoss-toasts{position:fixed;right:20px;top:20px;z-index:2147483647;display:grid;gap:10px;width:min(390px,calc(100vw - 40px));pointer-events:none}.bricoss-toast{pointer-events:auto;display:flex;justify-content:space-between;gap:12px;background:white;color:#142b45;border-radius:12px;border-left:5px solid #d9b35b;padding:18px;box-shadow:0 8px 35px #0c274833}.bricoss-toast.success{border-color:#15803d}.bricoss-toast.error{border-color:#b91c1c}.bricoss-toast p{margin:6px 0 0;font-size:13px}.bricoss-toast button{align-self:start;background:none;border:0;font-size:22px;cursor:pointer;color:#142b45}#contactDialog>h2{background:#0c2748;color:white;padding:22px 26px;margin:0;border-bottom:4px solid #d9b35b}#contactDialog>form{padding:24px}#contactDialog input:not([type=checkbox]),#contactDialog select,#contactDialog textarea{border-radius:8px!important}#contactDialog .actions{margin-top:18px}#sms-confirm-dialog{border-radius:18px!important;box-shadow:0 24px 80px #071c3866}
+</style>
 </head>
 
 <body class="website redesigned">
@@ -999,6 +1004,42 @@ body.admin-workspace #adminMain {padding:0!important;margin:0!important;max-widt
 <script defer src="bricoss-final-header.js"></script>
 
 <script type="module">
+
+// Shared BRICOSS dialog and notification system
+function bricossDialog(message, options = {}) {
+  return new Promise(resolve => {
+    const d = document.createElement('dialog');
+    d.className = 'bricoss-dialog';
+    d.innerHTML = `<header><small>BRICOSS ADMINISTRATION</small><button type="button" aria-label="Close" data-close>×</button><h2></h2></header><div class="bd-body"><p data-message></p><div data-fields></div><footer><button type="button" data-close>Cancel</button><button type="button" data-ok></button></footer></div>`;
+    d.querySelector('h2').textContent = options.title || 'Confirm action';
+    d.setAttribute('aria-label', options.title || 'Confirm action');
+    d.querySelector('[data-message]').textContent = message;
+    const ok = d.querySelector('[data-ok]');
+    ok.textContent = options.action || 'Confirm';
+    if(options.danger) ok.classList.add('bd-danger');
+    const fields = (options.fields || []).map(f => {
+      const label = document.createElement('label'); label.textContent = f.label;
+      const input = document.createElement('input'); input.value = f.value || ''; input.required = !!f.required;
+      label.append(input); d.querySelector('[data-fields]').append(label); return input;
+    });
+    let result = null;
+    d.querySelectorAll('[data-close]').forEach(b => b.onclick = () => d.close());
+    ok.onclick = () => { if(fields.some(f => !f.reportValidity())) return; result = fields.length ? fields.map(f => f.value) : true; d.close(); };
+    d.addEventListener('close', () => {d.remove(); resolve(result);}, {once:true});
+    document.body.append(d);
+    try { d.showModal(); (fields[0] || d.querySelector('footer [data-close]')).focus(); } catch(e) { d.remove(); resolve(null); }
+  });
+}
+function bricossToast(message, type = 'info') {
+  let region = document.getElementById('bricoss-toasts');
+  if(!region){region=document.createElement('div');region.id='bricoss-toasts';region.setAttribute('aria-live','polite');document.body.append(region);}
+  const t=document.createElement('div');t.className='bricoss-toast '+type;
+  const content=document.createElement('div'); const heading=document.createElement('strong'); heading.textContent=type==='success'?'Operation completed':type==='error'?'Attention required':'BRICOSS Connect';
+  const text=document.createElement('p');text.textContent=message;content.append(heading,text);
+  const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss notification');close.onclick=()=>t.remove();t.append(content,close);region.append(t);
+  if(type!=='error')setTimeout(()=>t.remove(),6500);
+}
+
 
 function confirmSMSModal(p) {
   return new Promise(resolve => {
@@ -1712,7 +1753,7 @@ bulkToolbar.style.cssText =
 
 async function changeSelectedStatus(mode) {
   if (!selected.size) {
-    alert('Please select contacts first.');
+    bricossToast('Please select contacts first.');
     return;
   }
 
@@ -1731,18 +1772,19 @@ async function changeSelectedStatus(mode) {
   const summary = preview.summary;
 
   if (!summary.affected) {
-    alert(
+    bricossToast(
       'No changes required. Contacts using ' +
       'placeholder numbers cannot be activated.'
     );
     return;
   }
 
-  if (!confirm(
+  if (!await bricossDialog(
     'Selected contacts: ' + summary.selected +
     '\nContacts to update: ' + summary.affected +
     '\nUnchanged: ' + summary.unchanged +
-    '\n\nApply these changes? No SMS will be sent.'
+    '\n\nApply these changes? No SMS will be sent.',
+    {title: mode === 'activate' ? 'Activate selected contacts' : 'Deactivate selected contacts', action: mode === 'activate' ? 'Activate contacts' : 'Deactivate contacts'}
   )) return;
 
   const result = await apiRequest(
@@ -1754,9 +1796,8 @@ async function changeSelectedStatus(mode) {
     }
   );
 
-  alert(
-    'Updated: ' + result.updated +
-    '\nFailed: ' + result.failed
+  bricossToast(
+    'Updated: ' + result.updated + '\nFailed: ' + result.failed, result.failed ? 'error' : 'success'
   );
 
   if (alive()) openPage(page);
@@ -1786,12 +1827,12 @@ bulkToolbar.append(
 );
 
 q('#directory').before(bulkToolbar);
-q('#bulkDelete').onclick=()=>run(async()=>{if(!selected.size||!confirm('Delete '+selected.size+' selected contacts permanently?'))return;for(const id of selected)await apiRequest('deleteContact',{contactId:id});if(alive())openPage(page);});
+q('#bulkDelete').onclick=()=>run(async()=>{if(!selected.size||!await bricossDialog('Delete '+selected.size+' selected contacts permanently? This cannot be undone.',{title:'Delete contacts',action:'Delete contacts',danger:true}))return;for(const id of selected)await apiRequest('deleteContact',{contactId:id});if(alive())openPage(page);});
  q('#exportContact').onclick=()=>{const cell=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';const csv=[['name','phone','category','status'],...rows.map(c=>[c.name,c.phone,c.category,c.status])].map(r=>r.map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='bricoss-contacts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};draw();status.textContent='Live directory · alternative phone, location and notes are not yet supported.';
  }else{
  enable('groupName','groupSearch');q('#groupForm button').disabled=false;
  q('#groupForm').onsubmit=e=>{e.preventDefault();run(async()=>{await apiRequest('saveGroup',{name:q('#groupName').value.trim()});if(alive())openPage(page);});};
- function draw(){const list=q('#groupList');list.replaceChildren();for(const g of rows.filter(g=>g.name.toLowerCase().includes(q('#groupSearch').value.toLowerCase()))){const card=el('article','');card.className='groupcard';card.append(el('h3',g.name),el('p',g.memberCount+' contacts'),el('p',g.description||''));btn(card,'View members',async()=>{const members=await apiRequest('getGroupMembers',{groupId:g.id});if(!alive())return;let p=card.querySelector('.members');if(!p){p=el('div','');p.className='members';card.append(p);}p.replaceChildren();for(const c of members)p.append(el('p',c.name+' · '+c.phone));if(!members.length)p.append(el('p','No members.'));});btn(card,'Edit',async()=>{const name=prompt('Group name',g.name);if(!name?.trim())return;const description=prompt('Description',g.description||'');if(description===null)return;await apiRequest('saveGroup',{id:g.id,name:name.trim(),description});if(alive())openPage(page);});btn(card,'Delete',async()=>{if(!confirm('Delete group '+g.name+'?'))return;await apiRequest('deleteGroup',{groupId:g.id});if(alive())openPage(page);});list.append(card);}}q('#groupSearch').oninput=draw;draw();
+ function draw(){const list=q('#groupList');list.replaceChildren();for(const g of rows.filter(g=>g.name.toLowerCase().includes(q('#groupSearch').value.toLowerCase()))){const card=el('article','');card.className='groupcard';card.append(el('h3',g.name),el('p',g.memberCount+' contacts'),el('p',g.description||''));btn(card,'View members',async()=>{const members=await apiRequest('getGroupMembers',{groupId:g.id});if(!alive())return;let p=card.querySelector('.members');if(!p){p=el('div','');p.className='members';card.append(p);}p.replaceChildren();for(const c of members)p.append(el('p',c.name+' · '+c.phone));if(!members.length)p.append(el('p','No members.'));});btn(card,'Edit',async()=>{const edited=await bricossDialog('Update the group details.',{title:'Edit contact group',action:'Save changes',fields:[{label:'Group name',value:g.name,required:true},{label:'Description',value:g.description||''}]});if(!edited)return;const [name,description]=edited;if(!name.trim())return;await apiRequest('saveGroup',{id:g.id,name:name.trim(),description});if(alive())openPage(page);});btn(card,'Delete',async()=>{if(!await bricossDialog('Delete group '+g.name+'? Its memberships will be removed.',{title:'Delete contact group',action:'Delete group',danger:true}))return;await apiRequest('deleteGroup',{groupId:g.id});if(alive())openPage(page);});list.append(card);}}q('#groupSearch').oninput=draw;draw();
  }
 }
 
@@ -1950,7 +1991,7 @@ function renderOriginalSection(page, data) {
 
   async function openPage(page) {
     if (!verifiedAdmin) return;
-    if(submissionPending){alert("Wait for the SMS submission result before changing pages.");return;}
+    if(submissionPending){bricossToast("Wait for the SMS submission result before changing pages.");return;}
     currentPage=page; const pv=++pageVersion, sv=sessionVersion;
     document.querySelectorAll("[data-admin-page]").forEach(b=>{if(b.dataset.adminPage===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
     $("adminSidebar").classList.remove("open"); $("adminMenuToggle").setAttribute("aria-expanded","false");
